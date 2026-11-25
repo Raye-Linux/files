@@ -6,6 +6,10 @@ raye-files (25.12.3+raye15) resolute; urgency=medium
     while it finishes, with a steadier bar; the progress window has minimize
     and close buttons.
   * Updated logo.
+  * The file copy and move progress window now has a title bar you can drag,
+    with minimize and close buttons; closing it leaves the transfer running.
+    It keeps a fixed size on a solid background, so Super+arrow no longer
+    turns it into a see-through sheet.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
 
