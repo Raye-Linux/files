@@ -341,6 +341,9 @@ void TitleBar::setOwnTitleBar(bool own)
 void TitleBar::setCaption(const QString &text)
 {
     m_caption = text;
+    // a row with a caption and no tabs (the copy window) has no tab to
+    // add: its "+" sat on top of the caption's first letters
+    m_newTab->setVisible(m_tabs || m_caption.isEmpty());
     update();
 }
 
@@ -363,6 +366,7 @@ void TitleBar::setTabBar(QTabBar *tabBar)
         }
     }
     m_tabs = tabBar;
+    m_newTab->setVisible(m_tabs || m_caption.isEmpty());
     if (m_tabs) {
         m_tabs->setParent(this);
         m_tabs->installEventFilter(this);

@@ -76,6 +76,7 @@ private Q_SLOTS:
     void snapLayoutsAfterDelay();
     void snapLayoutsCancelledOnLeave();
     void ownTitleBarOff();
+    void captionRowHasNoNewTabButton();
     void ownTitleBarReadFromConfig();
 };
 
@@ -537,6 +538,24 @@ void RayeTitleBarTest::ownTitleBarOff()
     QTest::mouseDClick(row, Qt::LeftButton, Qt::NoModifier, QPoint(700, 20));
     QTest::qWait(50);
     QVERIFY(!(window.windowState() & Qt::WindowMaximized));
+}
+
+// The copy window's row: a caption, minimize and close, no tabs. Its "+"
+// (new tab) was drawn over the first letters of "41% complete".
+void RayeTitleBarTest::captionRowHasNoNewTabButton()
+{
+    QWidget window;
+    auto *row = new TitleBar(&window);
+    row->setOwnTitleBar(true);
+    row->setMaximizeAllowed(false);
+    row->setCaption(QStringLiteral("41% complete"));
+    row->resize(480, 40);
+    window.resize(480, 200);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    QVERIFY(!row->button(QStringLiteral("newtab"))->isVisible());
+    QVERIFY(row->button(QStringLiteral("close"))->isVisible());
+    QVERIFY(row->button(QStringLiteral("minimize"))->isVisible());
 }
 
 void RayeTitleBarTest::tabsReturnAfterBeingMoved()
