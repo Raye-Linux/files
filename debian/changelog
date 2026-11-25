@@ -1,3 +1,10 @@
+raye-files (25.12.3+raye16) resolute; urgency=medium
+
+  * The copy window's title no longer has a stray mark drawn over its
+    percentage.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 19:30:00 +0000
+
 raye-files (25.12.3+raye15) resolute; urgency=medium
 
   * The Explorer no longer freezes when a network share or an automatic
