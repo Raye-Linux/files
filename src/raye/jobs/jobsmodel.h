@@ -94,6 +94,9 @@ public:
         QString flushPath;
         qulonglong pendingBase = 0;
         qulonglong pending = 0;
+        // the speed of the drive while it is written (the copy's own is not it)
+        std::shared_ptr<SpeedSampler> writeSampler;
+        qreal shownPercent = 0;
         // fixed values for the harness (no job)
         QList<qreal> fixedHistory;
         qreal fixedSpeed = 0;

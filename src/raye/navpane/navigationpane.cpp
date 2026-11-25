@@ -6,6 +6,8 @@
 
 #include "navigationpane.h"
 
+#include "locations/safespace.h"
+
 #include "netdrive/mapdrivedialog.h"
 #include "netdrive/networkdrives.h"
 #include "pages/thispcmodel.h"
@@ -27,6 +29,7 @@
 #include <KSharedConfig>
 #include <Solid/Device>
 
+#include <QFileInfo>
 #include <QApplication>
 #include <QContextMenuEvent>
 #include <QDragMoveEvent>
@@ -35,7 +38,6 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPointer>
-#include <QStorageInfo>
 #include <QStyledItemDelegate>
 
 namespace Raye::NavPane
@@ -124,9 +126,10 @@ QList<Drive> PlacesDriveSource::drives() const
         d.url = m_places->url(i);
         d.removable = group == KFilePlacesModel::RemovableDevicesType;
         if (d.url.isLocalFile()) {
-            const QStorageInfo info(d.url.toLocalFile());
-            if (info.isValid() && info.bytesTotal() > 0) {
-                d.usage = 1.0 - qreal(info.bytesAvailable()) / qreal(info.bytesTotal());
+            // a share that is slow or not mounted yet never holds the window
+            const Raye::Locations::SpaceInfo info = Raye::Locations::readSpace(d.url.toLocalFile());
+            if (!info.unavailable && info.total > 0) {
+                d.usage = 1.0 - qreal(info.free) / qreal(info.total);
             }
         }
         list.append(d);
@@ -146,9 +149,9 @@ QList<Drive> PlacesDriveSource::drives() const
         d.name = !mapping.name.isEmpty() ? mapping.name : a.isValid() ? Raye::Pages::ThisPcModel::shareName(a.share, a.server) : QFileInfo(m.mountPoint).fileName();
         d.iconName = QStringLiteral("folder-network");
         d.url = url;
-        const QStorageInfo info(m.mountPoint);
-        if (info.isValid() && info.bytesTotal() > 0) {
-            d.usage = 1.0 - qreal(info.bytesAvailable()) / qreal(info.bytesTotal());
+        const Raye::Locations::SpaceInfo info = Raye::Locations::readSpace(m.mountPoint);
+        if (!info.unavailable && info.total > 0) {
+            d.usage = 1.0 - qreal(info.free) / qreal(info.total);
         }
         list.append(d);
     }

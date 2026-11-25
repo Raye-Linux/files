@@ -11,6 +11,7 @@
 #include <KJobTrackerInterface>
 
 #include <QPointer>
+#include <QElapsedTimer>
 #include <QTimer>
 
 #include <functional>
@@ -83,6 +84,7 @@ private:
     bool m_launcherVisible = false;
     std::function<bool(const QString &)> m_removable;
     QTimer m_writebackTimer;
+    QElapsedTimer m_clock;
 };
 
 // The Unity launcher entry signal for org.kde.dolphin.desktop.

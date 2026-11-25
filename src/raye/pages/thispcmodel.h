@@ -34,6 +34,7 @@ public:
     struct Space {
         qint64 total = 0;
         qint64 free = 0;
+        bool unavailable = false; // a network share that did not answer in time
     };
     using SpaceReader = std::function<Space(const QString &mountPoint)>;
     using DriveLister = std::function<QList<Locations::Drive>()>;

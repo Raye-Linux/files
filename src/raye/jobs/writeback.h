@@ -8,6 +8,8 @@
 
 #include "dolphin_export.h"
 
+#include "speedsampler.h"
+
 #include <QByteArray>
 #include <QString>
 
@@ -35,5 +37,18 @@ DOLPHIN_EXPORT int writtenPercent(qulonglong total, qulonglong done, qulonglong 
 // Waits until the file system holding path has written everything
 // (syncfs). Blocks: run it off the GUI thread. False if it could not.
 DOLPHIN_EXPORT bool flushFileSystem(const QString &path);
+
+
+// While the drive is written: the bytes it has taken so far, as the copy
+// left them minus what is still in memory, fed to a sampler so the speed,
+// the graph and the time left are those of the drive and not of the copy
+// into memory (which ran at 291 MB/s toward a stick that takes 20). Never
+// goes backwards: other programs write too.
+DOLPHIN_EXPORT void sampleWriteback(SpeedSampler &sampler, qint64 timeMs, qulonglong total, qulonglong pending);
+
+// The percent shown follows its target a part of the way each tick, so the
+// bar moves steadily instead of in the jumps the kernel reports. Never
+// backwards, never past the target, never 100 (the flush decides that).
+DOLPHIN_EXPORT qreal smoothedPercent(qreal shown, int target);
 
 }

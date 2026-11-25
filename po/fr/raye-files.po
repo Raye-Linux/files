@@ -2116,6 +2116,12 @@ msgctxt "@info a network drive that is not connected right now"
 msgid "Disconnected"
 msgstr "Déconnecté"
 
+#: src/raye/pages/thispcmodel.cpp:186
+#, kde-format
+msgctxt "@info a network drive that does not answer"
+msgid "Unavailable"
+msgstr "Indisponible"
+
 #: src/raye/pages/thispcmodel.cpp:183
 #, kde-format
 msgctxt "@info a USB drive that is plugged in but not opened yet"

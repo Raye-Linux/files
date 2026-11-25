@@ -6,6 +6,8 @@
 
 #include "thispcmodel.h"
 
+#include "locations/safespace.h"
+
 #include "menu/menuplan.h"
 #include "netdrive/networkdrives.h"
 #include "pages/homemodel.h"
@@ -29,7 +31,6 @@
 #include <Solid/DeviceNotifier>
 #include <Solid/PortableMediaPlayer>
 
-#include <QStorageInfo>
 #include <QDir>
 #include <QFileInfo>
 #include <QPointer>
@@ -82,8 +83,9 @@ ThisPcModel::ThisPcModel(const DriveLister &drives, const SpaceReader &space, QO
     }
     if (!m_space) {
         m_space = [](const QString &mountPoint) {
-            const QStorageInfo info(mountPoint);
-            return Space{info.bytesTotal(), info.bytesAvailable()};
+            // never waits on a share that is slow or not mounted yet
+            const Locations::SpaceInfo info = Locations::readSpace(mountPoint);
+            return Space{info.total, info.free, info.unavailable};
         };
     }
     reload();
@@ -181,6 +183,9 @@ QVariant ThisPcModel::data(const QModelIndex &index, int role) const
         }
         if (m_urls.value(index.row()).scheme() == QLatin1String("solid")) {
             return i18nc("@info a USB drive that is plugged in but not opened yet", "Click to open");
+        }
+        if (r.space.unavailable) {
+            return i18nc("@info a network drive that does not answer", "Unavailable");
         }
         return spaceText(r.space.free, r.space.total);
     case RemovableRole:

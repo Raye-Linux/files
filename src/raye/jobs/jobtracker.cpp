@@ -46,6 +46,7 @@ JobTracker::JobTracker(QObject *parent)
         }
     });
     m_removable = isOnRemovableDrive;
+    m_clock.start();
     m_writebackTimer.setInterval(250);
     connect(&m_writebackTimer, &QTimer::timeout, this, &JobTracker::updateWriteback);
 }
@@ -112,8 +113,20 @@ void JobTracker::updateWriteback()
         r->pending = now > r->pendingBase ? now - r->pendingBase : 0;
         if (r->bytesTotal > 0) {
             const qulonglong done = r->finishing ? r->bytesTotal : r->bytesDone;
-            // never backwards: other programs write too
-            r->percent = qMax(r->percent, writtenPercent(r->bytesTotal, done, r->pending));
+            const int target = writtenPercent(r->bytesTotal, done, r->pending);
+            if (r->finishing) {
+                // the speed, the graph and the time left are the drive's
+                if (!r->writeSampler) {
+                    r->writeSampler = std::make_shared<SpeedSampler>();
+                }
+                sampleWriteback(*r->writeSampler, m_clock.elapsed(), r->bytesTotal, r->pending);
+                r->shownPercent = smoothedPercent(qMax<qreal>(r->shownPercent, r->percent), target);
+                r->percent = qMax(r->percent, int(r->shownPercent));
+            } else {
+                // never backwards: other programs write too
+                r->percent = qMax(r->percent, target);
+                r->shownPercent = r->percent;
+            }
         }
         m_model->touch(i);
     }

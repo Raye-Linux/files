@@ -151,8 +151,8 @@ Rectangle {
                     rowSpacing: 4
                     Text { textFormat: Text.PlainText; text: i18nc("@label", "Name:"); font: Kit.body; color: Kit.colors.textSecondary }
                     Text { textFormat: Text.PlainText; Layout.fillWidth: true; text: card.name; font: Kit.body; color: Kit.colors.textPrimary; elide: Text.ElideMiddle }
-                    Text { textFormat: Text.PlainText; visible: !card.finishing; text: i18nc("@label", "Time remaining:"); font: Kit.body; color: Kit.colors.textSecondary }
-                    Text { textFormat: Text.PlainText; visible: !card.finishing; Layout.fillWidth: true; text: card.remaining; font: Kit.body; color: Kit.colors.textPrimary }
+                    Text { textFormat: Text.PlainText; visible: !card.finishing || card.remaining.length > 0; text: i18nc("@label", "Time remaining:"); font: Kit.body; color: Kit.colors.textSecondary }
+                    Text { textFormat: Text.PlainText; visible: !card.finishing || card.remaining.length > 0; Layout.fillWidth: true; text: card.remaining; font: Kit.body; color: Kit.colors.textPrimary }
                     Text { textFormat: Text.PlainText; visible: !card.finishing; text: i18nc("@label", "Items remaining:"); font: Kit.body; color: Kit.colors.textSecondary }
                     Text { textFormat: Text.PlainText; visible: !card.finishing; Layout.fillWidth: true; text: card.items; font: Kit.body; color: Kit.colors.textPrimary }
                 }

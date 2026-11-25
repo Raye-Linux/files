@@ -135,7 +135,9 @@ QVariant JobsModel::data(const QModelIndex &index, int role) const
     }
     const Row &r = m_rows[index.row()];
     const qulonglong items = r.itemsTotal ? r.itemsTotal : qulonglong(r.sourceCount);
-    const qreal speed = r.probe ? r.probe->sampler().speed() : r.fixedSpeed;
+    // finishing: the drive's own speed, not the copy's into memory
+    const SpeedSampler *drive = r.finishing ? r.writeSampler.get() : nullptr;
+    const qreal speed = drive ? drive->speed() : r.probe ? r.probe->sampler().speed() : r.fixedSpeed;
     switch (role) {
     case HeadlineRole:
         return headline(r.op, int(items), folderName(r.from), folderName(r.to), r.otherTitle);
@@ -160,7 +162,7 @@ QVariant JobsModel::data(const QModelIndex &index, int role) const
         return s.isEmpty() ? QString() : i18nc("@info", "Speed: %1", s);
     }
     case HistoryRole: {
-        const QList<qreal> h = r.probe ? r.probe->sampler().history() : r.fixedHistory;
+        const QList<qreal> h = drive ? drive->history() : r.probe ? r.probe->sampler().history() : r.fixedHistory;
         QVariantList list;
         list.reserve(h.size());
         for (qreal v : h) {
@@ -169,7 +171,7 @@ QVariant JobsModel::data(const QModelIndex &index, int role) const
         return list;
     }
     case PeakRole: {
-        qreal top = r.probe ? r.probe->sampler().peak() : 0;
+        qreal top = drive ? drive->peak() : r.probe ? r.probe->sampler().peak() : 0;
         for (qreal v : r.fixedHistory) {
             top = qMax(top, v);
         }
@@ -178,8 +180,12 @@ QVariant JobsModel::data(const QModelIndex &index, int role) const
     case NameRole:
         return r.currentName;
     case RemainingRole:
-        if (r.paused || r.finishing) {
+        if (r.paused) {
             return QString();
+        }
+        if (r.finishing) {
+            // what the drive still has to take, at the speed it takes it
+            return drive ? remainingText(drive->remainingMs()) : QString();
         }
         return remainingText(r.probe ? r.probe->sampler().remainingMs() : r.fixedRemaining);
     case ItemsRole: {

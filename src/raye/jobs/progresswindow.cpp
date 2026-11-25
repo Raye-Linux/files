@@ -35,7 +35,9 @@ KConfigGroup stateGroup()
 }
 
 ProgressWindow::ProgressWindow(JobsModel *model, QWidget *parent)
-    : QWidget(parent, Qt::Window)
+    // a window like any other: a title, minimize and close (the card of a copy
+    // to a USB stick had neither)
+    : QWidget(parent, Qt::Window | Qt::WindowTitleHint | Qt::WindowSystemMenuHint | Qt::WindowMinimizeButtonHint | Qt::WindowCloseButtonHint)
     , m_model(model)
 {
     setObjectName(QStringLiteral("RayeProgressWindow"));

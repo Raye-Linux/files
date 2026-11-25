@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raye-files\n"
 "Report-Msgid-Bugs-To: https://github.com/techoraye\n"
-"POT-Creation-Date: 2026-11-18 21:27+0000\n"
+"POT-Creation-Date: 2026-11-25 08:22+0000\n"
 "Language-Team: Raye\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -638,7 +638,7 @@ msgid "Invert selection"
 msgstr ""
 
 #: src/raye/commandbar/commandbar.cpp:715 src/raye/menu/compactmenu.cpp:287
-#: src/raye/navpane/navigationpane.cpp:575
+#: src/raye/navpane/navigationpane.cpp:577
 #: src/raye/qml/components/ItemMenu.qml:93
 #: src/raye/qml/thispc/DriveTile.qml:120
 #, kde-format
@@ -1265,7 +1265,7 @@ msgctxt "@info"
 msgid "Working on your files"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:72 src/raye/locations/locationnames.cpp:109
+#: src/raye/jobs/jobsmodel.cpp:72 src/raye/locations/locationnames.cpp:111
 #: src/raye/pages/homemodel.cpp:38
 #, kde-format
 msgctxt "@label the trash"
@@ -1422,103 +1422,103 @@ msgctxt "@info"
 msgid "Files can't change a protected archive."
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:96
+#: src/raye/locations/locationnames.cpp:98
 #, kde-format
 msgctxt "@label the page with the drives and folders of the computer"
 msgid "This PC"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:101
+#: src/raye/locations/locationnames.cpp:103
 #, kde-format
 msgctxt "@label Files' start page"
 msgid "Home"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:105
+#: src/raye/locations/locationnames.cpp:107
 #, kde-format
 msgctxt "@label the page with all pictures"
 msgid "Gallery"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:113
+#: src/raye/locations/locationnames.cpp:115
 #, kde-format
 msgctxt "@label computers and shared folders on the network"
 msgid "Network"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:117
+#: src/raye/locations/locationnames.cpp:119
 #, kde-format
 msgctxt "@label recently used files"
 msgid "Recent"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:135
+#: src/raye/locations/locationnames.cpp:137
 #, kde-format
 msgctxt "@label a drive with no name"
 msgid "Local Disk"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:135
+#: src/raye/locations/locationnames.cpp:137
 #, kde-format
 msgctxt "@label a USB stick or disk with no name"
 msgid "USB Drive"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:249
+#: src/raye/locations/locationnames.cpp:261
 #, kde-format
 msgctxt "@label known folder"
 msgid "Desktop"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:251
+#: src/raye/locations/locationnames.cpp:263
 #, kde-format
 msgctxt "@label known folder"
 msgid "Documents"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:253
+#: src/raye/locations/locationnames.cpp:265
 #, kde-format
 msgctxt "@label known folder"
 msgid "Downloads"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:255
+#: src/raye/locations/locationnames.cpp:267
 #, kde-format
 msgctxt "@label known folder"
 msgid "Music"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:257
+#: src/raye/locations/locationnames.cpp:269
 #, kde-format
 msgctxt "@label known folder"
 msgid "Pictures"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:259
+#: src/raye/locations/locationnames.cpp:271
 #, kde-format
 msgctxt "@label known folder"
 msgid "Videos"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:285
+#: src/raye/locations/locationnames.cpp:297
 #, kde-format
 msgctxt "@label the drive Raye is installed on"
 msgid "Raye"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:432
+#: src/raye/locations/locationnames.cpp:444
 #, kde-format
 msgctxt "@label phones and cameras plugged into the computer"
 msgid "Phones and cameras"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:455
+#: src/raye/locations/locationnames.cpp:467
 #, kde-format
 msgctxt "@label the results of a search"
 msgid "Search results"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:459
+#: src/raye/locations/locationnames.cpp:471
 #, kde-format
 msgctxt "@label %1 is the folder searched"
 msgid "Search results in %1"
@@ -1573,14 +1573,14 @@ msgctxt "@action:inmenu"
 msgid "Open with"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:256 src/raye/navpane/navigationpane.cpp:522
+#: src/raye/menu/compactmenu.cpp:256 src/raye/navpane/navigationpane.cpp:524
 #: src/raye/qml/components/ItemMenu.qml:50 src/raye/qml/thispc/DriveTile.qml:70
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in new tab"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:257 src/raye/navpane/navigationpane.cpp:525
+#: src/raye/menu/compactmenu.cpp:257 src/raye/navpane/navigationpane.cpp:527
 #: src/raye/qml/components/ItemMenu.qml:56 src/raye/qml/thispc/DriveTile.qml:76
 #, kde-format
 msgctxt "@action:inmenu"
@@ -1593,21 +1593,21 @@ msgctxt "@action:inmenu"
 msgid "Open file location"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:259 src/raye/navpane/navigationpane.cpp:535
+#: src/raye/menu/compactmenu.cpp:259 src/raye/navpane/navigationpane.cpp:537
 #: src/raye/qml/components/ItemMenu.qml:75 src/raye/qml/thispc/DriveTile.qml:83
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Pin to Quick access"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:260 src/raye/navpane/navigationpane.cpp:557
+#: src/raye/menu/compactmenu.cpp:260 src/raye/navpane/navigationpane.cpp:559
 #: src/raye/qml/thispc/DriveTile.qml:90
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Map network drive…"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:261 src/raye/navpane/navigationpane.cpp:547
+#: src/raye/menu/compactmenu.cpp:261 src/raye/navpane/navigationpane.cpp:549
 #: src/raye/qml/thispc/DriveTile.qml:96
 #, kde-format
 msgctxt "@action:inmenu remove a network drive"
@@ -1717,7 +1717,7 @@ msgctxt "@action:inmenu put back from the Recycle Bin"
 msgid "Restore"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:280 src/raye/navpane/navigationpane.cpp:568
+#: src/raye/menu/compactmenu.cpp:280 src/raye/navpane/navigationpane.cpp:570
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Empty Recycle Bin"
@@ -1765,7 +1765,7 @@ msgctxt "@action:inmenu"
 msgid "Open as administrator"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:292 src/raye/navpane/navigationpane.cpp:531
+#: src/raye/menu/compactmenu.cpp:292 src/raye/navpane/navigationpane.cpp:533
 #: src/raye/qml/components/ItemMenu.qml:75 src/raye/qml/thispc/DriveTile.qml:82
 #, kde-format
 msgctxt "@action:inmenu"
@@ -1845,25 +1845,25 @@ msgctxt "@item navigation pane"
 msgid "Recycle Bin"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:202
+#: src/raye/navpane/navigationpane.cpp:204
 #, kde-format
 msgctxt "@info:accessible"
 msgid "Navigation pane"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:542
+#: src/raye/navpane/navigationpane.cpp:544
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Eject"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:707 src/raye/preview/detailsmodel.cpp:61
+#: src/raye/navpane/navigationpane.cpp:709 src/raye/preview/detailsmodel.cpp:61
 #, kde-format
 msgctxt "@item the system drive"
 msgid "Raye"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:717
+#: src/raye/navpane/navigationpane.cpp:719
 #, kde-format
 msgctxt "@item a removable drive with no name"
 msgid "USB Drive"
@@ -2042,55 +2042,61 @@ msgctxt "@title:window"
 msgid "Add a folder to Gallery"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:53
+#: src/raye/pages/thispcmodel.cpp:54
 #, kde-format
 msgctxt "@info drive space under its name"
 msgid "%1 free of %2"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:58
+#: src/raye/pages/thispcmodel.cpp:59
 #, kde-format
 msgctxt "@item a shared folder, then the computer it is on"
 msgid "%1 (%2)"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:180
+#: src/raye/pages/thispcmodel.cpp:182
 #, kde-format
 msgctxt "@info a network drive that is not connected right now"
 msgid "Disconnected"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:183
+#: src/raye/pages/thispcmodel.cpp:185
 #, kde-format
 msgctxt "@info a USB drive that is plugged in but not opened yet"
 msgid "Click to open"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:236
+#: src/raye/pages/thispcmodel.cpp:188
+#, kde-format
+msgctxt "@info a network drive that does not answer"
+msgid "Unavailable"
+msgstr ""
+
+#: src/raye/pages/thispcmodel.cpp:241
 #, kde-format
 msgctxt "@title section of This PC"
 msgid "Phones and cameras"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:239
+#: src/raye/pages/thispcmodel.cpp:244
 #, kde-format
 msgctxt "@title section of This PC"
 msgid "Network locations"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:242
+#: src/raye/pages/thispcmodel.cpp:247
 #, kde-format
 msgctxt "@title section of This PC"
 msgid "Computers on the network"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:244
+#: src/raye/pages/thispcmodel.cpp:249
 #, kde-format
 msgctxt "@title section of This PC"
 msgid "Devices and drives"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:428
+#: src/raye/pages/thispcmodel.cpp:433
 #, kde-format
 msgctxt "@info"
 msgid "This drive could not be opened."

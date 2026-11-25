@@ -6,6 +6,8 @@
 
 #include "locationnames.h"
 
+#include "safespace.h"
+
 #include "netdrive/networkdrives.h"
 
 #include <KLocalizedString>
@@ -141,14 +143,24 @@ QList<Drive> mountedVolumes()
 {
     QList<Drive> out;
     out.append({QStringLiteral("/"), LocationNames::systemDriveName(), QStringLiteral("drive-harddisk-system"), false});
-    const QList<QStorageInfo> volumes = QStorageInfo::mountedVolumes();
-    for (const QStorageInfo &volume : volumes) {
-        const QString root = volume.rootPath();
+    // The mounts come from mountinfo, not from QStorageInfo::mountedVolumes():
+    // that one asks every mounted file system for its size while it lists them,
+    // and a network share that does not answer held the window for as long as
+    // the share took to time out. Network shares and automount placeholders
+    // are never asked here (networks are listed just below).
+    QStringList seen;
+    const QList<MountEntry> mounts = currentMountEntries();
+    for (const MountEntry &mount : mounts) {
+        const QString root = mount.mountPoint;
         const bool removable = root.startsWith(QLatin1String("/media/")) || root.startsWith(QLatin1String("/run/media/"));
-        if (!volume.isValid() || !volume.isReady() || !(removable || root.startsWith(QLatin1String("/mnt/")))
-            || NetDrives::isNetworkFileSystem(QString::fromLatin1(volume.fileSystemType()))) {
+        if (mount.kind != MountKind::Local || !(removable || root.startsWith(QLatin1String("/mnt/"))) || seen.contains(root)) {
             continue;
         }
+        const QStorageInfo volume(root);
+        if (!volume.isValid() || !volume.isReady() || NetDrives::isNetworkFileSystem(QString::fromLatin1(volume.fileSystemType()))) {
+            continue;
+        }
+        seen << root;
         out.append({root,
                     defaultDriveName(volume, removable),
                     removable ? QStringLiteral("drive-removable-media-usb") : QStringLiteral("drive-harddisk"),

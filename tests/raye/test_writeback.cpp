@@ -10,11 +10,13 @@
 
 #include "jobs/jobsmodel.h"
 #include "jobs/jobtracker.h"
+#include "jobs/progresswindow.h"
 #include "jobs/writeback.h"
 
 #include <KIO/CopyJob>
 
 #include <QDir>
+#include <QFileInfo>
 #include <QFile>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -167,6 +169,69 @@ private Q_SLOTS:
         QVERIFY(finishingPercent < 100);
         QTRY_COMPARE_WITH_TIMEOUT(model->rowCount(), 0, 10000);
         QVERIFY(QFile::exists(dir.filePath(QStringLiteral("dst/one.bin"))));
+    }
+
+    // The drive takes 20 MB/s while the copy ran at 290: while it finishes,
+    // speed, graph and time left are the drive's (2026-11-21 photo: the card
+    // kept the speed of the copy into memory and had no time left).
+    void finishingCardShowsTheDrivesSpeedAndTimeLeft()
+    {
+        constexpr qulonglong MiB = 1024 * 1024;
+        JobsModel model;
+        JobsModel::Row row;
+        row.op = Operation::Copy;
+        row.flushes = true;
+        row.finishing = true;
+        row.bytesTotal = 1000 * MiB;
+        row.percent = 50;
+        row.fixedSpeed = 291.0 * MiB; // the copy's, which must not be shown
+        row.writeSampler = std::make_shared<SpeedSampler>();
+        // five seconds, 20 MiB per second: 500 MiB still in memory at the end
+        for (int i = 0; i <= 20; ++i) {
+            sampleWriteback(*row.writeSampler, i * 250, row.bytesTotal, 900 * MiB - qulonglong(i) * 5 * MiB * 2 / 2);
+        }
+        model.addRow(row);
+        const QModelIndex at = model.index(0);
+        const qreal speed = model.data(at, JobsModel::SpeedRole).toReal();
+        QVERIFY2(speed > 15.0 * MiB && speed < 25.0 * MiB, qPrintable(QString::number(speed / MiB)));
+        QVERIFY(model.data(at, JobsModel::SpeedTextRole).toString().contains(QLatin1String("MB/s")));
+        QVERIFY(!model.data(at, JobsModel::RemainingRole).toString().isEmpty());
+        QVERIFY(model.data(at, JobsModel::HistoryRole).toList().size() > 1);
+    }
+
+    void writebackSamplesNeverGoBackwards()
+    {
+        SpeedSampler sampler;
+        sampleWriteback(sampler, 0, 1000, 600);
+        sampleWriteback(sampler, 250, 1000, 500);
+        // another program wrote: pending grew again
+        sampleWriteback(sampler, 500, 1000, 800);
+        QCOMPARE(sampler.processed(), qulonglong(500));
+    }
+
+    void shownPercentIsSteady()
+    {
+        qreal shown = 40;
+        qreal last = shown;
+        for (int tick = 0; tick < 40; ++tick) {
+            shown = smoothedPercent(shown, 80);
+            QVERIFY(shown >= last);
+            QVERIFY2(shown - last <= 14.0, "a jump");
+            last = shown;
+        }
+        QVERIFY(shown <= 80.0 && shown > 79.0);
+        QCOMPARE(smoothedPercent(70, 50), qreal(70)); // never backwards
+        QVERIFY(smoothedPercent(98.5, 100) <= 99.0);   // the flush decides 100
+    }
+
+    void theProgressWindowHasMinimizeAndClose()
+    {
+        JobsModel model;
+        Raye::Jobs::ProgressWindow window(&model, nullptr);
+        const Qt::WindowFlags flags = window.windowFlags();
+        QVERIFY(flags & Qt::WindowMinimizeButtonHint);
+        QVERIFY(flags & Qt::WindowCloseButtonHint);
+        QVERIFY(flags & Qt::WindowTitleHint);
     }
 
     // Anything else ends as before: no finishing step.

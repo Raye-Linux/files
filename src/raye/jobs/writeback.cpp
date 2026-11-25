@@ -89,4 +89,23 @@ bool flushFileSystem(const QString &path)
     return ok;
 }
 
+
+void sampleWriteback(SpeedSampler &sampler, qint64 timeMs, qulonglong total, qulonglong pending)
+{
+    sampler.setTotal(total);
+    const qulonglong written = total > pending ? total - pending : 0;
+    // a smaller count would read as the job starting over
+    sampler.addSample(timeMs, qMax(written, sampler.processed()));
+}
+
+qreal smoothedPercent(qreal shown, int target)
+{
+    const qreal goal = qBound(0, target, 99);
+    if (goal <= shown) {
+        return shown;
+    }
+    // a third of the gap per tick, at least a tenth of a percent
+    return qMin(goal, shown + qMax(0.1, (goal - shown) / 3.0));
+}
+
 }
