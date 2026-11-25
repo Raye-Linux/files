@@ -330,11 +330,24 @@ void TitleBar::setOwnTitleBar(bool own)
 {
     m_own = own;
     m_minimize->setVisible(own);
-    m_maximize->setVisible(own);
+    m_maximize->setVisible(own && m_maximizeAllowed);
     m_close->setVisible(own);
     if (!own) {
         m_snapTimer->stop();
     }
+    relayout();
+}
+
+void TitleBar::setCaption(const QString &text)
+{
+    m_caption = text;
+    update();
+}
+
+void TitleBar::setMaximizeAllowed(bool allowed)
+{
+    m_maximizeAllowed = allowed;
+    m_maximize->setVisible(m_own && allowed);
     relayout();
 }
 
@@ -413,10 +426,13 @@ QSize TitleBar::minimumSizeHint() const
 
 void TitleBar::relayout()
 {
-    const int captions = m_own ? 3 * Metrics::captionWidth : 0;
+    const int captions = m_own ? (m_maximizeAllowed ? 3 : 2) * Metrics::captionWidth : 0;
     if (m_own) {
         int x = width() - captions;
         for (QAbstractButton *b : {m_minimize, m_maximize, m_close}) {
+            if (b == m_maximize && !m_maximizeAllowed) {
+                continue;
+            }
             b->setGeometry(x, 0, Metrics::captionWidth, Metrics::rowHeight);
             x += Metrics::captionWidth;
         }
@@ -493,6 +509,12 @@ void TitleBar::paintEvent(QPaintEvent *event)
 {
     QPainter p(this);
     p.fillRect(event->rect(), Tokens::current().color(TokenSet::bgBase));
+    if (!m_caption.isEmpty()) {
+        const int right = m_own ? (m_maximizeAllowed ? 3 : 2) * Metrics::captionWidth : 0;
+        const QRect room(Metrics::leftMargin + 4, 0, width() - Metrics::leftMargin - 4 - right, Metrics::rowHeight);
+        p.setPen(Tokens::current().color(isActiveWindow() ? TokenSet::textPrimary : TokenSet::textSecondary));
+        p.drawText(room, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine, p.fontMetrics().elidedText(m_caption, Qt::ElideRight, room.width()));
+    }
 }
 
 void TitleBar::resizeEvent(QResizeEvent *event)

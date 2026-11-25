@@ -12,13 +12,18 @@
 #include "jobs/jobtracker.h"
 #include "jobs/progresswindow.h"
 #include "jobs/writeback.h"
+#include "titlebar/titlebar.h"
 
+#include <KConfigGroup>
 #include <KIO/CopyJob>
+#include <KSharedConfig>
 
+#include <QAbstractButton>
 #include <QDir>
 #include <QFileInfo>
 #include <QFile>
 #include <QStandardPaths>
+#include <QTabBar>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -234,6 +239,44 @@ private Q_SLOTS:
         QVERIFY(flags & Qt::WindowMinimizeButtonHint);
         QVERIFY(flags & Qt::WindowCloseButtonHint);
         QVERIFY(flags & Qt::WindowTitleHint);
+    }
+
+    // The Raye decoration hides its title bar for every window of Files (the
+    // main window draws its own row), so the progress window, which has no
+    // row, could not be moved, minimized or closed.
+    void theProgressWindowDrawsItsOwnRowWhenTheDecorationHidesIt()
+    {
+        KSharedConfig::Ptr kwin = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
+        kwin->group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", QStringLiteral("org.raye.decoration"));
+        kwin->sync();
+        KSharedConfig::Ptr rc = KSharedConfig::openConfig(QStringLiteral("rayerc"));
+        KConfigGroup g = rc->group(QStringLiteral("Windeco Exception 0"));
+        g.writeEntry("Enabled", true);
+        g.writeEntry("ExceptionPattern", QStringLiteral("org\\.kde\\.dolphin"));
+        g.writeEntry("ExceptionType", 0);
+        g.writeEntry("HideTitleBar", true);
+        rc->sync();
+
+        auto *hidden = new Raye::Jobs::ProgressWindow(new JobsModel, nullptr);
+        auto *row = hidden->titleBar();
+        QVERIFY2(row, "the decoration hides the title bar and the window draws none");
+        QVERIFY(row->ownTitleBar());
+        QVERIFY(row->button(QStringLiteral("minimize"))->isVisibleTo(hidden));
+        QVERIFY(row->button(QStringLiteral("close"))->isVisibleTo(hidden));
+        QVERIFY(!row->button(QStringLiteral("maximize"))->isVisibleTo(hidden));
+        QVERIFY(row->caption().contains(QLatin1Char('%')));
+
+        // another decoration draws its own bar: no second row
+        kwin->group(QStringLiteral("org.kde.kdecoration2")).writeEntry("library", QStringLiteral("org.kde.breeze"));
+        kwin->sync();
+        auto *plain = new Raye::Jobs::ProgressWindow(new JobsModel, nullptr);
+        QVERIFY(!plain->titleBar());
+
+        // fixed size (never tiled or stretched) on an opaque window colour
+        plain->show();
+        QCOMPARE(plain->minimumSize(), plain->maximumSize());
+        QVERIFY(plain->autoFillBackground());
+        QVERIFY(plain->size().isValid());
     }
 
     // Anything else ends as before: no finishing step.

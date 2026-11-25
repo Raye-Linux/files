@@ -59,6 +59,15 @@ public:
     // KWin's Wayland window class for Files is "dolphin org.kde.dolphin".
     static bool decorationHidesTitleBar(const QString &windowClass = QStringLiteral("dolphin org.kde.dolphin"));
 
+    // A plain window row (the progress window): a caption on the left instead
+    // of tabs, and no Maximise button for a window that has a fixed shape.
+    void setCaption(const QString &text);
+    QString caption() const
+    {
+        return m_caption;
+    }
+    void setMaximizeAllowed(bool allowed);
+
     // The buttons by name: "newtab", "minimize", "maximize", "close".
     QAbstractButton *button(const QString &name) const;
 
@@ -104,6 +113,8 @@ private:
     QPoint m_pressPos;
     bool m_pressed = false;
     bool m_own = true;
+    bool m_maximizeAllowed = true;
+    QString m_caption;
 };
 
 }

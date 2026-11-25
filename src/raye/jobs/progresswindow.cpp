@@ -9,6 +9,7 @@
 #include "askuserlogic.h"
 #include "jobsmodel.h"
 #include "quickhost.h"
+#include "titlebar/titlebar.h"
 #include "ui/showcase.h"
 
 #include <KConfigGroup>
@@ -17,6 +18,7 @@
 
 #include <QQuickItem>
 #include <QQuickWidget>
+#include <QTabBar>
 #include <QVBoxLayout>
 
 #include <cmath>
@@ -44,6 +46,24 @@ ProgressWindow::ProgressWindow(JobsModel *model, QWidget *parent)
     setAttribute(Qt::WA_ShowWithoutActivating);
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+    // A window whose size is the size of its cards: the window manager neither
+    // tiles nor maximizes a fixed window (Super+arrow used to stretch it into a
+    // see-through sheet with the cards in a corner), and the window colour is
+    // painted under everything, so no size can ever show the desktop through.
+    layout->setSizeConstraint(QLayout::SetFixedSize);
+    setAutoFillBackground(true);
+    setBackgroundRole(QPalette::Window);
+    // The decoration hides its title bar for every window of Files, because the
+    // main window draws its own row. This window has no row, so without one it
+    // could not be moved, minimized or closed. Under another decoration (or
+    // Hyprland's plugin) the window manager draws the bar and this stays out.
+    if (Title::TitleBar::decorationHidesTitleBar()) {
+        m_title = new Title::TitleBar(this);
+        m_title->setOwnTitleBar(true);
+        m_title->setMaximizeAllowed(false);
+        layout->addWidget(m_title);
+    }
     m_view = quickPage(QStringLiteral("ProgressPage"),
                        {{QStringLiteral("model"), QVariant::fromValue<QObject *>(model)},
                         {QStringLiteral("details"), stateGroup().readEntry("Details", true)}},
@@ -67,7 +87,11 @@ bool ProgressWindow::details() const
 void ProgressWindow::updateTitle()
 {
     stateGroup().writeEntry("Details", details());
-    setWindowTitle(i18nc("@title:window progress of file operations", "%1% complete", m_model->overallPercent()));
+    const QString title = i18nc("@title:window progress of file operations", "%1% complete", m_model->overallPercent());
+    setWindowTitle(title);
+    if (m_title) {
+        m_title->setCaption(title);
+    }
 }
 
 void ProgressWindow::showOperations()

@@ -11,6 +11,10 @@
 #include <QWidget>
 
 class QQuickWidget;
+namespace Raye::Title
+{
+class TitleBar;
+}
 
 namespace Raye::Jobs
 {
@@ -30,6 +34,13 @@ public:
     // Shows the window (raised, not stealing focus from the file window).
     void showOperations();
     bool details() const;
+    // The row this window draws for itself when the decoration hides its own
+    // (the Raye decoration hides it for every window of Files). Null when the
+    // window manager's title bar is the one in use.
+    Title::TitleBar *titleBar() const
+    {
+        return m_title;
+    }
 
 private Q_SLOTS:
     void updateTitle();
@@ -38,6 +49,7 @@ private:
 
     JobsModel *m_model;
     QQuickWidget *m_view;
+    Title::TitleBar *m_title = nullptr;
 };
 
 }
