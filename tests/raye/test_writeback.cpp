@@ -226,9 +226,11 @@ private Q_SLOTS:
 
     void theProgressWindowHasMinimizeAndClose()
     {
-        JobsModel model;
-        Raye::Jobs::ProgressWindow window(&model, nullptr);
-        const Qt::WindowFlags flags = window.windowFlags();
+        // kept for the rest of the run: tearing a Quick widget down inside a
+        // test slot aborts in this environment, and the flags are all we read
+        auto *model = new JobsModel;
+        auto *window = new Raye::Jobs::ProgressWindow(model, nullptr);
+        const Qt::WindowFlags flags = window->windowFlags();
         QVERIFY(flags & Qt::WindowMinimizeButtonHint);
         QVERIFY(flags & Qt::WindowCloseButtonHint);
         QVERIFY(flags & Qt::WindowTitleHint);
