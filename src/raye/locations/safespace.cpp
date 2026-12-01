@@ -219,6 +219,11 @@ QList<MountEntry> currentMountEntries()
     return mountEntries(readMountInfo());
 }
 
+MountKind currentMountKindOf(const QString &path)
+{
+    return mountKindOf(path, readMountInfo());
+}
+
 MountKind mountKindOf(const QString &path, const QByteArray &mountinfo)
 {
     const QString clean = QDir::cleanPath(path);

@@ -113,6 +113,11 @@ QUrl PageHost::homeUrl()
     return QUrl(QStringLiteral("raye:home"));
 }
 
+QUrl PageHost::folderFor(const QUrl &url)
+{
+    return isPageUrl(url) ? QUrl::fromLocalFile(QDir::homePath()) : url;
+}
+
 PageHost::PageHost(QWidget *parent)
     : QWidget(parent)
 {

@@ -6,6 +6,7 @@
 
 #include "homemodel.h"
 
+#include "locations/safespace.h"
 #include "menu/menuplan.h"
 
 #include <QClipboard>
@@ -96,6 +97,15 @@ QHash<int, QByteArray> HomeListModel::roleNames() const
 
 namespace
 {
+// A file on a local disk, the only kind Home may touch while it draws: a
+// recent file on a network share or behind an automount (a NAS in
+// /etc/fstab) made the page stat it, and the share then held the window
+// for as long as it took to mount or answer.
+bool onLocalDisk(const QUrl &url)
+{
+    return url.isLocalFile() && Raye::Locations::currentMountKindOf(url.toLocalFile()) == Raye::Locations::MountKind::Local;
+}
+
 QMimeType mimeOf(const HomeResource &r)
 {
     QMimeDatabase db;
@@ -105,7 +115,8 @@ QMimeType mimeOf(const HomeResource &r)
             return m;
         }
     }
-    if (r.url.isLocalFile() && QFileInfo(r.url.toLocalFile()).isDir()) {
+    // only a file on a local disk is asked: a share would hold the window
+    if (onLocalDisk(r.url) && QFileInfo(r.url.toLocalFile()).isDir()) {
         return db.mimeTypeForName(QStringLiteral("inode/directory"));
     }
     return db.mimeTypeForFile(r.url.fileName(), QMimeDatabase::MatchExtension);
@@ -166,7 +177,8 @@ QVariant HomeListModel::data(const QModelIndex &index, int role) const
     case ThumbnailRole: {
         // Pictures show themselves on the Continue cards and in the list.
         const QString mime = mimeOf(r).name();
-        if (r.url.isLocalFile() && mime.startsWith(QLatin1String("image/")) && mime != QLatin1String("image/svg+xml")) {
+        // a picture on a share keeps its icon: its preview would read the file over the network
+        if (onLocalDisk(r.url) && mime.startsWith(QLatin1String("image/")) && mime != QLatin1String("image/svg+xml")) {
             return r.url;
         }
         return QUrl();

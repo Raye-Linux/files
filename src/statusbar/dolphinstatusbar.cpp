@@ -7,6 +7,7 @@
 #include "dolphinstatusbar.h"
 
 #include "dolphin_generalsettings.h"
+#include "raye/pages/host.h"
 #include "statusbarspaceinfo.h"
 #include "views/dolphinview.h"
 #include "views/zoomlevelinfo.h"
@@ -240,8 +241,9 @@ QString DolphinStatusBar::defaultText() const
     return m_defaultText;
 }
 
-void DolphinStatusBar::setUrl(const QUrl &url)
+void DolphinStatusBar::setUrl(const QUrl &pageOrFolder)
 {
+    const QUrl url = Raye::Pages::PageHost::folderFor(pageOrFolder);
     if (GeneralSettings::showStatusBar() == GeneralSettings::EnumShowStatusBar::FullWidth && m_spaceInfo && m_spaceInfo->url() != url) {
         m_spaceInfo->setUrl(url);
         Q_EMIT urlChanged();

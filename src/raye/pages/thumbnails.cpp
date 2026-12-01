@@ -9,10 +9,14 @@
 #include <KConfigGroup>
 #include <KFileItem>
 #include <KIO/PreviewJob>
+#include <KIO/UDSEntry>
 #include <KSharedConfig>
 
 #include <QCoreApplication>
+#include <QMimeDatabase>
 #include <QPointer>
+
+#include <sys/stat.h>
 
 namespace Raye::Pages
 {
@@ -32,7 +36,7 @@ public:
             }
             const KConfigGroup g(KSharedConfig::openConfig(QStringLiteral("dolphinrc")), QStringLiteral("PreviewSettings"));
             const QStringList plugins = g.readEntry("Plugins", KIO::PreviewJob::defaultPlugins());
-            auto *job = new KIO::PreviewJob(KFileItemList{KFileItem(url)}, size.isValid() ? size : QSize(256, 256), &plugins);
+            auto *job = new KIO::PreviewJob(KFileItemList{ThumbnailProvider::itemFor(url)}, size.isValid() ? size : QSize(256, 256), &plugins);
             job->setScaleType(KIO::PreviewJob::Scaled);
             QObject::connect(job, &KIO::PreviewJob::gotPreview, this, [this](const KFileItem &, const QPixmap &pixmap) {
                 m_image = pixmap.toImage();
@@ -51,6 +55,17 @@ public:
 private:
     QImage m_image;
 };
+}
+
+KFileItem ThumbnailProvider::itemFor(const QUrl &url)
+{
+    KIO::UDSEntry entry;
+    entry.reserve(4);
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, url.fileName());
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFREG);
+    entry.fastInsert(KIO::UDSEntry::UDS_ACCESS, 0644);
+    entry.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, QMimeDatabase().mimeTypeForFile(url.fileName(), QMimeDatabase::MatchExtension).name());
+    return KFileItem(entry, url);
 }
 
 QQuickImageResponse *ThumbnailProvider::requestImageResponse(const QString &id, const QSize &requestedSize)

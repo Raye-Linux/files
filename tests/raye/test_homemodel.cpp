@@ -11,6 +11,8 @@
 #include "raye/pages/homemodel.h"
 #include "raye/pages/homesources.h"
 #include "raye/pages/host.h"
+#include "raye/pages/thumbnails.h"
+#include "raye/locations/safespace.h"
 
 #include <KConfigGroup>
 #include <KFilePlacesModel>
@@ -25,6 +27,10 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+
+#include <algorithm>
+
+#include <sys/stat.h>
 
 using namespace Raye::Pages;
 
@@ -91,6 +97,10 @@ private Q_SLOTS:
     void recentDocumentsSource();
     void pageHost();
     void sharedServices();
+    void sharesAreNeverAsked();
+    void pagesGiveTheHomeFolder();
+    void thumbnailItemNeverReadsTheFile();
+    void recentSharesAreListedNotAsked();
 
 private:
     void writeSettings(const QMap<QString, bool> &values);
@@ -440,6 +450,103 @@ void TestHomeModel::sharedServices()
         QVERIFY(removeFromFavorites(file));
         QVERIFY(!isFavorite(file));
     }
+}
+
+// A recent file on a NAS (a cifs mount, or its automount placeholder before
+// it is mounted) is listed as recorded: no stat to learn if it is a folder,
+// no thumbnail that would read it over the network. Measured on a Raye 1.0
+// laptop: 14 of 266 recent items were on /mnt/nas, and Files froze while
+// the share mounted. The path below is a FOLDER named like a picture: a
+// model that stats it says "folder", one that does not says "picture".
+void TestHomeModel::sharesAreNeverAsked()
+{
+    const QString nas = QDir::homePath() + QStringLiteral("/nas");
+    const QString picture = nas + QStringLiteral("/Beach.jpg");
+    QVERIFY(QDir().mkpath(picture));
+    const QByteArray mounted = "60 25 0:50 / " + nas.toUtf8() + " rw - cifs //10.255.255.1/share rw\n";
+    const QByteArray automount = "60 25 0:50 / " + nas.toUtf8() + " rw shared:30 - autofs systemd-1 rw,direct\n";
+    for (const QByteArray &mountinfo : {mounted, automount}) {
+        Raye::Locations::setMountInfoReader([mountinfo] {
+            return mountinfo;
+        });
+        m_stats.recent = {res(picture, 5)};
+        HomeModel m(&m_stats, &m_pins);
+        m.setConfigName(m_config);
+        const QModelIndex row = m.recentModel()->index(0);
+        QCOMPARE(row.data(HomeListModel::IconRole).toString(), QStringLiteral("image-jpeg"));
+        QVERIFY(row.data(HomeListModel::ThumbnailRole).toUrl().isEmpty());
+    }
+    // the same folder on a local disk is asked, and is a folder
+    Raye::Locations::setMountInfoReader([] {
+        return QByteArray("1 0 0:1 / / rw - ext4 /dev/sda1 rw\n");
+    });
+    m_stats.recent = {res(picture, 5)};
+    {
+        HomeModel m(&m_stats, &m_pins);
+        m.setConfigName(m_config);
+        QVERIFY(m.recentModel()->index(0).data(HomeListModel::IconRole).toString() != QLatin1String("image-jpeg"));
+    }
+    Raye::Locations::setMountInfoReader({});
+    m_stats.recent.clear();
+}
+
+// The status bar and the side panels work on folders: a page hands them
+// the home folder, never raye:home (the status bar asked the free space of
+// raye:home every minute: "Unknown protocol 'raye'").
+void TestHomeModel::pagesGiveTheHomeFolder()
+{
+    QCOMPARE(PageHost::folderFor(PageHost::homeUrl()), QUrl::fromLocalFile(QDir::homePath()));
+    QCOMPARE(PageHost::folderFor(QUrl(QStringLiteral("raye:/home"))), QUrl::fromLocalFile(QDir::homePath()));
+    const QUrl folder = QUrl::fromLocalFile(QStringLiteral("/usr/share"));
+    QCOMPARE(PageHost::folderFor(folder), folder);
+    const QUrl share(QStringLiteral("smb://nas/share"));
+    QCOMPARE(PageHost::folderFor(share), share);
+}
+
+// The item given to the preview job knows its type and kind without the
+// file being opened: a FIFO named like a song would block a reader forever,
+// so this test hangs (and times out) if the file is read.
+void TestHomeModel::thumbnailItemNeverReadsTheFile()
+{
+    QTemporaryDir dir;
+    const QString fifo = dir.filePath(QStringLiteral("song.mp3"));
+    QCOMPARE(mkfifo(QFile::encodeName(fifo).constData(), 0600), 0);
+    const KFileItem item = ThumbnailProvider::itemFor(QUrl::fromLocalFile(fifo));
+    QCOMPARE(item.mimetype(), QStringLiteral("audio/mpeg"));
+    QVERIFY(!item.isDir());
+    QVERIFY(item.isFile());
+}
+
+// Home's recent files come from KDE's list, read as it is written: a file
+// behind an automount (a NAS in /etc/fstab, not mounted yet) is listed,
+// never checked. KRecentDocument::recentUrls() checked it with
+// QFile::exists() and froze Files on the share before its window showed.
+// The file below does not exist: listed means it was not asked.
+void TestHomeModel::recentSharesAreListedNotAsked()
+{
+    const QString nas = QDir::homePath() + QStringLiteral("/nas-not-mounted");
+    const QString report = nas + QStringLiteral("/Report.pdf");
+    KRecentDocument::add(QUrl::fromLocalFile(report));
+    const QByteArray automount = "60 25 0:50 / " + nas.toUtf8() + " rw shared:30 - autofs systemd-1 rw,direct\n";
+    Raye::Locations::setMountInfoReader([automount] {
+        return automount;
+    });
+    RecentDocumentsSource source;
+    const QList<HomeResource> recent = source.recentFiles(50);
+    const bool listed = std::any_of(recent.cbegin(), recent.cend(), [&](const HomeResource &r) {
+        return r.url == QUrl::fromLocalFile(report);
+    });
+    QVERIFY(listed);
+    // the same missing file on a local disk is checked, and dropped
+    Raye::Locations::setMountInfoReader([] {
+        return QByteArray("1 0 0:1 / / rw - ext4 /dev/sda1 rw\n");
+    });
+    const QList<HomeResource> local = source.recentFiles(50);
+    QVERIFY(std::none_of(local.cbegin(), local.cend(), [&](const HomeResource &r) {
+        return r.url == QUrl::fromLocalFile(report);
+    }));
+    Raye::Locations::setMountInfoReader({});
+    source.forgetHistory();
 }
 
 QTEST_MAIN(TestHomeModel)

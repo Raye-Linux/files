@@ -403,7 +403,7 @@ void DolphinMainWindow::changeUrl(const QUrl &url)
         updatePasteAction();
         updateViewActions();
         updateGoActions();
-        Q_EMIT urlChanged(url);
+        Q_EMIT urlChanged(Raye::Pages::PageHost::folderFor(url));
         return;
     }
     if (!KProtocolManager::supportsListing(url)) {
@@ -1742,7 +1742,7 @@ void DolphinMainWindow::activeViewChanged(DolphinViewContainer *viewContainer)
     connect(m_diskSpaceUsageMenu, &DiskSpaceUsageMenu::showInstallationProgress, viewContainer, &DolphinViewContainer::showProgress);
 
     const QUrl url = viewContainer->url();
-    Q_EMIT urlChanged(url);
+    Q_EMIT urlChanged(Raye::Pages::PageHost::folderFor(url));
     Q_EMIT selectionChanged(m_activeViewContainer->view()->selectedItems());
 }
 

@@ -47,6 +47,11 @@ public:
     static QString title(const QUrl &url);
     static QString iconName(const QUrl &url);
     static QUrl homeUrl();
+    // What the parts of the window that work on folders (status bar, side
+    // panels) are given while a page is shown: the home folder, never the
+    // raye: URL, which no KIO worker can open (the status bar asked the
+    // free space of raye:home every minute). Any other URL is returned as is.
+    static QUrl folderFor(const QUrl &url);
 
     explicit PageHost(QWidget *parent = nullptr);
 

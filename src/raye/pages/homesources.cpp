@@ -6,14 +6,19 @@
 
 #include "homesources.h"
 
+#include "locations/safespace.h"
+
 #include <KConfigGroup>
 #include <KFilePlacesModel>
 #include <KRecentDocument>
 #include <KSharedConfig>
 
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QHash>
+#include <QSet>
+#include <QXmlStreamReader>
 #include <QStandardPaths>
 
 #include <algorithm>
@@ -84,28 +89,66 @@ void StaticStatsSource::forgetHistory()
 
 namespace
 {
+// Only a path on a local disk is asked anything here: a share behind an
+// automount or on the network holds the window while it mounts or answers.
+bool onLocalDisk(const QString &path)
+{
+    return Raye::Locations::currentMountKindOf(path) == Raye::Locations::MountKind::Local;
+}
+
 KConfigGroup favoritesGroup()
 {
     return KSharedConfig::openStateConfig()->group(QStringLiteral("Raye Favorites"));
 }
 
+// KDE's recent documents, read from the same file KRecentDocument writes,
+// with the date each was last used. Not KRecentDocument::recentUrls(): it
+// drops every local file that QFile::exists() does not find, and asking
+// that of a file on a NAS behind an automount mounted the share on the
+// thread that draws the window. Files froze before showing its window for
+// as long as the server took (15 s when it did not answer, 2026-12-01).
+QList<HomeResource> recentDocuments()
+{
+    QList<HomeResource> out;
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/recently-used.xbel"));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return out;
+    }
+    QSet<QUrl> seen;
+    QXmlStreamReader xml(&file);
+    while (!xml.atEnd()) {
+        if (xml.readNext() != QXmlStreamReader::StartElement || xml.name() != QLatin1String("bookmark")) {
+            continue;
+        }
+        const QXmlStreamAttributes a = xml.attributes();
+        const QUrl url(a.value(QLatin1String("href")).toString());
+        if (!url.isValid() || url.isEmpty() || seen.contains(url)) {
+            continue;
+        }
+        seen.insert(url);
+        HomeResource r;
+        r.url = url;
+        for (const QLatin1String key : {QLatin1String("added"), QLatin1String("modified"), QLatin1String("visited")}) {
+            r.used = std::max(r.used, QDateTime::fromString(a.value(key).toString(), Qt::ISODate));
+        }
+        out.append(r);
+    }
+    return out;
+}
+
 QList<HomeResource> existingRecent()
 {
     QList<HomeResource> out;
-    const QList<QUrl> urls = KRecentDocument::recentUrls();
-    for (const QUrl &url : urls) {
-        if (!url.isLocalFile()) {
-            HomeResource r;
-            r.url = url;
+    for (HomeResource r : recentDocuments()) {
+        // a share is listed as recorded, never asked: it would hold the window
+        if (!r.url.isLocalFile() || !onLocalDisk(r.url.toLocalFile())) {
             out.append(r);
             continue;
         }
-        const QFileInfo fi(url.toLocalFile());
+        const QFileInfo fi(r.url.toLocalFile());
         if (!fi.exists() || fi.isDir()) {
             continue;
         }
-        HomeResource r;
-        r.url = url;
         r.used = fi.lastRead().isValid() ? fi.lastRead() : fi.lastModified();
         out.append(r);
     }
@@ -162,7 +205,7 @@ QList<HomeResource> RecentDocumentsSource::favorites() const
     for (const QString &s : urls) {
         HomeResource r;
         r.url = QUrl(s);
-        if (r.url.isLocalFile()) {
+        if (r.url.isLocalFile() && onLocalDisk(r.url.toLocalFile())) {
             const QFileInfo fi(r.url.toLocalFile());
             if (!fi.exists()) {
                 continue;
@@ -293,7 +336,7 @@ QList<HomeResource> PlacesPins::pins() const
             continue;
         }
         const QString path = QDir::cleanPath(url.toLocalFile());
-        if (path == home || path == QLatin1String("/") || !QFileInfo(path).isDir()) {
+        if (path == home || path == QLatin1String("/") || (onLocalDisk(path) && !QFileInfo(path).isDir())) {
             continue;
         }
         HomeResource r;

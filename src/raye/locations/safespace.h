@@ -59,6 +59,13 @@ DOLPHIN_EXPORT QList<MountEntry> mountEntries(const QByteArray &mountinfo);
 // the same, read from the running system (or from the test reader)
 DOLPHIN_EXPORT QList<MountEntry> currentMountEntries();
 
+// What holds path on the running system (or in the test reader), read from
+// mountinfo only. Anything but Local must not be stat()ed, opened or read on
+// the thread that draws a window: an automount placeholder mounts the share
+// when touched and waits for it (15 s when the server does not answer), and
+// a mounted network share answers as slowly as the server does.
+DOLPHIN_EXPORT MountKind currentMountKindOf(const QString &path);
+
 // The space of the drive holding path, as told above. wait is how long a
 // network file system may take before it reads as unavailable.
 DOLPHIN_EXPORT SpaceInfo readSpace(const QString &path, int waitMs = 250);
