@@ -8,6 +8,7 @@
 
 #include <QDir>
 #include <QElapsedTimer>
+#include <QFileInfo>
 #include <QFile>
 #include <QHash>
 #include <QMutex>
@@ -209,9 +210,57 @@ QList<MountEntry> mountEntries(const QByteArray &mountinfo)
         e.mountPoint = QDir::cleanPath(unescapeField(f.at(4)));
         e.type = QString::fromLatin1(f.at(dash + 1));
         e.kind = e.type == QLatin1String("autofs") ? MountKind::Automount : isRemoteType(e.type) ? MountKind::Remote : MountKind::Local;
+        if (f.size() > dash + 2) {
+            e.source = unescapeField(f.at(dash + 2));
+        }
         out.append(e);
     }
     return out;
+}
+
+namespace
+{
+QByteArray readSmallFile(const QString &path)
+{
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? file.read(16).trimmed() : QByteArray();
+}
+
+bool removableBlock(const QString &sysRoot, const QString &name, int depth)
+{
+    if (name.isEmpty() || name.contains(QLatin1Char('/')) || depth > 8) {
+        return false;
+    }
+    const QString real = QFileInfo(sysRoot + QStringLiteral("/class/block/") + name).canonicalFilePath();
+    if (real.isEmpty()) {
+        return false;
+    }
+    // .../usb2/2-2/2-2.1/.../block/sdb/sdb1: plugged in through USB
+    if (real.contains(QLatin1String("/usb"))) {
+        return true;
+    }
+    const QStringList parts = QDir(real + QStringLiteral("/slaves")).entryList(QDir::AllEntries | QDir::NoDotAndDotDot);
+    for (const QString &part : parts) {
+        if (removableBlock(sysRoot, part, depth + 1)) {
+            return true;
+        }
+    }
+    const QString disk = QFileInfo::exists(real + QStringLiteral("/partition")) ? QFileInfo(real).path() : real;
+    return readSmallFile(disk + QStringLiteral("/removable")) == "1";
+}
+}
+
+bool isRemovableDevice(const QString &source, const QString &sysRoot)
+{
+    if (!source.startsWith(QLatin1String("/dev/"))) {
+        return false;
+    }
+    // /dev/mapper/x and /dev/disk/by-uuid/... are links to the kernel's name
+    QString device = QFileInfo(source).canonicalFilePath();
+    if (device.isEmpty()) {
+        device = source;
+    }
+    return removableBlock(sysRoot, QFileInfo(device).fileName(), 0);
 }
 
 QList<MountEntry> currentMountEntries()

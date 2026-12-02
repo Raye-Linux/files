@@ -46,6 +46,9 @@ public:
         // connected right now.
         bool mapped = false;
         bool connected = true;
+        // A share whose automount is at rest: shown at once and never
+        // touched (not even for its free space). It mounts when opened.
+        bool idle = false;
     };
     using PlaceLister = std::function<QList<Place>()>;
     // Lists the computers seen on the network, then calls back (later).

@@ -137,8 +137,9 @@ QString defaultDriveName(const QStorageInfo &volume, bool removable)
     return removable ? i18nc("@label a USB stick or disk with no name", "USB Drive") : i18nc("@label a drive with no name", "Local Disk");
 }
 
-// Until the drive naming of This PC lands: "/" and what is mounted under
-// /media, /run/media and /mnt, named by their label.
+// "/" and what is mounted under /media, /run/media and /mnt, named by
+// their label; a drive with no label is a "USB Drive" only when its device
+// is one (isRemovableDevice).
 QList<Drive> mountedVolumes()
 {
     QList<Drive> out;
@@ -152,10 +153,12 @@ QList<Drive> mountedVolumes()
     const QList<MountEntry> mounts = currentMountEntries();
     for (const MountEntry &mount : mounts) {
         const QString root = mount.mountPoint;
-        const bool removable = root.startsWith(QLatin1String("/media/")) || root.startsWith(QLatin1String("/run/media/"));
-        if (mount.kind != MountKind::Local || !(removable || root.startsWith(QLatin1String("/mnt/"))) || seen.contains(root)) {
+        const bool underMedia = root.startsWith(QLatin1String("/media/")) || root.startsWith(QLatin1String("/run/media/"));
+        if (mount.kind != MountKind::Local || !(underMedia || root.startsWith(QLatin1String("/mnt/"))) || seen.contains(root)) {
             continue;
         }
+        // USB or internal: what the device is, not where it is mounted
+        const bool removable = isRemovableDevice(mount.source);
         const QStorageInfo volume(root);
         if (!volume.isValid() || !volume.isReady() || NetDrives::isNetworkFileSystem(QString::fromLatin1(volume.fileSystemType()))) {
             continue;

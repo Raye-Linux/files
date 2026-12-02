@@ -62,9 +62,18 @@ struct DOLPHIN_EXPORT Mount {
     QString source; // "//server/share", "server:/export"
     QString mountPoint;
     QString type;
+    // A share kept in /etc/fstab with x-systemd.automount whose automount is
+    // at rest: listed, but nothing is mounted under its folder right now.
+    // Touching that folder mounts it (and waits for the server).
+    bool idle = false;
 };
 // The network mounts of a mountinfo file (octal escapes undone).
 DOLPHIN_EXPORT QList<Mount> parseMountInfo(const QByteArray &mountinfo);
+// The network shares of fstab whose folder holds an automount at rest in
+// mountinfo (an autofs line and no network mount over it). Reading both
+// texts asks no file system anything, so a share that is not there never
+// holds the window.
+DOLPHIN_EXPORT QList<Mount> parseIdleAutomounts(const QByteArray &mountinfo, const QByteArray &fstab);
 DOLPHIN_EXPORT QList<Mount> networkMounts();
 // Tests read their own mounts instead of /proc/self/mountinfo.
 DOLPHIN_EXPORT void setMountReader(const std::function<QList<Mount>()> &reader);

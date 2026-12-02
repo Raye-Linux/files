@@ -6,6 +6,8 @@
 
 #include "navigationmodel.h"
 
+#include "locations/safespace.h"
+
 #include <KCoreDirLister>
 #include <KFileItem>
 #include <KFilePlacesModel>
@@ -61,10 +63,16 @@ using Node = NavigationModel::Node;
 
 // A local folder with no visible sub-folder gets no chevron right away
 // (Windows shows none either); one read of the folder, stopped at the first
-// sub-folder. Other places are only known once listed.
+// sub-folder. Other places (and network shares) are only known once listed.
 bool mayHaveSubfolders(const QUrl &url)
 {
     if (!url.isLocalFile())
+        return true;
+    // A network share or a resting automount is never read here: this runs
+    // on the window's thread, and reading a resting automount mounts the
+    // share and waits for its server (the window stayed blank for the whole
+    // mount timeout, 2026-12-02). Its chevron stays; the listing decides.
+    if (Raye::Locations::currentMountKindOf(url.toLocalFile()) != Raye::Locations::MountKind::Local)
         return true;
     // unknown (missing, unreadable): keep the chevron, the listing decides
     const QDir dir(url.toLocalFile());

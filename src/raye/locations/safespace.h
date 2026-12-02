@@ -54,10 +54,20 @@ struct MountEntry {
     QString mountPoint;
     QString type;
     MountKind kind = MountKind::Local;
+    QString source; // "/dev/nvme0n1p2", "//nas/data", "systemd-1"
 };
 DOLPHIN_EXPORT QList<MountEntry> mountEntries(const QByteArray &mountinfo);
 // the same, read from the running system (or from the test reader)
 DOLPHIN_EXPORT QList<MountEntry> currentMountEntries();
+
+// Whether a block device (the source of a mount, "/dev/sdb1") is a USB
+// stick or disk, a card or anything else that is meant to be unplugged.
+// Read from sysfs (sysRoot, "/sys" on the running system), never from where
+// the drive is mounted: udisks mounts an internal disk opened from Files
+// under /media/<user> too, and Files called every one of them "USB Drive".
+// A partition asks its disk; a mapped device (LUKS, LVM) asks what it is
+// made of.
+DOLPHIN_EXPORT bool isRemovableDevice(const QString &source, const QString &sysRoot = QStringLiteral("/sys"));
 
 // What holds path on the running system (or in the test reader), read from
 // mountinfo only. Anything but Local must not be stat()ed, opened or read on

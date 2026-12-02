@@ -11,6 +11,8 @@
 #include <KLocalizedString>
 
 #include <QSignalSpy>
+
+#include <memory>
 #include <QTest>
 
 using Raye::Pages::ThisPcModel;
@@ -136,6 +138,36 @@ private Q_SLOTS:
         QCOMPARE(m->index(3).data(ThisPcModel::SpaceRole).toString(), QStringLiteral("Disconnected"));
         QCOMPARE(m->sectionTitle(QStringLiteral("computers")), QStringLiteral("Computers on the network"));
         QCOMPARE(ThisPcModel::shareName(QStringLiteral("data"), QStringLiteral("192.168.50.222")), QStringLiteral("data (\\\\192.168.50.222)"));
+    }
+
+    // The laptop's NAS once its automount is at rest (2026-12-01): listed at
+    // once, and never asked for its space (asking mounts it). Mounting it in
+    // the background was tried and taken back: while a mount is under way,
+    // KDE's own mount table read (KMountPoint) waits for it on the window's
+    // thread, so a server that does not answer froze the window.
+    void idleSharesAreListedButNotTouched()
+    {
+        QObject parent;
+        auto asked = std::make_shared<QStringList>();
+        const auto drives = [] {
+            return QList<Raye::Locations::Drive>{{QStringLiteral("/"), QStringLiteral("Raye"), QStringLiteral("drive-harddisk-system"), false}};
+        };
+        auto *m = new ThisPcModel(
+            drives,
+            [asked](const QString &mount) {
+                asked->append(mount);
+                return ThisPcModel::Space{8 * GiB, qint64(5.5 * GiB)};
+            },
+            &parent);
+        m->setPlaceListers({}, [] {
+            ThisPcModel::Place nas{QUrl::fromLocalFile(QStringLiteral("/mnt/nas")), QStringLiteral("data (\\\\nas)"), QStringLiteral("folder-network")};
+            nas.idle = true;
+            return QList<ThisPcModel::Place>{nas};
+        });
+        QCOMPARE(m->sections(), (QStringList{QStringLiteral("drives"), QStringLiteral("network")}));
+        QCOMPARE(m->index(1).data(ThisPcModel::NameRole).toString(), QStringLiteral("data (\\\\nas)"));
+        QCOMPARE(m->index(1).data(ThisPcModel::SpaceRole).toString(), QString());
+        QVERIFY(!asked->contains(QStringLiteral("/mnt/nas")));
     }
 
     void tileActionsGoThroughTheHost()

@@ -9,6 +9,7 @@
 // the pane's row sizes and selection.
 
 #include "firstrun/firstrun.h"
+#include "locations/safespace.h"
 #include "navpane/droprules.h"
 #include "navpane/navigationmodel.h"
 #include "navpane/navigationpane.h"
@@ -270,6 +271,28 @@ private Q_SLOTS:
         QVERIFY(!topTexts(model).contains(QStringLiteral("Desktop")));
         QVERIFY(model.pin(desktop, QStringLiteral("Desktop")));
         QCOMPARE(topTexts(model).count(QStringLiteral("Desktop")), 1);
+    }
+
+    // A pinned folder on a resting automount (the laptop's NAS) is never
+    // read to decide its chevron: reading it mounts the share on the
+    // window's thread (2026-12-02). Work is an empty folder here: read, it
+    // has no chevron; behind an automount, it keeps one.
+    void automountsAreNotRead()
+    {
+        const QUrl work = at(QStringLiteral("Documents/Work"));
+        NavigationModel model(m_places, m_drives);
+        QVERIFY(model.pin(work));
+        QVERIFY(!model.hasChildren(model.indexForUrl(work)));
+        const QByteArray info = "25 1 8:2 / / rw - ext4 /dev/sda2 rw\n60 25 0:50 / " + work.toLocalFile().toUtf8()
+            + " rw,relatime - autofs systemd-1 rw,direct\n";
+        Raye::Locations::setMountInfoReader([info] {
+            return info;
+        });
+        NavigationModel resting(m_places, m_drives);
+        const bool chevron = resting.hasChildren(resting.indexForUrl(work));
+        Raye::Locations::setMountInfoReader({});
+        QVERIFY(model.unpin(work));
+        QVERIFY(chevron);
     }
 
     void dropRules_data()

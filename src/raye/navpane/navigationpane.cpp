@@ -6,6 +6,7 @@
 
 #include "navigationpane.h"
 
+#include "locations/locationnames.h"
 #include "locations/safespace.h"
 
 #include "netdrive/mapdrivedialog.h"
@@ -28,6 +29,8 @@
 #include <KMessageBox>
 #include <KSharedConfig>
 #include <Solid/Device>
+
+#include <QDir>
 
 #include <QFileInfo>
 #include <QApplication>
@@ -104,6 +107,15 @@ PlacesDriveSource::PlacesDriveSource(KFilePlacesModel *places, QObject *parent)
     });
 }
 
+namespace
+{
+bool isBootPartition(const QString &path)
+{
+    const QString p = QDir::cleanPath(path);
+    return p == QLatin1String("/boot") || p == QLatin1String("/boot/efi") || p == QLatin1String("/efi");
+}
+}
+
 QList<Drive> PlacesDriveSource::drives() const
 {
     QList<Drive> list;
@@ -125,6 +137,15 @@ QList<Drive> PlacesDriveSource::drives() const
         d.iconName = m_places->icon(i).name();
         d.url = m_places->url(i);
         d.removable = group == KFilePlacesModel::RemovableDevicesType;
+        if (d.url.isLocalFile() && isBootPartition(d.url.toLocalFile())) {
+            continue; // the system's own start-up partitions are not drives
+        }
+        if (d.url.isLocalFile() && QDir::cleanPath(d.url.toLocalFile()) == QLatin1String("/")) {
+            // KDE names the system drive "root" (its mount, or its label):
+            // This PC and the address row call it Raye
+            d.name = Raye::Locations::LocationNames::systemDriveName();
+            d.iconName = QStringLiteral("drive-harddisk-system");
+        }
         if (d.url.isLocalFile()) {
             // a share that is slow or not mounted yet never holds the window
             const Raye::Locations::SpaceInfo info = Raye::Locations::readSpace(d.url.toLocalFile());

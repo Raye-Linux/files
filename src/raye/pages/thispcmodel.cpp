@@ -134,7 +134,7 @@ void ThisPcModel::reload()
             d.name = p.name;
             d.iconName = p.iconName;
             // A connected network drive shows how full it is, like a disk.
-            const Space space = p.url.isLocalFile() && p.connected && section == QLatin1String("network") ? m_space(d.mountPoint) : Space();
+            const Space space = p.url.isLocalFile() && p.connected && !p.idle && section == QLatin1String("network") ? m_space(d.mountPoint) : Space();
             m_rows.append({d, space, section, p.mapped, p.connected});
             m_urls.insert(m_rows.size() - 1, p.url);
         }
@@ -318,6 +318,7 @@ QList<ThisPcModel::Place> ThisPcModel::systemNetworkLocations()
         }
         Place p{QUrl::fromLocalFile(path), name, QStringLiteral("folder-network")};
         p.mapped = !mapping.mountPoint.isEmpty();
+        p.idle = m.idle;
         out.append(p);
     }
     for (const NetDrives::Mapping &m : mappings) {

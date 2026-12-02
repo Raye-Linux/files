@@ -97,6 +97,44 @@ private Q_SLOTS:
         QCOMPARE(addressOfSource(QStringLiteral("nas:/export/home")).server, QStringLiteral("nas"));
     }
 
+    // The laptop's NAS (2026-12-01): kept in fstab with x-systemd.automount
+    // and an idle timeout, so ten minutes after the last use only the autofs
+    // placeholder is left, and Files listed no network drive at all.
+    void listsSharesWhoseAutomountIsAtRest()
+    {
+        const QByteArray fstab =
+            "# /etc/fstab\n"
+            "UUID=abcd / btrfs defaults 0 1\n"
+            "//192.168.8.222/data /mnt/nas cifs credentials=/etc/samba/nas,x-systemd.automount,x-systemd.idle-timeout=600 0 0\n"
+            "nas:/export /mnt/My\\040Export nfs4 x-systemd.automount 0 0\n"
+            "//nas/old /mnt/old cifs noauto 0 0\n"
+            "/dev/sdb1 /mnt/backup ext4 x-systemd.automount 0 0\n";
+        const QByteArray atRest =
+            "22 1 0:21 / / rw,relatime shared:1 - btrfs /dev/vda2 rw\n"
+            "57 22 0:50 / /mnt/nas rw,relatime shared:30 - autofs systemd-1 rw,fd=57,direct\n"
+            "58 22 0:51 / /mnt/My\\040Export rw,relatime shared:31 - autofs systemd-1 rw,fd=58,direct\n"
+            "59 22 0:52 / /mnt/backup rw,relatime shared:32 - autofs systemd-1 rw,fd=59,direct\n";
+        const QList<Mount> idle = parseIdleAutomounts(atRest, fstab);
+        QCOMPARE(idle.size(), 2);
+        QCOMPARE(idle.at(0).mountPoint, QStringLiteral("/mnt/nas"));
+        QCOMPARE(idle.at(0).source, QStringLiteral("//192.168.8.222/data"));
+        QCOMPARE(idle.at(0).type, QStringLiteral("cifs"));
+        QVERIFY(idle.at(0).idle);
+        QCOMPARE(idle.at(1).mountPoint, QStringLiteral("/mnt/My Export"));
+        QCOMPARE(addressOfSource(idle.at(0).source).share, QStringLiteral("data"));
+
+        // Mounted: the share is listed by parseMountInfo, not twice.
+        const QByteArray mounted = atRest + "90 57 0:60 / /mnt/nas rw,relatime - cifs //192.168.8.222/data rw,vers=3.1.1\n";
+        const QList<Mount> stillIdle = parseIdleAutomounts(mounted, fstab);
+        QCOMPARE(stillIdle.size(), 1);
+        QCOMPARE(stillIdle.first().mountPoint, QStringLiteral("/mnt/My Export"));
+        QCOMPARE(parseMountInfo(mounted).size(), 1);
+        QVERIFY(!parseMountInfo(mounted).first().idle);
+
+        // No automount in mountinfo (noauto, or the unit not started): nothing.
+        QVERIFY(parseIdleAutomounts("22 1 0:21 / / rw - btrfs /dev/vda2 rw\n", fstab).isEmpty());
+    }
+
     void keepsMappingsWithoutPassword()
     {
         QTemporaryDir dir;

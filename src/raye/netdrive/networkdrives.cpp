@@ -15,6 +15,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QHash>
 #include <QProcess>
 #include <QRegularExpression>
 #include <QStandardPaths>
@@ -185,6 +186,42 @@ QList<Mount> parseMountInfo(const QByteArray &mountinfo)
     return out;
 }
 
+QList<Mount> parseIdleAutomounts(const QByteArray &mountinfo, const QByteArray &fstab)
+{
+    // The last line of a mount point is what it holds now: the kernel stacks
+    // the share over its automount placeholder when it is mounted.
+    QHash<QString, QString> top;
+    for (const QByteArray &line : mountinfo.split('\n')) {
+        const QList<QByteArray> f = line.split(' ');
+        const int dash = f.indexOf("-");
+        if (f.size() < 5 || dash < 0 || dash + 1 >= f.size()) {
+            continue;
+        }
+        const QString point = QDir::cleanPath(unescapeMount(f.at(4)));
+        top.insert(point, QString::fromLatin1(f.at(dash + 1)));
+    }
+    QList<Mount> out;
+    for (const QByteArray &raw : fstab.split('\n')) {
+        const QByteArray line = raw.trimmed();
+        if (line.isEmpty() || line.startsWith('#')) {
+            continue;
+        }
+        const QList<QByteArray> f = line.simplified().split(' ');
+        if (f.size() < 3) {
+            continue;
+        }
+        const QString type = QString::fromLatin1(f.at(2));
+        const QString point = QDir::cleanPath(unescapeMount(f.at(1)));
+        if (!isNetworkFileSystem(type) || top.value(point) != QLatin1String("autofs")) {
+            continue;
+        }
+        Mount m{unescapeMount(f.at(0)), point, type};
+        m.idle = true;
+        out.append(m);
+    }
+    return out;
+}
+
 namespace
 {
 std::function<QList<Mount>()> &mountReader()
@@ -205,7 +242,16 @@ QList<Mount> networkMounts()
         return mountReader()();
     }
     QFile file(QStringLiteral("/proc/self/mountinfo"));
-    return file.open(QIODevice::ReadOnly) ? parseMountInfo(file.readAll()) : QList<Mount>();
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+    const QByteArray mountinfo = file.readAll();
+    QList<Mount> out = parseMountInfo(mountinfo);
+    QFile fstab(QStringLiteral("/etc/fstab"));
+    if (fstab.open(QIODevice::ReadOnly)) {
+        out += parseIdleAutomounts(mountinfo, fstab.readAll());
+    }
+    return out;
 }
 
 Mount mountAt(const QString &path, const QList<Mount> &mounts)
