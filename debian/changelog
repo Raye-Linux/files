@@ -1,3 +1,15 @@
+raye-files (25.12.3+raye18) resolute; urgency=medium
+
+  * Internal disks are no longer shown as "USB Drive": the device decides,
+    not the folder it is mounted on.
+  * The system drive is named Raye instead of root, and the boot
+    partitions are no longer listed.
+  * A network share set to mount on use (like a NAS) stays listed after it
+    goes idle, and This PC and the sidebar never freeze waiting for it.
+  * Home opens at once, even when recent files are on a network share.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
+
 raye-files (25.12.3+raye17) resolute; urgency=medium
 
   * Raye's additions to Files are now available in Spanish, German,
