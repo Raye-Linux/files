@@ -9,6 +9,7 @@
 #include "addressbar/addressbar.h"
 #include "kitemviews/kfileitemmodel.h"
 #include "navpane/navigationpane.h"
+#include "pages/host.h"
 #include "ui/carddialog.h"
 #include "ui/commandbutton.h"
 #include "ui/showcase.h"
@@ -58,6 +59,14 @@ constexpr int paneWidth = 200;
 const char *configGroup()
 {
     return "RayeFileDialog";
+}
+
+QUrl dialogFolder(const QUrl &url)
+{
+    if (url == NavPane::NavigationModel::galleryUrl()) {
+        return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
+    }
+    return Pages::PageHost::folderFor(url);
 }
 
 QUrl startFolder(const FileRequest &request)
@@ -117,7 +126,7 @@ FileDialog::FileDialog(const FileRequest &request, QWidget *parent)
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
-    m_view = new DolphinView(startFolder(request), this);
+    m_view = new DolphinView(dialogFolder(startFolder(request)), this);
     buildTop();
     buildBottom();
 
@@ -211,11 +220,9 @@ void FileDialog::buildTop()
         m_pane->setCurrentUrl(url);
     });
     connect(m_address->navigator(), &KUrlNavigator::urlChanged, this, [this] {
-        m_view->setUrl(m_address->url());
+        setFolder(m_address->url());
     });
-    connect(m_pane, &Raye::NavPane::NavigationPane::urlActivated, this, [this](const QUrl &url) {
-        m_view->setUrl(url);
-    });
+    connect(m_pane, &Raye::NavPane::NavigationPane::urlActivated, this, &FileDialog::setFolder);
     connect(m_view, &DolphinView::selectionChanged, this, &FileDialog::selectionChanged);
     connect(m_view, &DolphinView::itemActivated, this, &FileDialog::itemActivated);
     connect(m_view, &DolphinView::itemsActivated, this, [this] {
@@ -399,7 +406,7 @@ QUrl FileDialog::folder() const
 
 void FileDialog::setFolder(const QUrl &url)
 {
-    m_view->setUrl(url);
+    m_view->setUrl(dialogFolder(url));
 }
 
 QString FileDialog::fieldText() const
@@ -462,7 +469,7 @@ void FileDialog::selectionChanged(const KFileItemList &items)
 void FileDialog::itemActivated(const KFileItem &item)
 {
     if (item.isDir()) {
-        m_view->setUrl(item.url());
+        setFolder(item.url());
         return;
     }
     if (m_field) {
@@ -529,7 +536,7 @@ bool FileDialog::acceptOpen()
         }
         const QFileInfo info(url.toLocalFile());
         if (info.isDir() && names.size() == 1) {
-            m_view->setUrl(url);
+            setFolder(url);
             m_field->clear();
             return false;
         }
@@ -580,7 +587,7 @@ bool FileDialog::acceptSave()
     const QString typed = names.first();
     const QUrl typedUrl = localUrl(resolveName(typed, m_view->url()));
     if (typedUrl.isLocalFile() && QFileInfo(typedUrl.toLocalFile()).isDir()) {
-        m_view->setUrl(typedUrl);
+        setFolder(typedUrl);
         m_field->clear();
         return false;
     }
@@ -677,7 +684,7 @@ void FileDialog::createFolder()
             refuse(done->errorString());
             return;
         }
-        m_view->setUrl(url);
+        setFolder(url);
     });
 }
 

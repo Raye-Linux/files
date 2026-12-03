@@ -8,6 +8,7 @@
 // calls it: every option goes through D-Bus, the dialog is driven, and the
 // answer is read back from the reply.
 
+#include "raye/navpane/navigationpane.h"
 #include "raye/openwith/openwithdialog.h"
 #include "raye/portal/filedialog.h"
 #include "raye/portal/portalservice.h"
@@ -185,6 +186,7 @@ private Q_SLOTS:
     void openRefusesMissingFile();
     void openNameWithQuotes();
     void openFolderMode();
+    void homeInNavigationPaneOpensHomeFolder();
     void folderModeShowsOnlyFolders();
     void filtersKeepFolders();
     void currentFilterIsPickedAndAnswered();
@@ -394,6 +396,23 @@ void TestPortalFileChooser::openFolderMode()
     });
     QCOMPARE(answer.value(0).toUInt(), Raye::Portal::responseSuccess);
     QCOMPARE(urisIn(answer), QStringList{QUrl::fromLocalFile(path(QStringLiteral("sub"))).toString()});
+}
+
+void TestPortalFileChooser::homeInNavigationPaneOpensHomeFolder()
+{
+    QDBusPendingCall pending = start(QStringLiteral("OpenFile"), QStringLiteral("Test"), {{QStringLiteral("current_folder"), folderBytes()}});
+    FileDialog *d = waitForTopLevel<FileDialog>();
+    QVERIFY(d);
+    QCOMPARE(d->folder(), QUrl::fromLocalFile(m_dir->path()));
+
+    auto *pane = d->findChild<Raye::NavPane::NavigationPane *>();
+    QVERIFY(pane);
+    const QRect home = pane->visualRect(pane->model()->index(0, 0));
+    QVERIFY(home.isValid());
+    QTest::mouseClick(pane->viewport(), Qt::LeftButton, Qt::NoModifier, home.center());
+    QCOMPARE(d->folder(), QUrl::fromLocalFile(QDir::homePath()));
+    d->reject();
+    QTRY_VERIFY(pending.isFinished());
 }
 
 void TestPortalFileChooser::folderModeShowsOnlyFolders()
