@@ -108,6 +108,7 @@ void CardDialog::setContentWidget(QWidget *content)
 
 void CardDialog::setMessage(const QString &message)
 {
+    setMinimumWidth(minimumWidth);
     auto *label = new QLabel(message);
     label->setWordWrap(true);
     label->setTextFormat(Qt::PlainText);
@@ -201,6 +202,9 @@ QSize CardDialog::sizeHint() const
 {
     QSize hint = QDialog::sizeHint();
     hint.setWidth(qBound(minimumWidth, hint.width(), maximumWidth));
+    if (layout()->hasHeightForWidth()) {
+        hint.setHeight(layout()->totalHeightForWidth(hint.width()));
+    }
     return hint;
 }
 

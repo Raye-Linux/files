@@ -16,10 +16,12 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QFutureWatcher>
 #include <QHash>
 #include <QSet>
-#include <QXmlStreamReader>
 #include <QStandardPaths>
+#include <QXmlStreamReader>
+#include <QtConcurrentRun>
 
 #include <algorithm>
 
@@ -89,8 +91,7 @@ void StaticStatsSource::forgetHistory()
 
 namespace
 {
-// Only a path on a local disk is asked anything here: a share behind an
-// automount or on the network holds the window while it mounts or answers.
+// Skip paths known to be on a share or behind an automount.
 bool onLocalDisk(const QString &path)
 {
     return Raye::Locations::currentMountKindOf(path) == Raye::Locations::MountKind::Local;
@@ -140,7 +141,8 @@ QList<HomeResource> existingRecent()
 {
     QList<HomeResource> out;
     for (HomeResource r : recentDocuments()) {
-        // a share is listed as recorded, never asked: it would hold the window
+        // Known shares are listed as recorded. Local-looking paths can still
+        // follow symlinks to a share, so the entire scan runs on a worker.
         if (!r.url.isLocalFile() || !onLocalDisk(r.url.toLocalFile())) {
             out.append(r);
             continue;
@@ -159,9 +161,33 @@ QList<HomeResource> existingRecent()
 }
 }
 
+RecentDocumentsSource::RecentDocumentsSource(QObject *parent)
+    : HomeStatsSource(parent)
+{
+    refresh();
+}
+
+void RecentDocumentsSource::refresh()
+{
+    if (m_scan) {
+        return;
+    }
+    auto *watcher = new QFutureWatcher<QList<HomeResource>>(this);
+    m_scan = watcher;
+    connect(watcher, &QFutureWatcher<QList<HomeResource>>::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        if (m_scan == watcher) {
+            m_scan = nullptr;
+            m_recent = watcher->result();
+            Q_EMIT changed();
+        }
+    });
+    watcher->setFuture(QtConcurrent::run(existingRecent));
+}
+
 QList<HomeResource> RecentDocumentsSource::recentFiles(int limit) const
 {
-    return existingRecent().mid(0, limit);
+    return m_recent.mid(0, limit);
 }
 
 QList<HomeResource> RecentDocumentsSource::frequentFolders(int limit) const
@@ -169,7 +195,7 @@ QList<HomeResource> RecentDocumentsSource::frequentFolders(int limit) const
     // The folders holding most of the recent files, Home left out.
     QHash<QString, int> count;
     QHash<QString, QDateTime> last;
-    for (const HomeResource &r : existingRecent()) {
+    for (const HomeResource &r : m_recent) {
         if (!r.url.isLocalFile()) {
             continue;
         }
@@ -244,6 +270,9 @@ void RecentDocumentsSource::removeFavorite(const QUrl &url)
 void RecentDocumentsSource::forgetHistory()
 {
     KRecentDocument::clear();
+    // An in-flight scan may still contain entries from before the clear.
+    m_scan = nullptr;
+    m_recent.clear();
     Q_EMIT changed();
 }
 

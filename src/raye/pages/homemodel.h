@@ -170,6 +170,7 @@ Q_SIGNALS:
 
 private:
     void readSettings();
+    void rebuild();
 
     QPointer<HomeStatsSource> m_stats;
     QPointer<HomePins> m_pins;

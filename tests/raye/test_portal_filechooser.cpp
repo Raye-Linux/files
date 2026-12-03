@@ -473,9 +473,10 @@ void TestPortalFileChooser::acceptLabelAndTitle()
 
 void TestPortalFileChooser::cancelAnswersCancelled()
 {
-    const QVariantList answer = call(QStringLiteral("OpenFile"), {}, [] {
+    const QVariantList answer = call(QStringLiteral("OpenFile"), {{QStringLiteral("modal"), true}}, [] {
         FileDialog *d = waitForTopLevel<FileDialog>();
         QVERIFY(d);
+        QCOMPARE(d->windowModality(), Qt::NonModal);
         d->cancelButton()->click();
     });
     QCOMPARE(answer.value(0).toUInt(), Raye::Portal::responseCancelled);

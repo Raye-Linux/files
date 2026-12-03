@@ -27,6 +27,7 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThread>
 
 #include <algorithm>
 
@@ -366,8 +367,7 @@ void TestHomeModel::recentDocumentsSource()
         files.append(f);
     }
     RecentDocumentsSource source;
-    const QList<HomeResource> recent = source.recentFiles(10);
-    QCOMPARE(recent.size(), 3);
+    QTRY_COMPARE(source.recentFiles(10).size(), 3);
     const QList<HomeResource> folders = source.frequentFolders(4);
     QCOMPARE(folders.size(), 1);
     QCOMPARE(folders.first().url, QUrl::fromLocalFile(dir));
@@ -528,10 +528,12 @@ void TestHomeModel::recentSharesAreListedNotAsked()
     const QString report = nas + QStringLiteral("/Report.pdf");
     KRecentDocument::add(QUrl::fromLocalFile(report));
     const QByteArray automount = "60 25 0:50 / " + nas.toUtf8() + " rw shared:30 - autofs systemd-1 rw,direct\n";
-    Raye::Locations::setMountInfoReader([automount] {
-        return automount;
+    Raye::Locations::setMountInfoReader([automount, guiThread = QThread::currentThread()] {
+        return QThread::currentThread() == guiThread ? QByteArray() : automount;
     });
     RecentDocumentsSource source;
+    QSignalSpy changed(&source, &HomeStatsSource::changed);
+    QTRY_COMPARE(changed.count(), 1);
     const QList<HomeResource> recent = source.recentFiles(50);
     const bool listed = std::any_of(recent.cbegin(), recent.cend(), [&](const HomeResource &r) {
         return r.url == QUrl::fromLocalFile(report);
@@ -541,6 +543,8 @@ void TestHomeModel::recentSharesAreListedNotAsked()
     Raye::Locations::setMountInfoReader([] {
         return QByteArray("1 0 0:1 / / rw - ext4 /dev/sda1 rw\n");
     });
+    source.refresh();
+    QTRY_COMPARE(changed.count(), 2);
     const QList<HomeResource> local = source.recentFiles(50);
     QVERIFY(std::none_of(local.cbegin(), local.cend(), [&](const HomeResource &r) {
         return r.url == QUrl::fromLocalFile(report);

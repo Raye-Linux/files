@@ -15,6 +15,8 @@
 #include <QUrl>
 
 class KFilePlacesModel;
+template<typename T>
+class QFutureWatcher;
 
 // Where Home (explorer spec 3.9) gets its lists. The Start menu's
 // "Recommended" reads the same activity statistics, so both agree; the
@@ -39,6 +41,9 @@ class DOLPHIN_EXPORT HomeStatsSource : public QObject
     Q_OBJECT
 public:
     using QObject::QObject;
+    virtual void refresh()
+    {
+    }
     // Newest first.
     virtual QList<HomeResource> recentFiles(int limit) const = 0;
     // Most used first.
@@ -84,13 +89,18 @@ class DOLPHIN_EXPORT RecentDocumentsSource : public HomeStatsSource
 {
     Q_OBJECT
 public:
-    using HomeStatsSource::HomeStatsSource;
+    explicit RecentDocumentsSource(QObject *parent = nullptr);
+    void refresh() override;
     QList<HomeResource> recentFiles(int limit) const override;
     QList<HomeResource> frequentFolders(int limit) const override;
     QList<HomeResource> favorites() const override;
     void addFavorite(const QUrl &url) override;
     void removeFavorite(const QUrl &url) override;
     void forgetHistory() override;
+
+private:
+    QFutureWatcher<QList<HomeResource>> *m_scan = nullptr;
+    QList<HomeResource> m_recent;
 };
 
 // The activities agent Favorites are linked under; the Start menu reads it.

@@ -318,7 +318,9 @@ void showFileDialog(Mode mode,
     dialog->setAttribute(Qt::WA_DeleteOnClose, false);
     countDialog(dialog);
     exportRequest(handle, dialog);
-    parentOn(dialog, parentWindow, options.value(QStringLiteral("modal"), true).toBool());
+    // Keep the chooser above its caller without asking the compositor to
+    // treat the caller as a modal parent. Wine handles blocking its own window.
+    parentOn(dialog, parentWindow, false);
 
     const QDBusMessage pending = message;
     QObject::connect(dialog, &QDialog::finished, dialog, [dialog, pending](int result) {

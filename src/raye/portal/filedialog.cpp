@@ -73,9 +73,10 @@ QUrl startFolder(const FileRequest &request)
     return QUrl::fromLocalFile(QDir::homePath());
 }
 
-bool askBeforeReplacing(QWidget *parent, const QStringList &existing)
+bool askBeforeReplacing(FileDialog *parent, const QStringList &existing)
 {
     CardDialog card(parent);
+    QObject::connect(parent, &QDialog::finished, &card, &QDialog::reject);
     card.setTitle(i18nc("@title:window", "Confirm Save As"));
     card.setMessage(existing.size() == 1 ? i18nc("@info %1 is a file name", "%1 already exists. Do you want to replace it?", existing.first())
                                          : i18ncp("@info", "%1 file already exists. Do you want to replace it?", "%1 files already exist. Do you want to replace them?", existing.size()));
@@ -506,6 +507,7 @@ void FileDialog::refuse(const QString &message)
         return;
     }
     CardDialog card(this);
+    connect(this, &QDialog::finished, &card, &QDialog::reject);
     card.setTitle(windowTitle());
     card.setMessage(message);
     card.setButtonText(CardDialog::Primary, i18nc("@action:button", "OK"));
@@ -652,6 +654,7 @@ void FileDialog::rememberAndClose(const QList<QUrl> &urls)
 void FileDialog::createFolder()
 {
     CardDialog card(this);
+    connect(this, &QDialog::finished, &card, &QDialog::reject);
     card.setTitle(i18nc("@title:window", "New folder"));
     auto *field = new QLineEdit(i18nc("@item:intext the name a new folder starts with", "New folder"));
     field->selectAll();

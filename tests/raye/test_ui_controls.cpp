@@ -27,6 +27,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QHBoxLayout>
+#include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
 #include <QSignalSpy>
@@ -515,19 +516,25 @@ void RayeUiControlsTest::cardDialogWidthAndButtons()
 {
     CardDialog dialog;
     dialog.setTranslucent(false);
-    dialog.setTitle(QStringLiteral("Delete file"));
-    dialog.setMessage(QStringLiteral("Are you sure you want to permanently delete this file?"));
+    const QString title = QStringLiteral("Delete a file from the current folder ").repeated(4).trimmed();
+    dialog.setTitle(title);
+    dialog.setMessage(QStringLiteral("Are you sure you want to permanently delete this file? ").repeated(4).trimmed());
     CommandButton *yes = dialog.setButtonText(CardDialog::Primary, QStringLiteral("Yes"));
     CommandButton *no = dialog.setButtonText(CardDialog::Close, QStringLiteral("No"));
     QVERIFY(yes && no);
     QCOMPARE(yes->kind(), CommandButton::Accent);
     QCOMPARE(no->kind(), CommandButton::Standard);
-    QCOMPARE(dialog.windowTitle(), QStringLiteral("Delete file"));
+    QCOMPARE(dialog.windowTitle(), title);
 
     dialog.show();
     QVERIFY(QTest::qWaitForWindowExposed(&dialog));
     QVERIFY(dialog.width() >= CardDialog::minimumWidth);
     QVERIFY(dialog.width() <= CardDialog::maximumWidth);
+    for (auto *label : dialog.findChildren<QLabel *>()) {
+        QVERIFY(label->wordWrap());
+        QVERIFY(label->height() >= label->heightForWidth(label->width()));
+        QVERIFY(label->heightForWidth(label->width()) > label->fontMetrics().height());
+    }
     // Same width, 8 px apart, 24 px from the sides, in an 80 px row.
     QVERIFY(qAbs(yes->width() - no->width()) <= 1);
     QCOMPARE(no->x() - yes->geometry().right() - 1, 8);

@@ -229,7 +229,7 @@ HomeModel::HomeModel(HomeStatsSource *stats, HomePins *pins, QObject *parent)
     , m_favorites(new HomeListModel(this))
 {
     if (m_stats) {
-        connect(m_stats, &HomeStatsSource::changed, this, &HomeModel::reload);
+        connect(m_stats, &HomeStatsSource::changed, this, &HomeModel::rebuild);
     }
     if (m_pins) {
         connect(m_pins, &HomePins::changed, this, &HomeModel::reload);
@@ -272,6 +272,14 @@ void HomeModel::readSettings()
 }
 
 void HomeModel::reload()
+{
+    if (m_stats) {
+        m_stats->refresh();
+    }
+    rebuild();
+}
+
+void HomeModel::rebuild()
 {
     readSettings();
     const QList<HomeResource> favs = m_stats ? m_stats->favorites() : QList<HomeResource>();
