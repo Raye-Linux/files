@@ -90,7 +90,7 @@ private Q_SLOTS:
     void privateLibraryHasRayeName();
     void versionControlLibraryIsTheSystemOne();
     void desktopFileIsFiles();
-    void desktopFileHasOnlyEnglishAndFrench();
+    void desktopFileHasOnlyRayeLanguages();
     void catalogTranslatesAboutStrings_data();
     void catalogTranslatesAboutStrings();
 };
@@ -151,15 +151,19 @@ void RayeSmokeTest::desktopFileIsFiles()
     QVERIFY(entry.value(QStringLiteral("Categories")).split(QLatin1Char(';')).contains(QStringLiteral("FileManager")));
 }
 
-void RayeSmokeTest::desktopFileHasOnlyEnglishAndFrench()
+void RayeSmokeTest::desktopFileHasOnlyRayeLanguages()
 {
     const auto entry = readDesktopEntry(QStringLiteral(RAYE_FILES_SOURCE_DIR "/src/org.kde.dolphin.desktop"));
     QVERIFY(!entry.isEmpty());
 
     for (auto it = entry.cbegin(); it != entry.cend(); ++it) {
         const QString &key = it.key();
+        // English, then the languages Raye ships its own words in; no upstream
+        // translation (they still name Dolphin) comes back with an update
         if (key.contains(QLatin1Char('['))) {
-            QVERIFY2(key.endsWith(QLatin1String("[fr]")), qPrintable(key));
+            QVERIFY2(key.endsWith(QLatin1String("[fr]")) || key.endsWith(QLatin1String("[uk]"))
+                         || key.endsWith(QLatin1String("[ru]")),
+                     qPrintable(key));
         }
         // The user never reads the old name; Exec and the D-Bus name are ids.
         if (key != QLatin1String("X-DBUS-ServiceName") && key != QLatin1String("Exec") && key != QLatin1String("StartupWMClass")) {
