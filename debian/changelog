@@ -1,6 +1,6 @@
 raye-files (25.12.3+raye21) resolute; urgency=medium
 
-  * Raye Linux 2.1: a new network drive is mounted with a 5-second keep-alive,
+  * Raye 2.5: a new network drive is mounted with a 5-second keep-alive,
     so a server that goes away is noticed in seconds, not minutes.
   * The sidebar draws its icons in the text colour (symbolic), like Windows.
 
