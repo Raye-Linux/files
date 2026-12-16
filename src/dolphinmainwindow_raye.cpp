@@ -337,15 +337,22 @@ void DolphinMainWindow::rayeSetupWindow()
         m_tabWidget->openNewActivatedTab(Raye::Pages::PageHost::homeUrl());
     });
 
-    // New ⌄ keeps only office templates from KDE's list; Raye adds Text
-    // document, Shortcut and the compressed folder itself.
+    // New menu shows Office documents and Raye's custom file templates.
     m_newFileMenu->setSupportedMimeTypes({
+        // Office documents
         QStringLiteral("application/vnd.oasis.opendocument.text"),
         QStringLiteral("application/vnd.oasis.opendocument.spreadsheet"),
         QStringLiteral("application/vnd.oasis.opendocument.presentation"),
         QStringLiteral("application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
         QStringLiteral("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
         QStringLiteral("application/vnd.openxmlformats-officedocument.presentationml.presentation"),
+
+        // Raye file templates
+        QStringLiteral("text/plain"),
+        QStringLiteral("text/markdown"),
+        QStringLiteral("text/html"),
+        QStringLiteral("text/x-python3"),
+        QStringLiteral("application/x-shellscript"),
     });
 
     KActionCollection *ac = actionCollection();
