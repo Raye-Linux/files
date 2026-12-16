@@ -454,6 +454,15 @@ int NavigationModel::columnCount(const QModelIndex &) const
     return 1;
 }
 
+QString NavigationModel::symbolicIconName(const QString &name, const std::function<bool(const QString &)> &exists)
+{
+    if (name.isEmpty() || name.endsWith(QLatin1String("-symbolic"))) {
+        return name;
+    }
+    const QString symbolic = name + QLatin1String("-symbolic");
+    return exists(symbolic) ? symbolic : name;
+}
+
 QVariant NavigationModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid()) {
@@ -467,7 +476,10 @@ QVariant NavigationModel::data(const QModelIndex &index, int role) const
     case Qt::DecorationRole:
         // KIconEngine, as Plasma's platform theme gives: symbolic icons take
         // the text colour of the palette.
-        return n->iconName.isEmpty() ? QVariant() : QVariant(QIcon(new KIconEngine(n->iconName, KIconLoader::global())));
+        return n->iconName.isEmpty() ? QVariant() : QVariant(QIcon(new KIconEngine(symbolicIconName(n->iconName, [](const QString &name) {
+                                                                                         return QIcon::hasThemeIcon(name);
+                                                                                     }),
+                                                                                     KIconLoader::global())));
     case Qt::AccessibleTextRole:
         return n->kind == Separator ? QString() : n->text;
     case UrlRole:

@@ -70,7 +70,7 @@ bool validCredential(std::string_view text)
 std::string cifsOptions(uid_t uid, gid_t gid, std::string_view user, std::string_view domain)
 {
     std::string o = "uid=" + std::to_string(uid) + ",gid=" + std::to_string(gid)
-        + ",forceuid,forcegid,file_mode=0700,dir_mode=0700,nosuid,nodev,iocharset=utf8,cache=strict";
+        + ",forceuid,forcegid,file_mode=0700,dir_mode=0700,nosuid,nodev,iocharset=utf8,cache=strict,echo_interval=5";
     if (user.empty()) {
         o += ",guest";
     } else {
