@@ -410,6 +410,10 @@ void DolphinViewContainer::setSearchBarVisible(bool visible)
         }
         return;
     }
+    // Raye: the window's search box replaces this bar, so it no longer
+    // slides in above the files when results open. Their title comes from
+    // the search URL. Dolphin's code below stays for a smaller diff.
+    return;
 
     if (!m_searchBar) {
         m_searchBar = new Search::Bar(std::make_shared<const Search::DolphinQuery>(m_urlNavigator->locationUrl(), QUrl{} /** will be set below. */), this);
@@ -471,7 +475,9 @@ bool DolphinViewContainer::isSearchBarVisible() const
 
 void DolphinViewContainer::setFocusToSearchBar()
 {
-    Q_ASSERT(isSearchBarVisible());
+    if (!m_searchBar) {
+        return;
+    }
     m_searchBar->selectAll();
 }
 
@@ -657,8 +663,8 @@ QString DolphinViewContainer::captionWindowTitle() const
 QString DolphinViewContainer::caption() const
 {
     // Raye: the name Windows gives the place ("Downloads", "This PC",
-    // "Recycle Bin"), except for search results.
-    if (!(isSearchBarVisible() && m_searchBar->isSearchConfigured())) {
+    // "Recycle Bin"), except for search results, whose URL names them.
+    if (!isSearchUrl(url()) && !(isSearchBarVisible() && m_searchBar->isSearchConfigured())) {
         const QString name = Raye::Locations::LocationNames().displayName(url());
         if (!name.isEmpty()) {
             return name;

@@ -52,6 +52,11 @@ QStringList clearedShortcuts()
         QStringLiteral("compact"),
         QStringLiteral("details"),
         QStringLiteral("toggle_search"),
+        // Dolphin's Find kept Ctrl+F beside the search box's: the key did
+        // nothing ("ambiguous"). Find itself still goes to the box.
+        QStringLiteral("edit_find"),
+        // F3 is the search box's key (File Explorer); split_view lost it too.
+        QStringLiteral("split_view_menu"),
         QStringLiteral("replace_location"),
         QStringLiteral("editable_location"),
         QStringLiteral("split_view"),
