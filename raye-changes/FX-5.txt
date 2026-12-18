@@ -11,3 +11,12 @@ src/search/dolphinquery.{h,cpp}
     elsewhere, exactly as Dolphin decides. The window hands it to
     SearchBox::setUrlBuilder(). Nothing else of the file changes; Dolphin's
     own search bar (search/bar.*) stays compiled, the window stops showing it.
+src/dolphinviewcontainer.cpp
+    setSearchBarVisible(true) does nothing: search results no longer slide
+    Dolphin's bar in above the files (the window's box replaces it; the
+    results' title comes from the search URL). setFocusToSearchBar() does
+    nothing when the bar was never made. The window opens the box's
+    results, and goes back to the folder, with the focus grab off, as
+    Dolphin's own bar does, so typing goes on in the box. Find and Toggle
+    Search go to the box; Find no longer keeps Ctrl+F, nor the split view
+    menu F3. caption() names search results from the URL's own title.

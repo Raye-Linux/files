@@ -1,3 +1,15 @@
+raye-files (25.12.3+raye20.1) resolute; urgency=medium
+
+  * Raye 3.0: typing in the search box no longer stops after one letter.
+    Each search took the focus away from the box and Dolphin's old search
+    bar slid in above the files; the box keeps the focus and the old bar
+    stays away.
+  * Ctrl+F and F3 go to the search box again; before, each was on two
+    actions and Files said the key was "ambiguous".
+  * Stable only: raye20 with this fix and nothing else.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 18 Dec 2026 08:50:31 +0000
+
 raye-files (25.12.3+raye20) resolute; urgency=medium
 
   * Open and Save windows: Home, Gallery and This PC open real folders
