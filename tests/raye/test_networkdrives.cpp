@@ -206,7 +206,7 @@ private Q_SLOTS:
         const std::string guest = cifsOptions(1000, 1000, "", "");
         QVERIFY(guest.find("uid=1000,gid=1000") == 0);
         QVERIFY(guest.find(",guest") != std::string::npos);
-        for (const char *must : {"nosuid", "nodev", "file_mode=0700", "dir_mode=0700", "forceuid"}) {
+        for (const char *must : {"nosuid", "nodev", "file_mode=0700", "dir_mode=0700", "forceuid", ",echo_interval=5"}) {
             QVERIFY2(guest.find(must) != std::string::npos, must);
         }
         const std::string user = cifsOptions(1000, 1000, "alex", "HOME");

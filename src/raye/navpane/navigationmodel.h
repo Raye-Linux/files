@@ -14,6 +14,8 @@
 #include <QPointer>
 #include <QUrl>
 
+#include <functional>
+
 #include <memory>
 
 class KCoreDirLister;
@@ -105,6 +107,11 @@ public:
     static QUrl thisPcUrl();
     static QUrl networkUrl();
     static QUrl recycleBinUrl();
+
+    // The sidebar draws its icons in one colour, the text colour, like
+    // Windows': name + "-symbolic" when exists() says the theme has it,
+    // else the name as it is (an app's own folder icon keeps its colours).
+    static QString symbolicIconName(const QString &name, const std::function<bool(const QString &)> &exists);
 
     // Pin and unpin a folder in Quick access (the shared places list).
     bool isPinned(const QUrl &url) const;

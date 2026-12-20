@@ -39,6 +39,7 @@
 #include "raye/window/statusbar.h"
 
 #include <KActionCollection>
+#include <KStandardAction>
 #include <KIO/SimpleJob>
 #include <KIO/StoredTransferJob>
 #include <KJobWidgets>
@@ -369,19 +370,34 @@ void DolphinMainWindow::rayeSetupWindow()
         return Search::urlForRayeSearch(options, folder);
     });
     search->registerWith(bar);
-    connect(search, &Raye::Search::SearchBox::searchRequested, this, [this](const QUrl &url) {
-        m_activeViewContainer->setUrl(url);
-    });
+    // Typing goes on in the box: the view does not take the focus when the
+    // box opens results or goes back to the folder.
+    auto openFromSearch = [this](const QUrl &url) {
+        DolphinViewContainer *container = m_activeViewContainer;
+        container->setGrabFocusOnUrlChange(false);
+        container->setUrl(url);
+        container->setGrabFocusOnUrlChange(true);
+    };
+    connect(search, &Raye::Search::SearchBox::searchRequested, this, openFromSearch);
+    // Dolphin's Find and Toggle Search open its own bar, which the box
+    // replaces: they go to the box.
+    for (const QString &name : {KStandardAction::name(KStandardAction::Find), QStringLiteral("toggle_search")}) {
+        if (QAction *action = ac->action(name)) {
+            disconnect(action, &QAction::triggered, this, nullptr);
+            action->setCheckable(false);
+            connect(action, &QAction::triggered, search, &Raye::Search::SearchBox::focusSearch);
+        }
+    }
     connect(search, &Raye::Search::SearchBox::filterRequested, this, [this](const QString &name, const QStringList &mimeTypes) {
         m_activeViewContainer->view()->setNameFilter(name);
         m_activeViewContainer->view()->setMimeTypeFilters(mimeTypes);
     });
-    connect(search, &Raye::Search::SearchBox::searchClosed, this, [this] {
+    connect(search, &Raye::Search::SearchBox::searchClosed, this, [this, openFromSearch] {
         DolphinView *view = m_activeViewContainer->view();
         view->setNameFilter(QString());
         view->setMimeTypeFilters({});
         if (isSearchUrl(m_activeViewContainer->url())) {
-            m_activeViewContainer->setUrl(m_rayeShell->searchBox()->folder());
+            openFromSearch(m_rayeShell->searchBox()->folder());
         }
     });
 

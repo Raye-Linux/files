@@ -117,6 +117,20 @@ private Q_SLOTS:
         m_drives = new StaticDriveSource(sampleDrives(), this);
     }
 
+    void sidebarIconsAreSymbolicWhenTheThemeHasThem()
+    {
+        const auto has = [](const QString &name) {
+            return name == QLatin1String("folder-music-symbolic") || name == QLatin1String("drive-harddisk-symbolic");
+        };
+        QCOMPARE(NavigationModel::symbolicIconName(QStringLiteral("folder-music"), has), QStringLiteral("folder-music-symbolic"));
+        QCOMPARE(NavigationModel::symbolicIconName(QStringLiteral("drive-harddisk"), has), QStringLiteral("drive-harddisk-symbolic"));
+        // no symbolic drawing: the colour icon stays
+        QCOMPARE(NavigationModel::symbolicIconName(QStringLiteral("folder-games"), has), QStringLiteral("folder-games"));
+        // already symbolic, or no icon at all
+        QCOMPARE(NavigationModel::symbolicIconName(QStringLiteral("folder-music-symbolic"), has), QStringLiteral("folder-music-symbolic"));
+        QCOMPARE(NavigationModel::symbolicIconName(QString(), has), QString());
+    }
+
     void topLevel()
     {
         NavigationModel model(m_places, m_drives);
