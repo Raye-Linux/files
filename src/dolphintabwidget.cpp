@@ -42,6 +42,9 @@ DolphinTabWidget::DolphinTabWidget(DolphinNavigatorsWidgetAction *navigatorsWidg
     connect(tabBar, &DolphinTabBar::tabDropEvent, this, &DolphinTabWidget::tabDropEvent);
     connect(tabBar, &DolphinTabBar::tabDetachRequested, this, &DolphinTabWidget::detachTab);
     connect(tabBar, &DolphinTabBar::tabRenamed, this, &DolphinTabWidget::renameTab);
+    // Raye: the strip draws its own close buttons, so Qt sees no closable
+    // tabs and QTabWidget does not pass on the strip's close requests.
+    connect(tabBar, &QTabBar::tabCloseRequested, this, &DolphinTabWidget::tabCloseRequested);
 
     setTabBar(tabBar);
     setDocumentMode(true);
@@ -215,7 +218,11 @@ DolphinTabPage *DolphinTabWidget::openNewTab(const QUrl &primaryUrl, const QUrl 
     connect(tabPage, &DolphinTabPage::activeViewChanged, this, &DolphinTabWidget::activeViewChanged);
     connect(tabPage, &DolphinTabPage::activeViewUrlChanged, this, &DolphinTabWidget::tabUrlChanged);
     connect(tabPage->activeViewContainer(), &DolphinViewContainer::captionChanged, this, [this, tabPage]() {
-        updateTabName(indexOf(tabPage));
+        // Raye: a closed page lives until the event loop deletes it, and its
+        // title may still change; it has no tab any more.
+        if (const int index = indexOf(tabPage); index >= 0) {
+            updateTabName(index);
+        }
     });
 
     if (position == NewTabPosition::FollowSetting) {
