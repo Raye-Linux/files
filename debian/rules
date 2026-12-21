@@ -65,3 +65,7 @@ override_dh_missing:
 # fails instead, so a package build always checks what it says it checks.
 override_dh_auto_test:
 	RAYE_TESTS_STRICT=1 dh_auto_test -- ARGS+="-L raye --output-on-failure"
+
+# Every language in the source must reach a package (3.0 shipped without some).
+execute_after_dh_install:
+	python3 -I -B tests/check_built_languages.py
