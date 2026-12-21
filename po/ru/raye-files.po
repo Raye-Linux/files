@@ -1254,7 +1254,7 @@ msgstr "USB-накопитель"
 
 msgctxt "@info"
 msgid "Type the folder as \\\\server\\share."
-msgstr "Введите путь к папке в формате \\server\share."
+msgstr "Введите путь к папке в формате \\\\server\\share."
 
 msgctxt "@info"
 msgid "Pick a folder inside your home folder."
@@ -2153,11 +2153,11 @@ msgstr "Папка:"
 
 msgctxt "@info:placeholder a shared folder"
 msgid "\\\\server\\share"
-msgstr "\\server\share"
+msgstr "\\\\server\\share"
 
 msgctxt "@info example of a shared folder"
 msgid "Example: \\\\server\\share"
-msgstr "Пример: \\server\share"
+msgstr "Пример: \\\\server\\share"
 
 msgctxt "@label name of the drive"
 msgid "Name:"
@@ -2185,7 +2185,7 @@ msgstr "Имя пользователя:"
 
 msgctxt "@info:placeholder"
 msgid "name or DOMAIN\\name"
-msgstr "имя или ДОМЕН\имя"
+msgstr "имя или ДОМЕН\\имя"
 
 msgctxt "@label"
 msgid "Password:"

@@ -16,6 +16,7 @@ A string missing from a catalogue still falls back to English at run
 time (gettext does that); this file is what keeps that fallback rare.
 """
 import re
+import subprocess
 from pathlib import Path
 
 import unittest
@@ -126,6 +127,20 @@ class Languages(unittest.TestCase):
                 with self.subTest(catalogue=fr, language=lang):
                     problems = check(fr, lang)
                     self.assertEqual(problems[:40], [], f"{len(problems)} problem(s)")
+
+
+class EveryCatalogueCompiles(unittest.TestCase):
+    """The package build checks only the last msgfmt of each batch: a broken
+    catalogue was left out without a word, and that language fell back to
+    English (Start in seven languages in 3.0, Files in Russian)."""
+
+    def test_msgfmt_takes_every_catalogue(self):
+        catalogues = sorted(p for p in ROOT.rglob("*.po") if ".git" not in p.parts and "debian" not in p.parts)
+        self.assertTrue(catalogues)
+        for path in catalogues:
+            with self.subTest(str(path.relative_to(ROOT))):
+                r = subprocess.run(["msgfmt", "-o", "/dev/null", str(path)], capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
 
 
 if __name__ == "__main__":
