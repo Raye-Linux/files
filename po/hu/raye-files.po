@@ -1,0 +1,3959 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-files\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu %1 is a folder name"
+msgid "Extract to “%1/”"
+msgstr "Kibontás ide: „%1/”"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Options"
+msgstr "Beállítások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Compact view"
+msgstr "Tömör nézet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Text document"
+msgstr "Szöveges dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item the name of a new file, before .txt"
+msgid "New Text Document"
+msgstr "Új szöveges dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item the name of a new archive, before .zip"
+msgid "New Compressed (zipped) Folder"
+msgstr "Új tömörített mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Shortcut"
+msgstr "Parancsikon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose what the shortcut opens"
+msgstr "Válassza ki, mit nyisson meg a parancsikon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item %1 is the name of what a shortcut opens"
+msgid "%1 - Shortcut"
+msgstr "%1 – Parancsikon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action"
+msgid "Search"
+msgstr "Keresés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action"
+msgid "Edit the address"
+msgstr "Cím szerkesztése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Full screen"
+msgstr "Teljes képernyő"
+
+# Machine translation (2026-12), please review.
+msgid "Files is running as the administrator. Be careful with what you change."
+msgstr "A Files rendszergazdaként fut. Legyen óvatos a módosításokkal."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status"
+msgid "Web pages open in your browser."
+msgstr "A weblapok a böngészőben nyílnak meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status"
+msgid "Files can't show this location, so it opened in its own app."
+msgstr "A Files nem tudja megjeleníteni ezt a helyet, ezért a saját alkalmazásában nyílt meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label column"
+msgid "Date modified"
+msgstr "Módosítás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label column"
+msgid "Date created"
+msgstr "Létrehozás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label column"
+msgid "Date accessed"
+msgstr "Utolsó hozzáférés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label column"
+msgid "Location"
+msgstr "Hely"
+
+# Machine translation (2026-12), please review.
+msgid "Files"
+msgstr "Files"
+
+# Machine translation (2026-12), please review.
+msgid "Files, based on Dolphin"
+msgstr "Files, a Dolphin alapján"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info accessible name of the handle that resizes the search box"
+msgid "Resize the search box"
+msgstr "A keresőmező átméretezése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button go to the previous location"
+msgid "Back"
+msgstr "Vissza"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button go to the next location"
+msgid "Forward"
+msgstr "Előre"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button go to the folder that holds this one"
+msgid "Up"
+msgstr "Fel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button load the folder again"
+msgid "Refresh"
+msgstr "Frissítés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action edit the address as text"
+msgid "Edit address"
+msgstr "Cím szerkesztése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button opens the list of folders in a part of the address"
+msgid "Show folders"
+msgstr "Mappák megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info in the folder list of the address"
+msgid "This folder can't be opened."
+msgstr "Ez a mappa nem nyitható meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info in the folder list of the address"
+msgid "No folders"
+msgstr "Nincsenek mappák"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info accessible name of the address box"
+msgid "Address"
+msgstr "Cím"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button the hidden first parts of a long address"
+msgid "Earlier folders"
+msgstr "Korábbi mappák"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files can't open this archive. It may have been moved, or you don't have permission to open it."
+msgstr "A Files nem tudja megnyitni ezt az archívumot. Lehet, hogy áthelyezték, vagy nincs engedélye a megnyitásához."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files can't open this file. It isn't a compressed folder, or it uses a format Files can't read."
+msgstr "A Files nem tudja megnyitni ezt a fájlt. Nem tömörített mappa, vagy olyan formátumot használ, amelyet a Files nem tud olvasni."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This compressed folder is damaged or incomplete."
+msgstr "Ez a tömörített mappa sérült vagy hiányos."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This archive is protected. Enter the password."
+msgstr "Ez az archívum védett. Adja meg a jelszót."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The password is incorrect. Try again."
+msgstr "A jelszó helytelen. Próbálja újra."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This archive can't be extracted safely. It tries to put files outside the destination folder."
+msgstr "Ez az archívum nem bontható ki biztonságosan. A célmappán kívülre próbál fájlokat helyezni."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This archive expands to much more than its size. Extracting it could fill your drive."
+msgstr "Ez az archívum a méreténél jóval nagyobbra bontható ki. A kibontása megtöltheti a meghajtót."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The operation was canceled."
+msgstr "A műveletet megszakították."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files can't write here. The drive may be full, or you don't have permission."
+msgstr "A Files nem tud ide írni. Lehet, hogy a meghajtó megtelt, vagy nincs engedélye."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This item isn't in the archive any more."
+msgstr "Ez az elem már nincs az archívumban."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files can't do this with this kind of archive."
+msgstr "A Files ezt nem tudja elvégezni ilyen típusú archívummal."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A part of this archive is missing. Put all its parts in the same folder and try again."
+msgstr "Az archívum egy része hiányzik. Helyezze az összes részt ugyanabba a mappába, és próbálja újra."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files can't add to this archive."
+msgstr "A Files nem tud hozzáadni ehhez az archívumhoz."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is a format name: RAR, 7z, ISO"
+msgid "Files can't add to %1 archives."
+msgstr "A Files nem tud hozzáadni %1 archívumokhoz."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title job"
+msgid "Extracting"
+msgstr "Kibontás"
+
+# Machine translation (2026-12), please review.
+msgctxt "The source of a job"
+msgid "From"
+msgstr "Forrás"
+
+# Machine translation (2026-12), please review.
+msgctxt "The destination of a job"
+msgid "To"
+msgstr "Cél"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title job"
+msgid "Compressing"
+msgstr "Tömörítés"
+
+# Machine translation (2026-12), please review.
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elem"
+msgstr[1] "%1 elem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item folder an archive without extension goes into"
+msgid "%1 (extracted)"
+msgstr "%1 (kibontva)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Enter a folder to extract the files to."
+msgstr "Adja meg a mappát, ahová a fájlokat ki szeretné bontani."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This folder can't be used. Choose another one."
+msgstr "Ez a mappa nem használható. Válasszon másikat."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "There's already a file with this name. Choose another folder."
+msgstr "Már van ilyen nevű fájl. Válasszon másik mappát."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You don't have permission to extract to this folder."
+msgstr "Nincs engedélye ebbe a mappába kibontani."
+
+# Machine translation (2026-12), please review.
+msgctxt "@item no compression"
+msgid "None"
+msgstr "Nincs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item dictionary size picked by the level"
+msgid "Automatic (%1)"
+msgstr "Automatikus (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item picked by the level"
+msgid "Automatic"
+msgstr "Automatikus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item solid block size"
+msgid "Not solid"
+msgstr "Nem tömbös"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item solid block size"
+msgid "One block"
+msgstr "Egy tömb"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item one per processor"
+msgid "Automatic (%1)"
+msgstr "Automatikus (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %2 is a size"
+msgid "%2 in %1 file"
+msgid_plural "%2 in %1 files"
+msgstr[0] "%1 fájlban %2"
+msgstr[1] "%1 fájlban %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is what is compressed, %2 and %3 sizes"
+msgid "%1 · about %2 of memory to compress, %3 to open"
+msgstr "%1 · tömörítéshez kb. %2, megnyitáshoz %3 memória szükséges"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Enter a name for the archive."
+msgstr "Adja meg az archívum nevét."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This name can't be used. Choose another one."
+msgstr "Ez a név nem használható. Válasszon másikat."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This folder doesn't exist."
+msgstr "Ez a mappa nem létezik."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You don't have permission to save in this folder."
+msgstr "Nincs engedélye ebbe a mappába menteni."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "There's already a file with this name."
+msgstr "Már van ilyen nevű fájl."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The passwords don't match."
+msgstr "A jelszavak nem egyeznek."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Enter a part size like 250 MB."
+msgstr "Adjon meg egy részméretet, például 250 MB."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "An archive split into parts can't be updated. Create a new one."
+msgstr "A részekre osztott archívum nem frissíthető. Hozzon létre újat."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "OK"
+msgstr "OK"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Select a folder"
+msgstr "Mappa kiválasztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Can't extract the files"
+msgstr "A fájlok nem bonthatók ki"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Can't create the archive"
+msgstr "Az archívum nem hozható létre"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Extract compressed (zipped) folders"
+msgstr "Tömörített mappák kibontása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Extract"
+msgstr "Kibontás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Mégse"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Add to archive"
+msgstr "Hozzáadás archívumhoz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Create"
+msgstr "Létrehozás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Enter password"
+msgstr "Jelszó megadása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Extract anyway?"
+msgstr "Mégis kibontja?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Extract anyway"
+msgstr "Kibontás mégis"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info accessible name of the command bar"
+msgid "Commands"
+msgstr "Parancsok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button make a new folder or file"
+msgid "New"
+msgstr "Új"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Cut"
+msgstr "Kivágás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Copy"
+msgstr "Másolás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Paste"
+msgstr "Beillesztés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rename"
+msgstr "Átnevezés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Share"
+msgstr "Megosztás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button send to the Recycle Bin"
+msgid "Delete"
+msgstr "Törlés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button sort the items"
+msgid "Sort"
+msgstr "Rendezés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button how the items are shown"
+msgid "View"
+msgstr "Nézet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button more commands"
+msgid "See more"
+msgstr "Továbbiak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button show or hide the details pane"
+msgid "Details"
+msgstr "Részletek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Undo"
+msgstr "Visszavonás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Redo"
+msgstr "Mégis"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu add the folder to the navigation pane"
+msgid "Pin to Quick access"
+msgstr "Rögzítés a Gyorseléréshez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Select all"
+msgstr "Az összes kijelölése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Select none"
+msgstr "Kijelölés megszüntetése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Invert selection"
+msgstr "Kijelölés megfordítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Properties"
+msgstr "Tulajdonságok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu folder options"
+msgid "Options"
+msgstr "Beállítások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Open in Terminal"
+msgstr "Megnyitás a Terminálban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu sort by"
+msgid "Name"
+msgstr "Név"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu sort by"
+msgid "Date modified"
+msgstr "Módosítás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu sort by"
+msgid "Type"
+msgstr "Típus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu sort by"
+msgid "Size"
+msgstr "Méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu other ways to sort"
+msgid "More"
+msgstr "Egyebek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu sort order"
+msgid "Ascending"
+msgstr "Növekvő"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu sort order"
+msgid "Descending"
+msgstr "Csökkenő"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Group by"
+msgstr "Csoportosítás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu no groups"
+msgid "(None)"
+msgstr "(Nincs)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Extra large icons"
+msgstr "Extra nagy ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Large icons"
+msgstr "Nagy ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Medium icons"
+msgstr "Közepes ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Small icons"
+msgstr "Kis ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "List"
+msgstr "Lista"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Details"
+msgstr "Részletek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Tiles"
+msgstr "Mozaik"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Content"
+msgstr "Tartalom"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu view mode"
+msgid "Icons"
+msgstr "Ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu less space between items"
+msgid "Compact view"
+msgstr "Tömör nézet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu show or hide parts of the window"
+msgid "Show"
+msgstr "Megjelenítés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Navigation pane"
+msgstr "Navigációs ablaktábla"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Details pane"
+msgstr "Részletek ablaktábla"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Preview pane"
+msgstr "Előnézet ablaktábla"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Item check boxes"
+msgstr "Jelölőnégyzetek az elemeknél"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "File name extensions"
+msgstr "Fájlnévkiterjesztések"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Hidden items"
+msgstr "Rejtett elemek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu a new shortcut to a file"
+msgid "Shortcut"
+msgstr "Parancsikon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu a new folder"
+msgid "Folder"
+msgstr "Mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu a new empty text file"
+msgid "Text document"
+msgstr "Szöveges dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Compressed (zipped) folder"
+msgstr "Tömörített mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Empty Recycle Bin"
+msgstr "Lomtár ürítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Restore all items"
+msgstr "Az összes elem visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Restore the selected items"
+msgstr "A kijelölt elemek visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Map network drive"
+msgstr "Hálózati meghajtó csatlakoztatása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button open the Settings app"
+msgid "Open Settings"
+msgstr "Gépház megnyitása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button use the selected picture as the desktop background"
+msgid "Set as background"
+msgstr "Beállítás háttérképként"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rotate left"
+msgstr "Forgatás balra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Rotate right"
+msgstr "Forgatás jobbra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button eject a drive or disc"
+msgid "Eject"
+msgstr "Kiadás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button erase a drive and prepare it"
+msgid "Format"
+msgstr "Formázás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "File access"
+msgstr "Fájl-hozzáférés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Folder access"
+msgstr "Mappa-hozzáférés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You don't currently have permission to access this folder.\n\nSelect Continue to get access."
+msgstr "Jelenleg nincs engedélye a mappa eléréséhez.\n\nA hozzáféréshez válassza a Folytatás lehetőséget."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You don't currently have permission to access this file.\n\nSelect Continue to get access."
+msgstr "Jelenleg nincs engedélye a fájl eléréséhez.\n\nA hozzáféréshez válassza a Folytatás lehetőséget."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Continue"
+msgstr "Folytatás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Skip"
+msgstr "Kihagyás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "File Access Denied"
+msgstr "Fájlhozzáférés megtagadva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Folder Access Denied"
+msgstr "Mappahozzáférés megtagadva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Destination Folder Access Denied"
+msgstr "A célmappa elérése megtagadva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to copy to this folder."
+msgstr "A mappába másoláshoz rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to move to this folder."
+msgstr "A mappába áthelyezéshez rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to create a link in this folder."
+msgstr "A mappában való hivatkozás létrehozásához rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to create this folder."
+msgstr "A mappa létrehozásához rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete these items."
+msgstr "Az elemek törléséhez rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this folder."
+msgstr "A mappa törléséhez rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to delete this file."
+msgstr "A fájl törléséhez rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this folder."
+msgstr "A mappa átnevezéséhez rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You'll need to provide administrator permission to rename this file."
+msgstr "A fájl átnevezéséhez rendszergazdai engedélyt kell adnia."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Delete file"
+msgstr "Fájl törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Delete folder"
+msgstr "Mappa törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Delete multiple items"
+msgstr "Több elem törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Yes"
+msgstr "Igen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Are you sure you want to move this folder to the Recycle Bin?"
+msgstr "Biztosan a Lomtárba helyezi ezt a mappát?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Are you sure you want to move this file to the Recycle Bin?"
+msgstr "Biztosan a Lomtárba helyezi ezt a fájlt?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Are you sure you want to move this item to the Recycle Bin?"
+msgid_plural "Are you sure you want to move these %1 items to the Recycle Bin?"
+msgstr[0] "Biztosan a Lomtárba helyezi ezt az elemet?"
+msgstr[1] "Biztosan a Lomtárba helyezi ezt a %1 elemet?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This item is too big for the Recycle Bin. Do you want to permanently delete it?"
+msgid_plural "These %1 items are too big for the Recycle Bin. Do you want to permanently delete them?"
+msgstr[0] "Ez az elem túl nagy a Lomtárhoz. Véglegesen törli?"
+msgstr[1] "Ez a %1 elem túl nagy a Lomtárhoz. Véglegesen törli őket?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This item can't be moved to the Recycle Bin. Do you want to permanently delete it?"
+msgid_plural "These %1 items can't be moved to the Recycle Bin. Do you want to permanently delete them?"
+msgstr[0] "Ez az elem nem helyezhető a Lomtárba. Véglegesen törli?"
+msgstr[1] "Ez a %1 elem nem helyezhető a Lomtárba. Véglegesen törli őket?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Empty Recycle Bin"
+msgstr "Lomtár ürítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this item?"
+msgid_plural "Are you sure you want to permanently delete these %1 items?"
+msgstr[0] "Biztosan véglegesen törli ezt az elemet?"
+msgstr[1] "Biztosan véglegesen törli ezt a %1 elemet?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete everything in the Recycle Bin?"
+msgstr "Biztosan véglegesen törli a Lomtár teljes tartalmát?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this folder?"
+msgstr "Biztosan véglegesen törli ezt a mappát?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Are you sure you want to permanently delete this file?"
+msgstr "Biztosan véglegesen törli ezt a fájlt?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Merge folders"
+msgstr "Mappák egyesítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Replace or skip files"
+msgstr "Fájlok cseréje vagy kihagyása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label item type"
+msgid "File folder"
+msgstr "Fájlmappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "No"
+msgstr "Nem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Something went wrong"
+msgstr "Hiba történt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Try again"
+msgstr "Újra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Files"
+msgstr "Files"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Copying %1 item from %2 to %3"
+msgid_plural "Copying %1 items from %2 to %3"
+msgstr[0] "%1 elem másolása innen: %2, ide: %3"
+msgstr[1] "%1 elem másolása innen: %2, ide: %3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Copying %1 item to %2"
+msgid_plural "Copying %1 items to %2"
+msgstr[0] "%1 elem másolása ide: %2"
+msgstr[1] "%1 elem másolása ide: %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Copying %1 item"
+msgid_plural "Copying %1 items"
+msgstr[0] "%1 elem másolása"
+msgstr[1] "%1 elem másolása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Moving %1 item from %2 to %3"
+msgid_plural "Moving %1 items from %2 to %3"
+msgstr[0] "%1 elem áthelyezése innen: %2, ide: %3"
+msgstr[1] "%1 elem áthelyezése innen: %2, ide: %3"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Moving %1 item to %2"
+msgid_plural "Moving %1 items to %2"
+msgstr[0] "%1 elem áthelyezése ide: %2"
+msgstr[1] "%1 elem áthelyezése ide: %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Moving %1 item"
+msgid_plural "Moving %1 items"
+msgstr[0] "%1 elem áthelyezése"
+msgstr[1] "%1 elem áthelyezése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Creating %1 shortcut in %2"
+msgid_plural "Creating %1 shortcuts in %2"
+msgstr[0] "%1 parancsikon létrehozása itt: %2"
+msgstr[1] "%1 parancsikon létrehozása itt: %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Creating %1 shortcut"
+msgid_plural "Creating %1 shortcuts"
+msgstr[0] "%1 parancsikon létrehozása"
+msgstr[1] "%1 parancsikon létrehozása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Deleting %1 item from %2"
+msgid_plural "Deleting %1 items from %2"
+msgstr[0] "%1 elem törlése innen: %2"
+msgstr[1] "%1 elem törlése innen: %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Deleting %1 item"
+msgid_plural "Deleting %1 items"
+msgstr[0] "%1 elem törlése"
+msgstr[1] "%1 elem törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Permanently deleting %1 item from %2"
+msgid_plural "Permanently deleting %1 items from %2"
+msgstr[0] "%1 elem végleges törlése innen: %2"
+msgstr[1] "%1 elem végleges törlése innen: %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Permanently deleting %1 item"
+msgid_plural "Permanently deleting %1 items"
+msgstr[0] "%1 elem végleges törlése"
+msgstr[1] "%1 elem végleges törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Working on your files"
+msgstr "Munka a fájlokon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the trash"
+msgid "Recycle Bin"
+msgstr "Lomtár"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the home folder"
+msgid "Home"
+msgstr "Kezdőlap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the whole computer"
+msgid "This PC"
+msgstr "Ez a számítógép"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info items left, then their size"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info progress"
+msgid "Paused - %1% complete"
+msgstr "Szüneteltetve – %1% kész"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info progress, the copy is over and the drive is still being written"
+msgid "Finishing writing - %1% complete"
+msgstr "Írás befejezése – %1% kész"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info progress"
+msgid "%1% complete"
+msgstr "%1% kész"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Speed: %1"
+msgstr "Sebesség: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window progress of file operations"
+msgid "%1% complete"
+msgstr "%1% kész"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info speed of a copy, %1 is like 112 MB"
+msgid "%1/s"
+msgstr "%1/s"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info time left"
+msgid "Calculating…"
+msgstr "Számítás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info time left"
+msgid "A few seconds"
+msgstr "Néhány másodperc"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info time left"
+msgid "About %1 second"
+msgid_plural "About %1 seconds"
+msgstr[0] "Körülbelül %1 másodperc"
+msgstr[1] "Körülbelül %1 másodperc"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info time left"
+msgid "About %1 minute"
+msgid_plural "About %1 minutes"
+msgstr[0] "Körülbelül %1 perc"
+msgstr[1] "Körülbelül %1 perc"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info time left"
+msgid "About %1 hour"
+msgid_plural "About %1 hours"
+msgstr[0] "Körülbelül %1 óra"
+msgstr[1] "Körülbelül %1 óra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 óra"
+msgstr[1] "%1 óra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 perc"
+msgstr[1] "%1 perc"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info time left, %1 hours and %2 minutes"
+msgid "About %1 and %2"
+msgstr "Körülbelül %1 és %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is a file name"
+msgid "Deleted %1"
+msgstr "Törölve: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Deleted %1 item"
+msgid_plural "Deleted %1 items"
+msgstr[0] "%1 elem törölve"
+msgstr[1] "%1 elem törölve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Undo"
+msgstr "Visszavonás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Protected archive"
+msgstr "Védett archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the archive a password is asked for"
+msgid "Archive:"
+msgstr "Archívum:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files can't change a protected archive."
+msgstr "A Files nem tudja módosítani a védett archívumot."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the page with the drives and folders of the computer"
+msgid "This PC"
+msgstr "Ez a számítógép"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label Files' start page"
+msgid "Home"
+msgstr "Kezdőlap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the page with all pictures"
+msgid "Gallery"
+msgstr "Galéria"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label computers and shared folders on the network"
+msgid "Network"
+msgstr "Hálózat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label recently used files"
+msgid "Recent"
+msgstr "Legutóbbiak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a drive with no name"
+msgid "Local Disk"
+msgstr "Helyi lemez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label a USB stick or disk with no name"
+msgid "USB Drive"
+msgstr "USB-meghajtó"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label known folder"
+msgid "Desktop"
+msgstr "Asztal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label known folder"
+msgid "Documents"
+msgstr "Dokumentumok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label known folder"
+msgid "Downloads"
+msgstr "Letöltések"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label known folder"
+msgid "Music"
+msgstr "Zene"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label known folder"
+msgid "Pictures"
+msgstr "Képek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label known folder"
+msgid "Videos"
+msgstr "Videók"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the drive Raye is installed on"
+msgid "Raye"
+msgstr "Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label phones and cameras plugged into the computer"
+msgid "Phones and cameras"
+msgstr "Telefonok és kamerák"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the results of a search"
+msgid "Search results"
+msgstr "Keresési találatok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label %1 is the folder searched"
+msgid "Search results in %1"
+msgstr "Keresési találatok itt: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Cut"
+msgstr "Kivágás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Copy"
+msgstr "Másolás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Paste"
+msgstr "Beillesztés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Rename"
+msgstr "Átnevezés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Share"
+msgstr "Megosztás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Delete"
+msgstr "Törlés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Open"
+msgstr "Megnyitás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Open with"
+msgstr "Társítás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Open in new tab"
+msgstr "Megnyitás új lapon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Open in new window"
+msgstr "Megnyitás új ablakban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Open file location"
+msgstr "Fájl helyének megnyitása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Pin to Quick access"
+msgstr "Rögzítés a Gyorseléréshez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Map network drive…"
+msgstr "Hálózati meghajtó csatlakoztatása…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu remove a network drive"
+msgid "Disconnect"
+msgstr "Leválasztás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Add to Favorites"
+msgstr "Hozzáadás a Kedvencekhez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Compress to"
+msgstr "Tömörítés ebbe"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu compress to"
+msgid "ZIP file"
+msgstr "ZIP-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu compress to"
+msgid "7z file"
+msgstr "7z-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu compress to"
+msgid "tar.zst file"
+msgstr "tar.zst-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu compress to"
+msgid "Additional options…"
+msgstr "További lehetőségek…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Extract all…"
+msgstr "Az összes kibontása…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Extract here"
+msgstr "Kibontás ide"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Extract to a new folder"
+msgstr "Kibontás új mappába"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Set as desktop background"
+msgstr "Beállítás asztali háttérképként"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Rotate right"
+msgstr "Forgatás jobbra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Rotate left"
+msgstr "Forgatás balra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Copy as path"
+msgstr "Másolás elérési útként"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Create shortcut"
+msgstr "Parancsikon létrehozása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu eject a drive or disc"
+msgid "Eject"
+msgstr "Kiadás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu erase a drive and prepare it"
+msgid "Format…"
+msgstr "Formázás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu put back from the Recycle Bin"
+msgid "Restore"
+msgstr "Visszaállítás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Empty Recycle Bin"
+msgstr "Lomtár ürítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "View"
+msgstr "Nézet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Sort by"
+msgstr "Rendezés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Refresh"
+msgstr "Frissítés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu create a new item"
+msgid "New"
+msgstr "Új"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Show more options"
+msgstr "További lehetőségek megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu open with"
+msgid "Choose another app"
+msgstr "Másik alkalmazás választása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Open as administrator"
+msgstr "Megnyitás rendszergazdaként"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Unpin from Quick access"
+msgstr "Feloldás a Gyorselérésből"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Remove from Favorites"
+msgstr "Eltávolítás a Kedvencekből"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu group by"
+msgid "(None)"
+msgstr "(Nincs)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu group by"
+msgid "Name"
+msgstr "Név"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu group by"
+msgid "Date modified"
+msgstr "Módosítás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu group by"
+msgid "Type"
+msgstr "Típus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu group by"
+msgid "Size"
+msgstr "Méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item the name of a new shortcut, %1 is the item's name"
+msgid "%1 - Shortcut"
+msgstr "%1 – Parancsikon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item navigation pane"
+msgid "Home"
+msgstr "Kezdőlap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item navigation pane"
+msgid "Gallery"
+msgstr "Galéria"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item navigation pane"
+msgid "This PC"
+msgstr "Ez a számítógép"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item navigation pane"
+msgid "Network"
+msgstr "Hálózat"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item navigation pane"
+msgid "Recycle Bin"
+msgstr "Lomtár"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:accessible"
+msgid "Navigation pane"
+msgstr "Navigációs ablaktábla"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Eject"
+msgstr "Kiadás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item the system drive"
+msgid "Raye"
+msgstr "Raye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item a removable drive with no name"
+msgid "USB Drive"
+msgstr "USB-meghajtó"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Type the folder as \\\\server\\share."
+msgstr "A mappát \\\\kiszolgáló\\megosztás alakban adja meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Pick a folder inside your home folder."
+msgstr "Válasszon egy mappát a saját mappáján belül."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 already has files in it. Pick an empty folder."
+msgstr "A(z) %1 már tartalmaz fájlokat. Válasszon üres mappát."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 needs a user name and password."
+msgstr "A(z) %1 felhasználónevet és jelszót kér."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Map network drive"
+msgstr "Hálózati meghajtó csatlakoztatása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button connect the network drive"
+msgid "Finish"
+msgstr "Befejezés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button busy connecting"
+msgid "Connecting…"
+msgstr "Csatlakozás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Choose where the drive goes"
+msgstr "Válassza ki a meghajtó helyét"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The user name or password for %1 is not right."
+msgstr "A(z) %1 felhasználóneve vagy jelszava nem megfelelő."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 has no shared folder with that name."
+msgstr "A(z) %1 kiszolgálón nincs ilyen nevű megosztott mappa."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Can't reach %1. Check the name and that the computer is on."
+msgstr "A(z) %1 nem érhető el. Ellenőrizze a nevet, és hogy a számítógép be van-e kapcsolva."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The drive needs an empty folder of yours, in your home folder."
+msgstr "A meghajtóhoz egy saját, üres mappa szükséges az otthoni mappáján belül."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You aren't allowed to connect network drives."
+msgstr "Nincs engedélye hálózati meghajtók csatlakoztatására."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Couldn't connect to %1."
+msgstr "Nem sikerült csatlakozni ehhez: %1."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Couldn't disconnect %1. Close the files that are open on it, then try again."
+msgstr "Nem sikerült leválasztani: %1. Zárja be a rajta megnyitott fájlokat, majd próbálja újra."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title notification"
+msgid "Couldn't reconnect all network drives"
+msgstr "Nem sikerült az összes hálózati meghajtót újracsatlakoztatni"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info notification"
+msgid "%2 isn't connected. Open Files to connect it again."
+msgid_plural "%2 aren't connected. Open Files to connect them again."
+msgstr[0] "%2 nincs csatlakoztatva. Az újbóli csatlakoztatáshoz nyissa meg a Files alkalmazást."
+msgstr[1] "%2 nincsenek csatlakoztatva. Az újbóli csatlakoztatásukhoz nyissa meg a Files alkalmazást."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Select an app to open this .%1 file"
+msgstr "Válasszon alkalmazást a .%1 fájl megnyitásához"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Select an app to open this file"
+msgstr "Válasszon alkalmazást a fájl megnyitásához"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Always"
+msgstr "Mindig"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Just once"
+msgstr "Csak most"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Look for an app on this PC"
+msgstr "Alkalmazás keresése ezen a számítógépen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Folder options"
+msgstr "Mappa beállításai"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Alkalmaz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title the Home page of Files"
+msgid "Home"
+msgstr "Kezdőlap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title the Gallery page of Files"
+msgid "Gallery"
+msgstr "Galéria"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title the This PC page of Files"
+msgid "This PC"
+msgstr "Ez a számítógép"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Add a folder to Gallery"
+msgstr "Mappa hozzáadása a Galériához"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info drive space under its name"
+msgid "%1 free of %2"
+msgstr "%1 szabad, összesen: %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item a shared folder, then the computer it is on"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a network drive that is not connected right now"
+msgid "Disconnected"
+msgstr "Leválasztva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a network drive that does not answer"
+msgid "Unavailable"
+msgstr "Nem érhető el"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a USB drive that is plugged in but not opened yet"
+msgid "Click to open"
+msgstr "Kattintson a megnyitáshoz"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title section of This PC"
+msgid "Phones and cameras"
+msgstr "Telefonok és kamerák"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title section of This PC"
+msgid "Network locations"
+msgstr "Hálózati helyek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title section of This PC"
+msgid "Computers on the network"
+msgstr "Számítógépek a hálózaton"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title section of This PC"
+msgid "Devices and drives"
+msgstr "Eszközök és meghajtók"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "This drive could not be opened."
+msgstr "A meghajtó nem nyitható meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Confirm Save As"
+msgstr "Mentés másként megerősítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is a file name"
+msgid "%1 already exists. Do you want to replace it?"
+msgstr "A(z) %1 már létezik. Lecseréli?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 file already exists. Do you want to replace it?"
+msgid_plural "%1 files already exist. Do you want to replace them?"
+msgstr[0] "%1 fájl már létezik. Lecseréli?"
+msgstr[1] "%1 fájl már létezik. Lecseréli őket?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button replace the file"
+msgid "Yes"
+msgstr "Igen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button keep the file"
+msgid "No"
+msgstr "Nem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Open"
+msgstr "Megnyitás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Select folder"
+msgstr "Mappa kiválasztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "Save as"
+msgstr "Mentés másként"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "Search this folder"
+msgstr "Keresés ebben a mappában"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "New folder"
+msgstr "Új mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button how the files are shown"
+msgid "View"
+msgstr "Nézet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "File name:"
+msgstr "Fájlnév:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:textbox"
+msgid "Folder:"
+msgstr "Mappa:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 file will be saved in the folder on screen."
+msgid_plural "%1 files will be saved in the folder on screen."
+msgstr[0] "%1 fájl lesz mentve a képernyőn látható mappába."
+msgstr[1] "%1 fájl lesz mentve a képernyőn látható mappába."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox"
+msgid "Save as type:"
+msgstr "Fájl típusa:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label:listbox"
+msgid "Type of file:"
+msgstr "Fájltípus:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Megnyitás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Select folder"
+msgstr "Mappa kiválasztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Save"
+msgstr "Mentés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose a file on this PC."
+msgstr "Válasszon egy fájlt ezen a számítógépen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is a file name"
+msgid "%1\nFile not found. Check the file name and try again."
+msgstr "%1\nA fájl nem található. Ellenőrizze a fájlnevet, és próbálja újra."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose one file."
+msgstr "Válasszon egy fájlt."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose one folder."
+msgstr "Válasszon egy mappát."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose a folder on this PC."
+msgstr "Válasszon egy mappát ezen a számítógépen."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is a folder name"
+msgid "%1\nFolder not found. Check the name and try again."
+msgstr "%1\nA mappa nem található. Ellenőrizze a nevet, és próbálja újra."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is a folder"
+msgid "%1\nFolder not found. Check the name and try again."
+msgstr "%1\nA mappa nem található. Ellenőrizze a nevet, és próbálja újra."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window"
+msgid "New folder"
+msgstr "Új mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:intext the name a new folder starts with"
+msgid "New folder"
+msgstr "Új mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title the part of the system that shows Open and Save dialogs"
+msgid "File dialogs"
+msgstr "Fájlpárbeszédablakok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:shell"
+msgid "Ask which app opens these files, then open them."
+msgstr "Kérdezze meg, melyik alkalmazás nyissa meg ezeket a fájlokat, majd nyissa meg őket."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:shell"
+msgid "Files to open."
+msgstr "Megnyitandó fájlok."
+
+# Machine translation (2026-12), please review.
+msgctxt "@item:inlistbox a file type and its name patterns"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item size, then the exact count of bytes"
+msgid "%1 (%2 bytes)"
+msgstr "%1 (%2 bájt)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item a range of dates"
+msgid "%1 – %2"
+msgstr "%1 – %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane"
+msgid "Type"
+msgstr "Típus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane"
+msgid "Size"
+msgstr "Méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane"
+msgid "Location"
+msgstr "Hely"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane"
+msgid "Date modified"
+msgstr "Módosítás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane"
+msgid "Date created"
+msgstr "Létrehozás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "%1 elem kijelölve"
+msgstr[1] "%1 elem kijelölve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane, the size of every selected file"
+msgid "Total size"
+msgstr "Teljes méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item width × height in pixels"
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label details pane"
+msgid "Dimensions"
+msgstr "Méretek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title details pane"
+msgid "Properties"
+msgstr "Tulajdonságok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info font sample, a sentence with every letter"
+msgid "The quick brown fox jumps over the lazy dog. 1234567890"
+msgstr "Árvíztűrő tükörfúrógép. 1234567890"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info preview pane"
+msgid "Select a file to preview."
+msgstr "Válasszon egy fájlt az előnézethez."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info preview pane"
+msgid "No preview available."
+msgstr "Nincs elérhető előnézet."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info file size"
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 bájt"
+msgstr[1] "%1 bájt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label owner of a file: the person using the computer"
+msgid "You"
+msgstr "Ön"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label owner of a file: the system"
+msgid "System"
+msgstr "Rendszer"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info size of a file, then its exact size"
+msgid "%2 (%3 byte)"
+msgid_plural "%2 (%3 bytes)"
+msgstr[0] "%2 (%3 bájt)"
+msgstr[1] "%2 (%3 bájt)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info what a folder holds, e.g. 12 files, 3 folders"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 fájl"
+msgstr[1] "%1 fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "%1 folder"
+msgid_plural "%1 folders"
+msgstr[0] "%1 mappa"
+msgstr[1] "%1 mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a date then a time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label size of a picture or video in pixels"
+msgid "Dimensions"
+msgstr "Méretek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info width x height"
+msgid "%1 x %2"
+msgstr "%1 x %2"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info type of a drive"
+msgid "Local Disk"
+msgstr "Helyi lemez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info type of a folder"
+msgid "File folder"
+msgstr "Fájlmappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info file type, then its extension"
+msgid "%1 (.%2)"
+msgstr "%1 (.%2)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info several files chosen"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elem"
+msgstr[1] "%1 elem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info type of several items"
+msgid "Several types"
+msgstr "Több típus"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info items from different folders"
+msgid "Several locations"
+msgstr "Több hely"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info type of a shared folder connected as a drive"
+msgid "Network drive"
+msgstr "Hálózati meghajtó"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info connected without a user name"
+msgid "Guest"
+msgstr "Vendég"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info type of a computer seen on the network"
+msgid "Computer on the network"
+msgstr "Számítógép a hálózaton"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info type of a shared folder not connected as a drive"
+msgid "Network location"
+msgstr "Hálózati hely"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "You can't change who can open \"%1\"."
+msgstr "Nem módosíthatja, ki nyithatja meg ezt: „%1”."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "A file name can't be empty or contain /."
+msgstr "A fájlnév nem lehet üres, és nem tartalmazhat / jelet."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "There is already a file named \"%1\" here."
+msgstr "Itt már van „%1” nevű fájl."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "\"%1\" could not be renamed."
+msgstr "„%1” nem nevezhető át."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "\"%1\" could not be hidden."
+msgstr "„%1” nem rejthető el."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:window, %1 is a file name"
+msgid "%1 Properties"
+msgstr "%1 tulajdonságai"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "Password"
+msgstr "Jelszó"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label archive file name"
+msgid "Name"
+msgstr "Név"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the folder an archive is saved in"
+msgid "Save in"
+msgstr "Mentés helye"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Browse…"
+msgstr "Tallózás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label archive format"
+msgid "Format"
+msgstr "Formátum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "RAR archives open in Files but can't be made: the format is closed. 7z packs as tightly."
+msgstr "A RAR-archívumok megnyithatók a Files alkalmazásban, de nem hozhatók létre: a formátum zárt. A 7z ugyanolyan szorosan tömörít."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label compression level"
+msgid "Level"
+msgstr "Szint"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item compression level"
+msgid "Fastest"
+msgstr "Leggyorsabb"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item compression level"
+msgid "Store"
+msgstr "Tárolás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item compression level"
+msgid "Fast"
+msgstr "Gyors"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item compression level"
+msgid "Normal"
+msgstr "Normál"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item compression level"
+msgid "Maximum"
+msgstr "Maximális"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item compression level"
+msgid "Ultra"
+msgstr "Ultra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Password"
+msgstr "Jelszó"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "No password"
+msgstr "Nincs jelszó"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "tar can't be protected"
+msgstr "a tar nem védhető jelszóval"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "Type it again"
+msgstr "Írja be újra"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Confirm password"
+msgstr "Jelszó megerősítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Hide file names too (AES-256)"
+msgstr "A fájlnevek elrejtése is (AES-256)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Advanced options ⌄"
+msgstr "Speciális beállítások ⌄"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Fewer options ⌃"
+msgstr "Kevesebb beállítás ⌃"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label compression of a tar"
+msgid "Compression"
+msgstr "Tömörítés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label compression method"
+msgid "Method"
+msgstr "Módszer"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Dictionary"
+msgstr "Szótár"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label compression word size"
+msgid "Word size"
+msgstr "Szóméret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Solid blocks"
+msgstr "Tömbös tömörítés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label processor threads"
+msgid "Threads"
+msgstr "Szálak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Split into parts"
+msgstr "Részekre osztás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item part size"
+msgid "700 MB (CD)"
+msgstr "700 MB (CD)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item no split"
+msgid "Don't split"
+msgstr "Nincs felosztás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item part size"
+msgid "4 GB (FAT32 drive)"
+msgstr "4 GB (FAT32 meghajtó)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item part size"
+msgid "Other size…"
+msgstr "Egyéb méret…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label what to do with an existing archive"
+msgid "If it exists"
+msgstr "Ha már létezik"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item"
+msgid "Add and replace files"
+msgstr "Fájlok hozzáadása és cseréje"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item"
+msgid "Make a new archive"
+msgstr "Új archívum készítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item"
+msgid "Add newer files only"
+msgstr "Csak az újabb fájlok hozzáadása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item"
+msgid "Synchronize"
+msgstr "Szinkronizálás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label zip encryption"
+msgid "Encryption"
+msgstr "Titkosítás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label size of each part"
+msgid "Part size"
+msgstr "Rész mérete"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder an example part size"
+msgid "250 MB"
+msgstr "250 MB"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item zip encryption"
+msgid "ZipCrypto (opens in Windows)"
+msgstr "ZipCrypto (Windowsban is megnyílik)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label file name patterns to leave out"
+msgid "Leave out"
+msgstr "Kihagyás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Delete the files after (to the Recycle Bin)"
+msgstr "Fájlok törlése utána (a Lomtárba)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Keep symbolic links"
+msgstr "Szimbolikus hivatkozások megtartása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Store last opened time"
+msgstr "Utolsó megnyitás idejének tárolása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Store creation time"
+msgstr "Létrehozás idejének tárolása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label saved settings"
+msgid "Profile"
+msgstr "Profil"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item no saved profile picked"
+msgid "—"
+msgstr "—"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "Name for these settings"
+msgstr "A beállítások neve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Profile name"
+msgstr "Profil neve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Files will be extracted to this folder:"
+msgstr "A fájlok ebbe a mappába lesznek kibontva:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "Folder"
+msgstr "Mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Show extracted files when complete"
+msgstr "A kibontott fájlok megjelenítése a végén"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button the menu part of a split button"
+msgid "More options"
+msgstr "További lehetőségek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button folders shown in Gallery"
+msgid "Collection"
+msgstr "Gyűjtemény"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu add a folder to Gallery"
+msgid "Add a folder…"
+msgstr "Mappa hozzáadása…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info empty Gallery"
+msgid "Pictures and videos you save in Pictures will show here."
+msgstr "A Képek mappába mentett képek és videók itt jelennek meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Pin to Quick access"
+msgstr "Rögzítés a Gyorseléréshez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Unpin from Quick access"
+msgstr "Feloldás a Gyorselérésből"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Open file location"
+msgstr "Fájl helyének megnyitása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Add to Favorites"
+msgstr "Hozzáadás a Kedvencekhez"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Remove from Favorites"
+msgstr "Eltávolítás a Kedvencekből"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group files to go back to"
+msgid "Continue"
+msgstr "Folytatás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Quick access"
+msgstr "Gyorselérés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Show less"
+msgstr "Kevesebb megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Show more"
+msgstr "Több megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Pin folders here to get to them quickly."
+msgstr "Rögzítsen ide mappákat, hogy gyorsan elérhesse őket."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:tab"
+msgid "Recent"
+msgstr "Legutóbbiak"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:tab"
+msgid "Favorites"
+msgstr "Kedvencek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Name"
+msgstr "Név"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Date accessed"
+msgstr "Utolsó hozzáférés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Date modified"
+msgstr "Módosítás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Location"
+msgstr "Hely"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files you open will show here."
+msgstr "A megnyitott fájlok itt jelennek meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files you add to Favorites will show here."
+msgstr "A Kedvencekhez adott fájlok itt jelennek meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The destination already has a folder named \"%1\"."
+msgstr "A célhelyen már van „%1” nevű mappa."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The source and destination file names are the same."
+msgstr "A forrás- és a célfájl neve azonos."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The destination already has a file named \"%1\"."
+msgstr "A célhelyen már van „%1” nevű fájl."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "If files in it have the same names, you'll be asked about each of them. Merge the folders?"
+msgstr "Ha a benne lévő fájlok neve megegyezik, mindegyikről külön kérdezünk. Egyesíti a mappákat?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Files go into the folder that is already there"
+msgstr "A fájlok a már meglévő mappába kerülnek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Merge the folders"
+msgstr "Mappák egyesítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Leave both folders as they are"
+msgstr "Mindkét mappa maradjon változatlan"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Skip this folder"
+msgstr "A mappa kihagyása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Replace the file in the destination"
+msgstr "A célhelyen lévő fájl cseréje"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Leave the file in the destination as it is"
+msgstr "A célhelyen lévő fájl maradjon változatlan"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Skip this file"
+msgstr "A fájl kihagyása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Choose which files to keep"
+msgstr "A megtartandó fájlok kiválasztása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Compare info for both files"
+msgstr "A két fájl adatainak összehasonlítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Files from %1"
+msgstr "Fájlok innen: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Files to copy"
+msgstr "Másolandó fájlok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Files already in %1"
+msgstr "Már meglévő fájlok itt: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:column"
+msgid "Files already there"
+msgstr "Már meglévő fájlok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Newer"
+msgstr "Újabb"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Do this for all current items"
+msgstr "Ezt tegye az összes jelenlegi elemmel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Type: %1"
+msgstr "Típus: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Size: %1"
+msgstr "Méret: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Date modified: %1"
+msgstr "Módosítás dátuma: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Pause"
+msgstr "Szünet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Resume"
+msgstr "Folytatás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Name:"
+msgstr "Név:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Time remaining:"
+msgstr "Hátralévő idő:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Items remaining:"
+msgstr "Hátralévő elemek:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "The files are being written to the drive. Don't remove it until this is done."
+msgstr "A fájlok kiírása folyik a meghajtóra. Ne távolítsa el, amíg be nem fejeződik."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Fewer details"
+msgstr "Kevesebb részlet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "More details"
+msgstr "További részletek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Pick the shared folder and where it shows up. You'll find it in This PC and in the navigation pane."
+msgstr "Válassza ki a megosztott mappát és a megjelenés helyét. Az Ez a számítógép oldalon és a navigációs ablaktáblán találja majd."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label shared folder on another computer"
+msgid "Folder:"
+msgstr "Mappa:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder a shared folder"
+msgid "\\\\server\\share"
+msgstr "\\\\kiszolgáló\\megosztás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info example of a shared folder"
+msgid "Example: \\\\server\\share"
+msgstr "Példa: \\\\kiszolgáló\\megosztás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label name of the drive"
+msgid "Name:"
+msgstr "Név:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label where the drive shows up"
+msgid "Location:"
+msgstr "Hely:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button pick another folder"
+msgid "Browse…"
+msgstr "Tallózás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Reconnect at sign-in"
+msgstr "Újracsatlakozás bejelentkezéskor"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Connect using different credentials"
+msgstr "Csatlakozás más hitelesítő adatokkal"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "User name:"
+msgstr "Felhasználónév:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "name or DOMAIN\\name"
+msgstr "név vagy TARTOMÁNY\\név"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Password:"
+msgstr "Jelszó:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check keep the password in the wallet"
+msgid "Remember my credentials"
+msgstr "Hitelesítő adatok megjegyzése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Apps on this PC"
+msgstr "Alkalmazások ezen a számítógépen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Recommended apps"
+msgstr "Ajánlott alkalmazások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "No app on this PC opens this kind of file."
+msgstr "Ezen a számítógépen egyik alkalmazás sem nyitja meg ezt a fájltípust."
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "More apps"
+msgstr "További alkalmazások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info the app now used for this type"
+msgid "Current default"
+msgstr "Jelenlegi alapértelmezett"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Look for an app on this PC"
+msgstr "Alkalmazás keresése ezen a számítógépen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Find an app in the Store"
+msgstr "Alkalmazás keresése az Áruházban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:tab"
+msgid "General"
+msgstr "Általános"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:tab"
+msgid "Search"
+msgstr "Keresés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:tab"
+msgid "View"
+msgstr "Nézet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Open Files to"
+msgstr "A Files megnyitása itt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio"
+msgid "Home"
+msgstr "Kezdőlap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio"
+msgid "This PC"
+msgstr "Ez a számítógép"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Browse folders"
+msgstr "Mappák tallózása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio"
+msgid "Open each folder in the same window"
+msgstr "Minden mappa ugyanabban az ablakban nyíljon meg"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio"
+msgid "Open each folder in its own window"
+msgstr "Minden mappa saját ablakban nyíljon meg"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Click items as follows"
+msgstr "Elemekre kattintás módja"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio"
+msgid "Single-click to open an item (point to select)"
+msgstr "Megnyitás egy kattintással (kijelölés rámutatással)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:radio"
+msgid "Double-click to open an item (single-click to select)"
+msgstr "Megnyitás dupla kattintással (kijelölés egy kattintással)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Privacy"
+msgstr "Adatvédelem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Show recently used files"
+msgstr "Legutóbb használt fájlok megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Show frequently used folders"
+msgstr "Gyakran használt mappák megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Show files from Favorites"
+msgstr "Fájlok megjelenítése a Kedvencekből"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Clear Files history"
+msgstr "A Files előzményeinek törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Törlés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info the history is gone"
+msgid "Cleared"
+msgstr "Törölve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Restore defaults"
+msgstr "Alapértékek visszaállítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Folder views"
+msgstr "Mappanézetek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Folders you changed keep their own view. Reset folders to give them all the default view again."
+msgstr "A módosított mappák megtartják saját nézetüket. A mappák alaphelyzetbe állításával mind újra az alapértelmezett nézetet kapja."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Reset folders"
+msgstr "Mappák alaphelyzetbe állítása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info the folders were reset"
+msgid "Folders reset"
+msgstr "A mappák alaphelyzetbe állítva"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Advanced settings"
+msgstr "Speciális beállítások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Always show icons, never thumbnails"
+msgstr "Mindig ikonok, soha ne miniatűrök"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Show hidden files and folders"
+msgstr "Rejtett fájlok és mappák megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Hide extensions for known file types"
+msgstr "Ismert fájltípusok kiterjesztésének elrejtése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Show status bar"
+msgstr "Állapotsor megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Decrease space between items (compact view)"
+msgstr "Az elemek közötti térköz csökkentése (tömör nézet)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Use check boxes to select items"
+msgstr "Elemek kijelölése jelölőnégyzetekkel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "Navigation pane"
+msgstr "Navigációs ablaktábla"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Show all folders"
+msgstr "Az összes mappa megjelenítése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Expand to open folder"
+msgstr "Kibontás a megnyitott mappáig"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group"
+msgid "When searching"
+msgstr "Keresés közben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check"
+msgid "Search file contents as well as names"
+msgstr "Keresés a fájlok tartalmában is, nem csak a nevekben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Searches take longer to get ready when file contents are included."
+msgstr "A fájltartalommal együtt a keresések előkészítése tovább tart."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Search settings"
+msgstr "Keresési beállítások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:tab"
+msgid "Security"
+msgstr "Biztonság"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:tab"
+msgid "Details"
+msgstr "Részletek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Name"
+msgstr "Név"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Opens with:"
+msgstr "Megnyitás ezzel:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info no app opens this file"
+msgid "No app chosen"
+msgstr "Nincs kiválasztott alkalmazás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button choose the app that opens a file"
+msgid "Change…"
+msgstr "Módosítás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Location:"
+msgstr "Hely:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Size:"
+msgstr "Méret:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info still counting"
+msgid "Counting…"
+msgstr "Számolás…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Size on disk:"
+msgstr "Lemezen foglalt hely:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Contains:"
+msgstr "Tartalma:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Created:"
+msgstr "Létrehozva:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Modified:"
+msgstr "Módosítva:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Accessed:"
+msgstr "Utolsó hozzáférés:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Attributes:"
+msgstr "Attribútumok:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check file attribute"
+msgid "Read-only"
+msgstr "Írásvédett"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option:check file attribute"
+msgid "Hidden"
+msgstr "Rejtett"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "File system:"
+msgstr "Fájlrendszer:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label computer a share is on"
+msgid "Computer:"
+msgstr "Számítógép:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label network protocol"
+msgid "Connected through:"
+msgstr "Kapcsolat típusa:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label user name used for a share"
+msgid "Signed in as:"
+msgstr "Bejelentkezve mint:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label folder a network drive is in"
+msgid "Shown in:"
+msgstr "Megjelenés helye:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label drive space"
+msgid "Used space:"
+msgstr "Foglalt terület:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label drive space"
+msgid "Free space:"
+msgstr "Szabad terület:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label drive space"
+msgid "Capacity:"
+msgstr "Kapacitás:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Free up space by removing temporary files, old updates and restore points you no longer need."
+msgstr "Szabadítson fel helyet a már nem szükséges ideiglenes fájlok, régi frissítések és visszaállítási pontok eltávolításával."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button free up space on a drive"
+msgid "Clean up"
+msgstr "Tisztítás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Owner:"
+msgstr "Tulajdonos:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Group:"
+msgstr "Csoport:"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Who can open this folder"
+msgstr "Ki nyithatja meg ezt a mappát"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Who can open this file"
+msgstr "Ki nyithatja meg ezt a fájlt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label permission for the owner"
+msgid "Owner (%1)"
+msgstr "Tulajdonos (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label permission for the group"
+msgid "Group (%1)"
+msgstr "Csoport (%1)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label permission for everyone else"
+msgid "Everyone else"
+msgstr "Mindenki más"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option permission"
+msgid "None"
+msgstr "Nincs"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option permission"
+msgid "Read"
+msgstr "Olvasás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@option permission"
+msgid "Read and write"
+msgstr "Olvasás és írás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Only the owner can change who can open this."
+msgstr "Csak a tulajdonos módosíthatja, ki nyithatja meg."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button the full permissions dialog"
+msgid "Advanced settings…"
+msgstr "Speciális beállítások…"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title the targets of the share flyout"
+msgid "Share with"
+msgstr "Megosztás ezzel"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button every share target, in a list"
+msgid "More options"
+msgstr "További lehetőségek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button back to the share row"
+msgid "Back"
+msgstr "Vissza"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title every share target"
+msgid "More options"
+msgstr "További lehetőségek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info %1 is the reason"
+msgid "Couldn't share. %1"
+msgstr "A megosztás nem sikerült. %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Vissza"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info This PC with no drive"
+msgid "No drives found."
+msgstr "Nem található meghajtó."
+
+# Machine translation (2026-12), please review.
+msgctxt "@label"
+msgid "Recent searches"
+msgstr "Legutóbbi keresések"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Recent searches"
+msgstr "Legutóbbi keresések"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Clear search history"
+msgstr "Keresési előzmények törlése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@label the search box"
+msgid "Search"
+msgstr "Keresés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button the search options menu"
+msgid "Search options"
+msgstr "Keresési beállítások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Close search"
+msgstr "Keresés bezárása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:menu"
+msgid "Search options"
+msgstr "Keresési beállítások"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:menu"
+msgid "Date modified"
+msgstr "Módosítás dátuma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "Any time"
+msgstr "Bármikor"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "Today"
+msgstr "Ma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "Yesterday"
+msgstr "Tegnap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "This week"
+msgstr "Ezen a héten"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "Last week"
+msgstr "Múlt héten"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "This month"
+msgstr "Ebben a hónapban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "Last month"
+msgstr "Múlt hónapban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "This year"
+msgstr "Idén"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu date modified"
+msgid "Last year"
+msgstr "Tavaly"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:menu file kind"
+msgid "Kind"
+msgstr "Fajta"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file kind"
+msgid "Any kind"
+msgstr "Bármilyen fajta"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file kind"
+msgid "Folder"
+msgstr "Mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file kind"
+msgid "Document"
+msgstr "Dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file kind"
+msgid "Picture"
+msgstr "Kép"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file kind"
+msgid "Music"
+msgstr "Zene"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file kind"
+msgid "Video"
+msgstr "Videó"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file kind"
+msgid "Compressed folder"
+msgstr "Tömörített mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:menu file size"
+msgid "Size"
+msgstr "Méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Any size"
+msgstr "Bármilyen méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Empty (0 KB)"
+msgstr "Üres (0 KB)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Tiny (0 – 16 KB)"
+msgstr "Apró (0 – 16 KB)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Small (16 KB – 1 MB)"
+msgstr "Kicsi (16 KB – 1 MB)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Medium (1 – 128 MB)"
+msgstr "Közepes (1 – 128 MB)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Large (128 MB – 1 GB)"
+msgstr "Nagy (128 MB – 1 GB)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Huge (1 – 4 GB)"
+msgstr "Hatalmas (1 – 4 GB)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu file size"
+msgid "Gigantic (> 4 GB)"
+msgstr "Óriási (> 4 GB)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Search file contents"
+msgstr "Keresés a fájlok tartalmában"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu where to search"
+msgid "Current folder"
+msgstr "Jelenlegi mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu where to search"
+msgid "All subfolders"
+msgstr "Összes almappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder the search box"
+msgid "Search"
+msgstr "Keresés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder the search box, %1 is the folder"
+msgid "Search %1"
+msgstr "Keresés itt: %1"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info"
+msgid "Sharing isn't available right now."
+msgstr "A megosztás most nem érhető el."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info the files being shared"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elem"
+msgstr[1] "%1 elem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button share target: copy the files"
+msgid "Copy"
+msgstr "Másolás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button share target: copy the address of network files"
+msgid "Copy link"
+msgstr "Hivatkozás másolása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button share target: a phone or computer paired with this one"
+msgid "Nearby devices"
+msgstr "Közeli eszközök"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button share target"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button share target: the mail app"
+msgid "Email"
+msgstr "E-mail"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button share target: save a copy somewhere else"
+msgid "Save a copy"
+msgstr "Másolat mentése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button share target"
+msgid "QR code"
+msgstr "QR-kód"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip"
+msgid "Close tab (Ctrl+W)"
+msgstr "Lap bezárása (Ctrl+W)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Close tab"
+msgstr "Lap bezárása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Close tab"
+msgstr "Lap bezárása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Close other tabs"
+msgstr "Többi lap bezárása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Close tabs to the right"
+msgstr "Jobbra lévő lapok bezárása"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Duplicate tab"
+msgstr "Lap kettőzése"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:inmenu"
+msgid "Move tab to new window"
+msgstr "Lap áthelyezése új ablakba"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "New tab"
+msgstr "Új lap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip"
+msgid "New tab (Ctrl+T)"
+msgstr "Új lap (Ctrl+T)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Minimize"
+msgstr "Kis méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Maximize"
+msgstr "Teljes méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Restore down"
+msgstr "Előző méret"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Bezárás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file size in whole kilobytes"
+msgid "%1 KB"
+msgstr "%1 KB"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "File folder"
+msgstr "Fájlmappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Text document"
+msgstr "Szöveges dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Log file"
+msgstr "Naplófájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Markdown file"
+msgstr "Markdown-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "CSV file"
+msgstr "CSV-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "HTML document"
+msgstr "HTML-dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "CSS file"
+msgstr "CSS-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "JavaScript file"
+msgstr "JavaScript-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "JSON file"
+msgstr "JSON-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "XML document"
+msgstr "XML-dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "YAML file"
+msgstr "YAML-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Python file"
+msgstr "Python-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "C source file"
+msgstr "C forrásfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "C++ source file"
+msgstr "C++ forrásfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "C header file"
+msgstr "C fejlécfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "C++ header file"
+msgstr "C++ fejlécfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Rich text document"
+msgstr "Rich Text-dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Calendar file"
+msgstr "Naptárfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Contact file"
+msgstr "Névjegyfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "PNG file"
+msgstr "PNG-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "JPG file"
+msgstr "JPG-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "GIF file"
+msgstr "GIF-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Bitmap image"
+msgstr "Bitkép"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "WEBP file"
+msgstr "WEBP-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "AVIF file"
+msgstr "AVIF-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "HEIC file"
+msgstr "HEIC-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "TIFF file"
+msgstr "TIFF-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "SVG document"
+msgstr "SVG-dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Icon"
+msgstr "Ikon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "PSD file"
+msgstr "PSD-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "MP3 file"
+msgstr "MP3-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "FLAC file"
+msgstr "FLAC-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "WAV file"
+msgstr "WAV-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "OGG file"
+msgstr "OGG-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "OPUS file"
+msgstr "OPUS-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "M4A file"
+msgstr "M4A-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "AAC file"
+msgstr "AAC-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "MP4 file"
+msgstr "MP4-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "MKV file"
+msgstr "MKV-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "WEBM file"
+msgstr "WEBM-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "MOV file"
+msgstr "MOV-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "AVI file"
+msgstr "AVI-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "PDF document"
+msgstr "PDF-dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "EPUB book"
+msgstr "EPUB-könyv"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Word document"
+msgstr "Word-dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Word 97-2003 document"
+msgstr "Word 97–2003-dokumentum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Excel worksheet"
+msgstr "Excel-munkalap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Excel 97-2003 worksheet"
+msgstr "Excel 97–2003-munkalap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "PowerPoint presentation"
+msgstr "PowerPoint-bemutató"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "PowerPoint 97-2003 presentation"
+msgstr "PowerPoint 97–2003-bemutató"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "OpenDocument text"
+msgstr "OpenDocument-szöveg"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "OpenDocument spreadsheet"
+msgstr "OpenDocument-munkafüzet"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "OpenDocument presentation"
+msgstr "OpenDocument-bemutató"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Compressed (zipped) folder"
+msgstr "Tömörített mappa"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "7Z archive"
+msgstr "7Z archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "RAR archive"
+msgstr "RAR archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "TAR archive"
+msgstr "TAR archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "TAR.GZ archive"
+msgstr "TAR.GZ archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "TAR.XZ archive"
+msgstr "TAR.XZ archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "TAR.BZ2 archive"
+msgstr "TAR.BZ2 archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "TAR.ZST archive"
+msgstr "TAR.ZST archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "GZ archive"
+msgstr "GZ archívum"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Disc image file"
+msgstr "Lemezképfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Application"
+msgstr "Alkalmazás"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Windows Installer package"
+msgstr "Windows Installer-csomag"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Application extension"
+msgstr "Alkalmazáskiterjesztés"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Windows batch file"
+msgstr "Windows kötegfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Shell script"
+msgstr "Héjparancsfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Shortcut"
+msgstr "Parancsikon"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Software package"
+msgstr "Szoftvercsomag"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "JAR file"
+msgstr "JAR-fájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "SQLite database"
+msgstr "SQLite-adatbázis"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "TrueType font file"
+msgstr "TrueType betűtípusfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "OpenType font file"
+msgstr "OpenType betűtípusfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@item file type"
+msgid "Web font file"
+msgstr "Webes betűtípusfájl"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip a command and its keyboard shortcut"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:tooltip the menu part of a split button"
+msgid "More options"
+msgstr "További lehetőségek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info accessible text of a drive usage bar"
+msgid "%1 % used"
+msgstr "%1% foglalt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Today"
+msgstr "Ma"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Yesterday"
+msgstr "Tegnap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Earlier this week"
+msgstr "A hét elején"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Last week"
+msgstr "Múlt héten"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Earlier this month"
+msgstr "A hónap elején"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Last month"
+msgstr "Múlt hónapban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Earlier this year"
+msgstr "Az év elején"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "A long time ago"
+msgstr "Régen"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Tomorrow"
+msgstr "Holnap"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Later this week"
+msgstr "A hét későbbi részében"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Next week"
+msgstr "Jövő héten"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Later this month"
+msgstr "A hónap későbbi részében"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Next month"
+msgstr "Jövő hónapban"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "Later this year"
+msgstr "Az év későbbi részében"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title:group date"
+msgid "A long time from now"
+msgstr "A távoli jövőben"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button status bar"
+msgid "Details"
+msgstr "Részletek"
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button status bar"
+msgid "Large icons"
+msgstr "Nagy ikonok"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status"
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elem"
+msgstr[1] "%1 elem"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status"
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "%1 elem kijelölve"
+msgstr[1] "%1 elem kijelölve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status size of empty files"
+msgid "0 bytes"
+msgstr "0 bájt"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:status %1 is '3 items selected', %2 a size"
+msgid "%1  %2"
+msgstr "%1  %2"
+
+# Machine translation (2026-12), please review.
+msgid "No items match your search."
+msgstr "Nincs a keresésnek megfelelő elem."
+
+# Machine translation (2026-12), please review.
+msgid "This folder is empty."
+msgstr "Ez a mappa üres."
