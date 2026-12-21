@@ -153,18 +153,17 @@ msgctxt "@action:inmenu"
 msgid "Configure Trash…"
 msgstr "A Kuka beállítása…"
 
+# Machine translation (2026-12), please review.
 #: dolphincontextmenu.cpp:169
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Select Home Location"
+#, kde-format
 msgctxt ""
 "@action:inmenu Restore the selected files that are in the trash to the place "
 "they lived at the moment they were trashed. Minimize the length of this "
 "string if possible."
 msgid "Restore to Former Location"
 msgid_plural "Restore to Former Locations"
-msgstr[0] "Válasszon saját helyet"
-msgstr[1] "Válasszon saját helyet"
+msgstr[0] "Visszaállítás az eredeti helyre"
+msgstr[1] "Visszaállítás az eredeti helyekre"
 
 #: dolphincontextmenu.cpp:232 dolphinmainwindow.cpp:1799
 #, kde-format
@@ -339,19 +338,14 @@ msgid_plural "Open %1 Terminals"
 msgstr[0] "%1 terminál megnyitása"
 msgstr[1] "%1 terminál megnyitása"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:1523
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Cannot create new folder: You do not have permission to create items in "
-#| "this folder."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Cannot create new file: You do not have permission to create items in this "
 "folder."
-msgstr ""
-"Nem lehet létrehozni új mappát: Nincs jogosultsága elemeket létrehozni ebben "
-"a mappában."
+msgstr "Nem lehet új fájlt létrehozni: Nincs jogosultsága elemek létrehozásához ebben a mappában."
 
 #: dolphinmainwindow.cpp:1525
 #, kde-format
@@ -624,26 +618,15 @@ msgctxt "@info:tooltip"
 msgid "Search for files and folders"
 msgstr "Mappák és fájlok keresése"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:1939
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:whatsthis find"
-#| msgid ""
-#| "<para>This helps you find files and folders by opening a <emphasis>search "
-#| "bar</emphasis>. There you can enter search terms and specify settings to "
-#| "find the items you are looking for.</para><para>Use this help again on "
-#| "the search bar so we can have a look at it while the settings are "
-#| "explained.</para>"
+#, kde-kuit-format
 msgctxt "@info:whatsthis find"
 msgid ""
 "<para>This helps you find files and folders by opening a <emphasis>search "
 "bar</emphasis>. There you can enter search terms and specify settings to "
 "find the items you are looking for.</para>"
-msgstr ""
-"<para>Ez segít Önnek fájlok és mappák keresésében egy <emphasis>keresősáv</"
-"emphasis> megnyitásával. Ott megadhat keresőkifejezéseket és beállításokat a "
-"keresett elemek megtalálásához.</para><para>Használja ezt a súgót a "
-"keresősávon, így vethet rá egy pillantást, miközben részletezzük a "
-"beállításokat.</para>"
+msgstr "<para>Ez segít fájlok és mappák keresésében a <emphasis>keresősáv</emphasis> megnyitásával. Ott megadhatja a keresőkifejezéseket, és beállításokat adhat meg a keresett elemek megtalálásához.</para>"
 
 #: dolphinmainwindow.cpp:1948
 #, kde-format
@@ -851,15 +834,9 @@ msgstr ""
 "másik helyre, vagy a <filename>Kukába</filename>.<nl/>A nem visszavonható "
 "változtatások megerősítést kérnek."
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:2132
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:whatsthis"
-#| msgid ""
-#| "This undoes the last change you made to files or folders.<nl/>Such "
-#| "changes include <interface>creating</interface>, <interface>renaming</"
-#| "interface> and <interface>moving</interface> them to a different location "
-#| "or to the <filename>Trash</filename>. <nl/>Any changes that cannot be "
-#| "undone will ask for your confirmation beforehand."
+#, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "This redoes the last change you undid.<nl/>Such changes include "
@@ -867,12 +844,7 @@ msgid ""
 "<interface>moving</interface> files or folders to a different location or to "
 "the <filename>Trash</filename>.<nl/>Any changes that cannot be undone will "
 "ask for your confirmation beforehand."
-msgstr ""
-"Ez visszavonja a fájlok vagy mappák legutolsó változtatását.<nl/>Ilyen "
-"változtatás például a <interface>létrehozás</interface>, "
-"<interface>átnevezés</interface> és az <interface>áthelyezés</interface> egy "
-"másik helyre, vagy a <filename>Kukába</filename>.<nl/>A nem visszavonható "
-"változtatások megerősítést kérnek."
+msgstr "Ez újra végrehajtja a legutóbb visszavont változtatást.<nl/>Ilyen változtatás például a <interface>létrehozás</interface>, <interface>átnevezés</interface> és fájlok vagy mappák másik helyre vagy a <filename>Kukába</filename> történő <interface>áthelyezése</interface>.<nl/>A nem visszavonható változtatásokat előzetesen megerősítést kérünk."
 
 #: dolphinmainwindow.cpp:2162
 #, kde-kuit-format
@@ -1279,21 +1251,19 @@ msgstr ""
 "<interface>Rejtett helyek megjelenítése</interface> opciót a megjelenítéshez."
 "</para>"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:2551 dolphinmainwindow.cpp:3103
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu Tools"
-#| msgid "Focus Terminal Panel"
+#, kde-format
 msgctxt "@action:inmenu View"
 msgid "Focus Places Panel"
-msgstr "Fókusz a terminál panelre"
+msgstr "Fókusz a Helyek panelre"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:2552
-#, fuzzy, kde-format
-#| msgctxt "@info:whatsthis"
-#| msgid "This adds the selected folder to the Places panel."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Places panel."
-msgstr "Ezzel hozzáadhatja a kijelölt mappát a Helyek panelhez."
+msgstr "Billentyűzetfókusz áthelyezése a Helyek panelre és onnan."
 
 #: dolphinmainwindow.cpp:2558
 #, kde-format
@@ -1420,10 +1390,9 @@ msgctxt "@info"
 msgid "Close left view"
 msgstr "Bal oldali nézet bezárása"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:2827
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Close left view"
+#, kde-format
 msgctxt "@action:inmenu Close left view"
 msgid "Close Left View"
 msgstr "Bal oldali nézet bezárása"
@@ -1452,10 +1421,9 @@ msgctxt "@info"
 msgid "Close right view"
 msgstr "Jobb oldali nézet bezárása"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:2835
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Close right view"
+#, kde-format
 msgctxt "@action:inmenu Close left view"
 msgid "Close Right View"
 msgstr "Jobb oldali nézet bezárása"
@@ -1726,21 +1694,19 @@ msgctxt "@action:inmenu Tools"
 msgid "Defocus Terminal Panel"
 msgstr "Fókusz el a terminál panelről"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:3097
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu Tools"
-#| msgid "Defocus Terminal Panel"
+#, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Terminal Panel"
-msgstr "Fókusz el a terminál panelről"
+msgstr "Fókusz elvétele a terminálpanelről"
 
+# Machine translation (2026-12), please review.
 #: dolphinmainwindow.cpp:3108
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu Tools"
-#| msgid "Defocus Terminal Panel"
+#, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
-msgstr "Fókusz el a terminál panelről"
+msgstr "Fókusz elvétele a Helyek panelről"
 
 #: dolphinnavigatorswidgetaction.cpp:225
 #, kde-format
@@ -1948,40 +1914,35 @@ msgctxt "@action:inmenu"
 msgid "Close Tab"
 msgstr "A lap bezárása"
 
+# Machine translation (2026-12), please review.
 #: dolphintabbar.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Rename %2"
-#| msgid_plural "Rename %2"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Rename Tab"
-msgstr "%2 átnevezése"
+msgstr "Lap átnevezése"
 
+# Machine translation (2026-12), please review.
 #: dolphintabbar.cpp:180
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Rename %2"
-#| msgid_plural "Rename %2"
+#, kde-format
 msgctxt "@title:window for text input"
 msgid "Rename Tab"
-msgstr "%2 átnevezése"
+msgstr "Lap átnevezése"
 
+# Machine translation (2026-12), please review.
 #: dolphintabbar.cpp:180
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "New name #"
+#, kde-format
 msgid "New tab name:"
-msgstr "Új név #"
+msgstr "Új lapnév:"
 
+# Machine translation (2026-12), please review.
 #. i18n: This accessible name will be announced any time the user moves keyboard focus e.g. from the toolbar or the places panel towards the main working
 #. area of Dolphin. It gives structure. This container does not only contain the main view but also the status bar, the search panel, filter, and selection
 #. mode bars, so calling it just a "View" is a bit wrong, but hopefully still gets the point across.
 #: dolphintabwidget.cpp:53
-#, fuzzy, kde-format
-#| msgid "Location"
+#, kde-format
 msgctxt "accessible name of Dolphin's view container"
 msgid "Location View"
-msgstr "Hely"
+msgstr "Helynézet"
 
 #. i18n: %1 is the primary view and %2 the secondary view. For left to right languages the primary view is on the left so we also want it to be on the
 #. left in the tab name. In right to left languages the primary view would be on the right so the tab name should match.
@@ -2110,13 +2071,12 @@ msgctxt "@info"
 msgid "Authorization required to enter this folder."
 msgstr "A mappába való belépéshez engedély szükséges."
 
+# Machine translation (2026-12), please review.
 #: dolphinviewcontainer.cpp:1014
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "Created folder."
+#, kde-format
 msgctxt "@action"
 msgid "Create missing folder"
-msgstr "A mappa létrejött."
+msgstr "Hiányzó mappa létrehozása"
 
 # Machine translation (2026-12), please review.
 #: dolphinviewcontainer.cpp:1031
@@ -2125,13 +2085,12 @@ msgctxt "@info:tooltip"
 msgid "Create the folder at this path and open it"
 msgstr "A mappa létrehozása ezen az útvonalon és megnyitása"
 
+# Machine translation (2026-12), please review.
 #: dolphinviewcontainer.cpp:1034
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Cannot paste: You do not have permission to write into this folder."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "You do not have permission to create the folder"
-msgstr "Nem lehet beilleszteni: Nincs jogosultsága írni ebbe a mappába."
+msgstr "Nincs jogosultsága a mappa létrehozásához"
 
 #: dolphinviewcontainer.cpp:1078 dolphinviewcontainer.cpp:1081
 #, kde-kuit-format
@@ -2158,10 +2117,9 @@ msgctxt "@info:tooltip"
 msgid "Hide Filter Bar"
 msgstr "Szűrősor elrejtése"
 
+# Machine translation (2026-12), please review.
 #: itemactions/hidefileitemaction.cpp:113
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Hide"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide"
 msgstr "Elrejtés"
@@ -2179,28 +2137,26 @@ msgctxt "@action:inmenu"
 msgid "Move to New Folder…"
 msgstr "Áthelyezés új mappába…"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:155
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Other"
+#, kde-format
 msgctxt "@action open a submenu with additional entries"
 msgid "Other"
 msgstr "Egyéb"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:156
-#, fuzzy, kde-format
-#| msgctxt "option:check"
-#| msgid "Open folders during drag operations"
+#, kde-format
 msgctxt "@label"
 msgid "Other folder icon options"
-msgstr "Nyitott mappák húzás közben"
+msgstr "Egyéb mappaikon-beállítások"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:190
-#, fuzzy, kde-format
-#| msgid "Reload"
+#, kde-format
 msgctxt "@label as in default folder color"
 msgid "Red"
-msgstr "Újratöltés"
+msgstr "Piros"
 
 # Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:191
@@ -2230,12 +2186,12 @@ msgctxt "@label as in default folder color"
 msgid "Cyan"
 msgstr "Cián"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:196
-#, fuzzy, kde-format
-#| msgid "Default"
+#, kde-format
 msgctxt "@label: as in default folder icon"
 msgid "Default"
-msgstr "Alapértelmezés"
+msgstr "Alapértelmezett"
 
 # Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:198
@@ -2251,13 +2207,12 @@ msgctxt "@label as in default folder color"
 msgid "Violet"
 msgstr "Ibolya"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:200
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Browsing: "
+#, kde-format
 msgctxt "@label as in default folder color"
 msgid "Brown"
-msgstr "Böngészés: "
+msgstr "Barna"
 
 # Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:201
@@ -2266,13 +2221,12 @@ msgctxt "@label as in default folder color"
 msgid "Grey"
 msgstr "Szürke"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:204
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "&Bookmarks"
+#, kde-format
 msgctxt "@label as in default folder color"
 msgid "Bookmark"
-msgstr "&Könyvjelzők"
+msgstr "Könyvjelző"
 
 # Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:205
@@ -2281,13 +2235,12 @@ msgctxt "@label as in default folder color"
 msgid "Cloud"
 msgstr "Felhő"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:206
-#, fuzzy, kde-format
-#| msgctxt "@info:credit"
-#| msgid "Developer"
+#, kde-format
 msgctxt "@label as in default folder color"
 msgid "Development"
-msgstr "Fejlesztő"
+msgstr "Fejlesztés"
 
 # Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:207
@@ -2317,13 +2270,12 @@ msgctxt "@label as in default folder color"
 msgid "Print"
 msgstr "Nyomtatás"
 
+# Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:211
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu Tools"
-#| msgid "Compare Files"
+#, kde-format
 msgctxt "@label as in default folder color"
 msgid "Compressed"
-msgstr "Fájlok összehasonlítása"
+msgstr "Tömörített"
 
 # Machine translation (2026-12), please review.
 #: itemactions/setfoldericonitemaction.cpp:212
@@ -2346,13 +2298,12 @@ msgctxt "@label %1 is a folder icon name (Red, Music...) etc"
 msgid "Set folder icon to %1"
 msgstr "Mappaikon beállítása: %1"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:142
-#, fuzzy, kde-format
-#| msgctxt "@item:intext Access permission, concatenated"
-#| msgid "Forbidden"
+#, kde-format
 msgctxt "@info"
 msgid "hidden"
-msgstr "Tiltott"
+msgstr "rejtett"
 
 # Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:164
@@ -2402,17 +2353,15 @@ msgctxt "@info accessibility, 1 is path"
 msgid "in a grid layout in location %1"
 msgstr "rácselrendezésben, itt: %1"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:290
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Rename the %1 selected item to:"
-#| msgid_plural "Rename the %1 selected items to:"
+#, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in a grid layout in selection mode in location %2"
 msgid_plural ""
 "%1 selected items in a grid layout in selection mode in location %2"
-msgstr[0] "A(z) %1 kijelölt elem átnevezése erre:"
-msgstr[1] "A(z) %1 kijelölt elem átnevezése erre:"
+msgstr[0] "%1 kijelölt elem rácsos elrendezésben, kijelölési módban, helyen: %2"
+msgstr[1] "%1 kijelölt elem rácsos elrendezésben, kijelölési módban, helyen: %2"
 
 # Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:296
@@ -2423,60 +2372,51 @@ msgid_plural "%1 selected items in a grid layout in location %2"
 msgstr[0] "%1 kijelölt elem rácselrendezésben, itt: %2"
 msgstr[1] "%1 kijelölt elem rácselrendezésben, itt: %2"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:307
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Rename the %1 selected item to:"
-#| msgid_plural "Rename the %1 selected items to:"
+#, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in selection mode in location %1"
-msgstr "A(z) %1 kijelölt elem átnevezése erre:"
+msgstr "kijelölési módban, helyen: %1"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:309
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Hide Section '%1'"
+#, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in location %1"
-msgstr "A(z) „%1” elrejtése"
+msgstr "helyen: %1"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:313
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Rename the %1 selected item to:"
-#| msgid_plural "Rename the %1 selected items to:"
+#, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in selection mode in location %2"
 msgid_plural "%1 selected items in selection mode in location %2"
-msgstr[0] "A(z) %1 kijelölt elem átnevezése erre:"
-msgstr[1] "A(z) %1 kijelölt elem átnevezése erre:"
+msgstr[0] "%1 kijelölt elem kijelölési módban, helyen: %2"
+msgstr[1] "%1 kijelölt elem kijelölési módban, helyen: %2"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:319
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Rename the %1 selected item to:"
-#| msgid_plural "Rename the %1 selected items to:"
+#, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in location %2"
 msgid_plural "%1 selected items in location %2"
-msgstr[0] "A(z) %1 kijelölt elem átnevezése erre:"
-msgstr[1] "A(z) %1 kijelölt elem átnevezése erre:"
+msgstr[0] "%1 kijelölt elem helyen: %2"
+msgstr[1] "%1 kijelölt elem helyen: %2"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:519
-#, fuzzy, kde-format
-#| msgctxt "@info label above the view explaining the state"
-#| msgid "Selection Mode"
+#, kde-format
 msgctxt "accessibility announcement"
 msgid "Selection mode enabled"
-msgstr "Kiválasztó mód"
+msgstr "Kijelölési mód bekapcsolva"
 
+# Machine translation (2026-12), please review.
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:520
-#, fuzzy, kde-format
-#| msgctxt "@info label above the view explaining the state"
-#| msgid "Selection Mode"
+#, kde-format
 msgctxt "accessibility announcement"
 msgid "Selection mode disabled"
-msgstr "Kiválasztó mód"
+msgstr "Kijelölési mód kikapcsolva"
 
 #: kitemviews/kfileitemlisttostring.cpp:22
 #, kde-format
@@ -3100,13 +3040,12 @@ msgctxt "@title"
 msgid "File Manager"
 msgstr "Fájlkezelő"
 
+# Machine translation (2026-12), please review.
 #: main.cpp:99
-#, fuzzy, kde-format
-#| msgctxt "@info:credit"
-#| msgid "(C) 2006-2022 The Dolphin Developers"
+#, kde-format
 msgctxt "@info:credit"
 msgid "© 2006–2025 The Dolphin Developers"
-msgstr "© A Dolphin fejlesztői, 2006-2022."
+msgstr "© 2006–2025 A Dolphin fejlesztői"
 
 #: main.cpp:101
 #, kde-format
@@ -3138,13 +3077,12 @@ msgctxt "@info:credit"
 msgid "Elvis Angelaccio"
 msgstr "Elvis Angelaccio"
 
+# Machine translation (2026-12), please review.
 #: main.cpp:108
-#, fuzzy, kde-format
-#| msgctxt "@info:credit"
-#| msgid "Maintainer (2018-2021) and developer"
+#, kde-format
 msgctxt "@info:credit"
 msgid "Maintainer (2018–2021) and developer"
-msgstr "Karbantartó (2018-2021) és fejlesztő"
+msgstr "Karbantartó (2018–2021) és fejlesztő"
 
 #: main.cpp:110
 #, kde-format
@@ -3152,13 +3090,12 @@ msgctxt "@info:credit"
 msgid "Emmanuel Pescosta"
 msgstr "Emmanuel Pescosta"
 
+# Machine translation (2026-12), please review.
 #: main.cpp:111
-#, fuzzy, kde-format
-#| msgctxt "@info:credit"
-#| msgid "Maintainer (2014-2018) and developer"
+#, kde-format
 msgctxt "@info:credit"
 msgid "Maintainer (2014–2018) and developer"
-msgstr "Karbantartó (2012-2018) és fejlesztő"
+msgstr "Karbantartó (2014–2018) és fejlesztő"
 
 #: main.cpp:113
 #, kde-format
@@ -3166,13 +3103,12 @@ msgctxt "@info:credit"
 msgid "Frank Reininghaus"
 msgstr "Frank Reininghaus"
 
+# Machine translation (2026-12), please review.
 #: main.cpp:114
-#, fuzzy, kde-format
-#| msgctxt "@info:credit"
-#| msgid "Maintainer (2012-2014) and developer"
+#, kde-format
 msgctxt "@info:credit"
 msgid "Maintainer (2012–2014) and developer"
-msgstr "Karbantartó (2012-2014) és fejlesztő"
+msgstr "Karbantartó (2012–2014) és fejlesztő"
 
 #: main.cpp:116
 #, kde-format
@@ -3180,13 +3116,12 @@ msgctxt "@info:credit"
 msgid "Peter Penz"
 msgstr "Peter Penz"
 
+# Machine translation (2026-12), please review.
 #: main.cpp:117
-#, fuzzy, kde-format
-#| msgctxt "@info:credit"
-#| msgid "Maintainer and developer (2006-2012)"
+#, kde-format
 msgctxt "@info:credit"
 msgid "Maintainer and developer (2006–2012)"
-msgstr "Karbantartó és fejlesztő (2006-2012)"
+msgstr "Karbantartó és fejlesztő (2006–2012)"
 
 #: main.cpp:119
 #, kde-format
@@ -3463,10 +3398,9 @@ msgctxt "action:button"
 msgid "Save this search to quickly access it again in the future"
 msgstr "Keresés mentése a jövőbeli gyors hozzáférés érdekében"
 
+# Machine translation (2026-12), please review.
 #: search/bar.cpp:70
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Filter"
+#, kde-format
 msgctxt "@action:button for changing search options"
 msgid "Filter"
 msgstr "Szűrő"
@@ -3477,18 +3411,16 @@ msgctxt "@info:tooltip"
 msgid "Quit searching"
 msgstr "Kereső bezárása"
 
+# Machine translation (2026-12), please review.
 #: search/bar.cpp:102
-#, fuzzy, kde-format
-#| msgctxt "action:button"
-#| msgid "From Here"
+#, kde-format
 msgctxt "action:button search from here"
 msgid "Here"
-msgstr "Innen"
+msgstr "Itt"
 
+# Machine translation (2026-12), please review.
 #: search/bar.cpp:117
-#, fuzzy, kde-format
-#| msgctxt "action:button"
-#| msgid "Everywhere"
+#, kde-format
 msgctxt "action:button search everywhere"
 msgid "Everywhere"
 msgstr "Mindenhol"
@@ -3507,13 +3439,12 @@ msgctxt "@info:placeholder"
 msgid "Search in file contents…"
 msgstr "Keresés a fájlok tartalmában…"
 
+# Machine translation (2026-12), please review.
 #: search/bar.cpp:227
-#, fuzzy, kde-kuit-format
-#| msgctxt "action:button"
-#| msgid "Limit search to '%1' and its subfolders"
+#, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid "Limit the search to <filename>%1</filename> and its subfolders."
-msgstr "Keresés korlátozása erre, és almappáira: „%1”"
+msgstr "A keresés korlátozása erre: <filename>%1</filename> és almappáira."
 
 # Machine translation (2026-12), please review.
 #. i18n call is in a single row or the i18n comment above will not be extracted.
@@ -3537,13 +3468,12 @@ msgctxt "@info:tooltip"
 msgid "Search all indexed locations.<nl/><nl/>Configure which locations are indexed in <interface>System Settings|Workspace|Search</interface>."
 msgstr "Keresés az összes indexelt helyen.<nl/><nl/>Az indexelt helyeket itt állíthatja be: <interface>Rendszerbeállítások|Munkaterület|Keresés</interface>."
 
+# Machine translation (2026-12), please review.
 #: search/chip.cpp:21
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Filter"
+#, kde-format
 msgctxt "@action:button"
 msgid "Remove Filter"
-msgstr "Szűrő"
+msgstr "Szűrő eltávolítása"
 
 #. i18n: ectx: label, entry (Location), group (Search)
 #: search/dolphin_searchsettings.kcfg:10
@@ -3557,21 +3487,21 @@ msgstr "Hely"
 msgid "What"
 msgstr "Mit"
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (SearchTool), group (Search)
 #: search/dolphin_searchsettings.kcfg:18
-#, fuzzy, kde-format
-#| msgid "Search"
+#, kde-format
 msgid "SearchTool"
 msgstr "Keresés"
 
+# Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:382
-#, fuzzy, kde-format
-#| msgid "Search for %1 in %2"
+#, kde-format
 msgctxt ""
 "@title of a search results page. %1 is the search term a user entered, %2 is "
 "a folder name"
 msgid "Search results for “%1” in %2"
-msgstr "%1 keresése itt: %2"
+msgstr "„%1” keresési eredményei itt: %2"
 
 # Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:388
@@ -3580,14 +3510,14 @@ msgctxt "@title of a search results page. %1 is the search term a user entered, 
 msgid "Files containing “%1” in %2"
 msgstr "„%1” kifejezést tartalmazó fájlok itt: %2"
 
+# Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:395
-#, fuzzy, kde-format
-#| msgid "Search for %1 in %2"
+#, kde-format
 msgctxt ""
 "@title of a search results page. %1 is a tag e.g. 'important'. %2 is a "
 "folder name"
 msgid "Search items tagged “%1” in %2"
-msgstr "%1 keresése itt: %2"
+msgstr "„%1” címkével jelölt elemek keresése itt: %2"
 
 # Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:400
@@ -3596,30 +3526,30 @@ msgctxt "@title of a search results page. %1 and %2 are tags e.g. 'important'. %
 msgid "Search items tagged “%1” and “%2” in %3"
 msgstr "„%1” és „%2” címkéjű elemek keresése itt: %3"
 
+# Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:407
-#, fuzzy, kde-format
-#| msgid "Search for %1 in %2"
+#, kde-format
 msgctxt ""
 "@title of a search results page for items of a specified type. %1 is a file "
 "type e.g. 'Document', 'Folder'. %2 is a folder name"
 msgid "%1 search results in %2"
-msgstr "%1 keresése itt: %2"
+msgstr "%1 keresési eredmény itt: %2"
 
+# Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:413
-#, fuzzy, kde-format
-#| msgid "Search for %1 in %2"
+#, kde-format
 msgctxt ""
 "@title of a search results page with items matching pre-defined conditions. "
 "%1 is a folder name"
 msgid "Search results in %1"
-msgstr "%1 keresése itt: %2"
+msgstr "Keresési eredmények itt: %1"
 
+# Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:423
-#, fuzzy, kde-format
-#| msgid "Search for %1"
+#, kde-format
 msgctxt "@title of a search results page. %1 is the search term a user entered"
 msgid "Search results for “%1”"
-msgstr "A(z) %1 keresése"
+msgstr "„%1” keresési eredményei"
 
 # Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:426
@@ -3652,22 +3582,20 @@ msgctxt "@title of a search. %1 is file type"
 msgid "%1 search results"
 msgstr "%1 keresési találatok"
 
+# Machine translation (2026-12), please review.
 #: search/dolphinquery.cpp:444
-#, fuzzy, kde-format
-#| msgctxt "@item"
-#| msgid "Search For"
+#, kde-format
 msgctxt ""
 "@title of a search results page with items matching pre-defined conditions"
 msgid "Search results"
-msgstr "Keresés"
+msgstr "Keresési eredmények"
 
+# Machine translation (2026-12), please review.
 #. i18n: Localized name for the Filenamesearch search tool for use in user interfaces.
 #: search/popup.cpp:47
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Empty Trash"
+#, kde-format
 msgid "Simple search"
-msgstr "A Kuka ürítése"
+msgstr "Egyszerű keresés"
 
 # Machine translation (2026-12), please review.
 #. i18n: Localized name for the Baloo search tool for use in user interfaces.
@@ -3676,28 +3604,26 @@ msgstr "A Kuka ürítése"
 msgid "File Indexing"
 msgstr "Fájlindexelés"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:73
-#, fuzzy, kde-format
-#| msgid "Search"
+#, kde-format
 msgctxt "@title:group"
 msgid "Search in:"
-msgstr "Keresés"
+msgstr "Keresés helye:"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:77
-#, fuzzy, kde-format
-#| msgctxt "action:button"
-#| msgid "Filename"
+#, kde-format
 msgctxt "@option:radio Search in:"
 msgid "File names"
-msgstr "Fájlnév"
+msgstr "Fájlnevek"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:112
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Searching…"
+#, kde-format
 msgctxt "@title:group"
 msgid "Search using:"
-msgstr "Keresés…"
+msgstr "Keresés módja:"
 
 # Machine translation (2026-12), please review.
 #: search/popup.cpp:131
@@ -3706,45 +3632,40 @@ msgctxt "@info about a search tool"
 msgid "<para>For searching in file contents <application>%1</application> attempts to use third-party search tools if they are available on this system and are expected to lead to better or faster results. <application>ripgrep</application> and <application>ripgrep-all</application> might improve your search experience if they are installed. <application>ripgrep-all</application> in particular enables searches in more file types (e.g. pdf, docx, sqlite, jpg, movie subtitles (mkv, mp4)).</para><para>The manner in which these search tools are invoked can be configured by editing a script file. Copy it from <filename>%2</filename> to <filename>%3</filename> before modifying your copy. If any issues arise, delete your copy <filename>%3</filename> to revert your changes.</para>"
 msgstr "<para>A fájlok tartalmában való kereséshez a(z) <application>%1</application> megpróbál külső keresőeszközöket használni, ha azok elérhetők a rendszeren, és várhatóan jobb vagy gyorsabb eredményt adnak. A <application>ripgrep</application> és a <application>ripgrep-all</application> telepítése javíthatja a keresést. A <application>ripgrep-all</application> különösen több fájltípusban teszi lehetővé a keresést (pl. pdf, docx, sqlite, jpg, filmfeliratok (mkv, mp4)).</para><para>A keresőeszközök meghívásának módja egy parancsfájl szerkesztésével állítható be. Módosítás előtt másolja a(z) <filename>%2</filename> fájlt ide: <filename>%3</filename>. Ha problémák merülnek fel, a módosítások visszavonásához törölje a másolatot: <filename>%3</filename>.</para>"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:165
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Configure…"
+#, kde-format
 msgctxt "@action:button %1 is software name"
 msgid "Configure %1…"
-msgstr "Beállítás…"
+msgstr "%1 beállítása…"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:208
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu Edit"
-#| msgid "&Edit File Type…"
+#, kde-format
 msgctxt "@title:group for filtering files based on their type"
 msgid "File Type:"
-msgstr "Fájl&típus szerkesztése…"
+msgstr "Fájltípus:"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:216
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Modified"
+#, kde-format
 msgctxt "@title:group for filtering files by modified date"
 msgid "Modified since:"
-msgstr "Módosítás"
+msgstr "Módosítva:"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:225
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Rating"
+#, kde-format
 msgctxt "@title:group for selecting a minimum rating of search results"
 msgid "Rating:"
-msgstr "Értékelés"
+msgstr "Értékelés:"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:233
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Tags"
+#, kde-format
 msgctxt "@title:group for selecting required tags for search results"
 msgid "Tags:"
-msgstr "Címkék"
+msgstr "Címkék:"
 
 # Machine translation (2026-12), please review.
 #: search/popup.cpp:251
@@ -3767,13 +3688,12 @@ msgctxt "@info:tooltip"
 msgid "<para>Searching through file contents using <application>%1</application> is currently not possible because <application>%1</application> is configured to never create a search index for file contents.</para>"
 msgstr "<para>A(z) <application>%1</application> segítségével jelenleg nem lehet keresni a fájlok tartalmában, mert a(z) <application>%1</application> úgy van beállítva, hogy soha ne készítsen keresési indexet a fájltartalmakról.</para>"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:292
-#, fuzzy, kde-format
-#| msgctxt "tag-format-pattern <numberedlist> rich"
-#| msgid "<ol>%1</ol>"
+#, kde-format
 msgctxt "@info make a warning paragraph bold before other paragraphs"
 msgid "<b>%1</b>"
-msgstr "<ol>%1</ol>"
+msgstr "<b>%1</b>"
 
 # Machine translation (2026-12), please review.
 #: search/popup.cpp:295
@@ -3789,36 +3709,33 @@ msgctxt "@option:radio Search in:"
 msgid "File names and contents"
 msgstr "Fájlnevek és tartalom"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:314
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "File Extension"
+#, kde-format
 msgctxt "@option:radio Search in:"
 msgid "File contents"
-msgstr "Fájlkiterjesztés"
+msgstr "Fájltartalom"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:329
-#, fuzzy, kde-format
-#| msgid "Open %1"
+#, kde-format
 msgctxt "@action:button 1 is KFind app name"
 msgid "Open %1"
 msgstr "%1 megnyitása"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:332
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Install Filelight…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Install KFind…"
-msgstr "Filelight telepítése…"
+msgstr "KFind telepítése…"
 
+# Machine translation (2026-12), please review.
 #: search/popup.cpp:364
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info"
-#| msgid "<application>Filelight</application> installed successfully."
+#, kde-kuit-format
 msgctxt "@info"
 msgid "<application>KFind</application> installed successfully."
-msgstr "A <application>Filelight</application> sikeresen telepítve."
+msgstr "A <application>KFind</application> sikeresen telepítve."
 
 #: search/popup.cpp:368
 #, kde-format
@@ -4141,18 +4058,9 @@ msgctxt "@info label above the view explaining the state"
 msgid "Selection Mode"
 msgstr "Kiválasztó mód"
 
+# Machine translation (2026-12), please review.
 #: selectionmode/topbar.cpp:39
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:whatsthis"
-#| msgid ""
-#| "<title>Selection Mode</title><para>Select files or folders to manage or "
-#| "manipulate them.<list><item>Press on a file or folder to select it.</"
-#| "item><item>Press on an already selected file or folder to deselect it.</"
-#| "item><item>Pressing an empty area does <emphasis>not</emphasis> clear the "
-#| "selection.</item><item>Selection rectangles (created by dragging from an "
-#| "empty area) invert the selection status of items within.</item></list></"
-#| "para><para>The available action buttons at the bottom change depending on "
-#| "the current selection.</para>"
+#, kde-kuit-format
 msgctxt "@info"
 msgid ""
 "<title>Selection Mode</title><para>Select files or folders to manage or "
@@ -4166,15 +4074,7 @@ msgid ""
 "shortcut>, or <shortcut>%3</shortcut> toggles the selection.</item></list></"
 "para><para>The available action buttons at the bottom change depending on "
 "the current selection.</para>"
-msgstr ""
-"<title>Kiválasztó mód</title><para>Válasszon ki fájlokat vagy mappákat a "
-"kezelésükhöz.<list><item>Nyomjon rá egy fájlra vagy mappára a "
-"kiválasztásához.</item><item>Nyomjon rá egy már kiválasztott fájlra vagy "
-"mappára a kiválasztás megszüntetéséhez.</item><item>Az üres területre nyomás "
-"<emphasis>nem</emphasis> törli a kiválasztást.</item><item>A kiválasztó "
-"téglalapok (üres területről húzva) megfordítják a téglalapokba eső elemek "
-"kiválasztási állapotát.</item></list></para><para>Az elérhető műveletek "
-"gombjai a jelenlegi kiválasztástól függenek.</para>"
+msgstr "<title>Kijelölési mód</title><para>Válasszon ki fájlokat vagy mappákat a kezelésükhöz.<list><item>Nyomjon egy fájlra vagy mappára a kijelöléséhez.</item><item>Nyomjon egy már kijelölt fájlra vagy mappára a kijelölés megszüntetéséhez.</item><item>Az üres területre nyomás <emphasis>nem</emphasis> törli a kijelölést.</item><item>A kijelölő téglalapok (üres területről húzva) megfordítják a bennük lévő elemek kijelölési állapotát.</item><item>A <shortcut>nyílbillentyűkkel</shortcut> történő mozgás <emphasis>nem</emphasis> változtatja a kijelölést.</item><item><shortcut>%1</shortcut>, <shortcut>%2</shortcut> vagy <shortcut>%3</shortcut> megnyomása kapcsolja a kijelölést.</item></list></para><para>Az alul található műveletgombok a jelenlegi kijelöléstől függően változnak.</para>"
 
 #: selectionmode/topbar.cpp:53
 #, kde-format
@@ -4305,13 +4205,12 @@ msgstr "ha igaz, rövid relatív dátumok jelennek meg, ha nem, rövid dátumok"
 msgid "Permissions style format"
 msgstr "Jogosultságok stílusformátuma"
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (ElidingMode), group (ContentDisplay)
 #: settings/dolphin_contentdisplaysettings.kcfg:42
-#, fuzzy, kde-format
-#| msgctxt "@info label above the view explaining the state"
-#| msgid "Selection Mode"
+#, kde-format
 msgid "Eliding Mode"
-msgstr "Kiválasztó mód"
+msgstr "Rövidítési mód"
 
 #. i18n: ectx: label, entry (ShowCopyMoveMenu), group (ContextMenu)
 #: settings/dolphin_contextmenusettings.kcfg:10
@@ -4393,19 +4292,19 @@ msgstr "Az „Áthelyezés a másik osztott nézetbe” megjelenítése a helyi 
 msgid "Position of columns"
 msgstr "Oszlopok pozíciója"
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (LeftPadding), group (DetailsMode)
 #: settings/dolphin_detailsmodesettings.kcfg:31
-#, fuzzy, kde-format
-#| msgid "Side Padding"
+#, kde-format
 msgid "Left side padding"
-msgstr "Oldalsó kitöltés"
+msgstr "Bal oldali belső margó"
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (RightPadding), group (DetailsMode)
 #: settings/dolphin_detailsmodesettings.kcfg:35
-#, fuzzy, kde-format
-#| msgid "Side Padding"
+#, kde-format
 msgid "Right side padding"
-msgstr "Oldalsó kitöltés"
+msgstr "Jobb oldali belső margó"
 
 #. i18n: ectx: label, entry (HighlightEntireRow), group (DetailsMode)
 #: settings/dolphin_detailsmodesettings.kcfg:39
@@ -4586,21 +4485,19 @@ msgctxt "@label"
 msgid "Additional Information"
 msgstr "Egyéb jellemzők"
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (DoubleClickViewAction), group (General)
 #: settings/dolphin_generalsettings.kcfg:18
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Selection"
+#, kde-format
 msgid "Select Action"
-msgstr "Kijelölés"
+msgstr "Kijelölési művelet"
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (DoubleClickViewCustomAction), group (General)
 #: settings/dolphin_generalsettings.kcfg:22
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox Font"
-#| msgid "Custom Font"
+#, kde-format
 msgid "Custom Action"
-msgstr "Egyedi betűtípus"
+msgstr "Egyéni művelet"
 
 #. i18n: ectx: label, entry (EditableUrl), group (General)
 #: settings/dolphin_generalsettings.kcfg:25
@@ -4766,13 +4663,12 @@ msgstr "A nézeti tulajdonságok érvényességének kezdődátuma"
 msgid "Use auto-expanding folders for all view types"
 msgstr "Automatikusan kibomló mappák minden nézettípusnál"
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (ShowStatusBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:126
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "Status Bar: "
+#, kde-format
 msgid "Statusbar"
-msgstr "Állapotsáv: "
+msgstr "Állapotsor"
 
 #. i18n: ectx: label, entry (ShowZoomSlider), group (General)
 #: settings/dolphin_generalsettings.kcfg:131
@@ -4827,12 +4723,12 @@ msgstr "Kérjen megerősítést több mappa egyidejű megnyitásakor."
 msgid "Ask for confirmation when opening many terminals at once."
 msgstr "Kérjen megerősítést több terminál egyidejű megnyitásakor."
 
+# Machine translation (2026-12), please review.
 #. i18n: ectx: label, entry (ConfirmRenameFileType), group (Notification Messages)
 #: settings/dolphin_generalsettings.kcfg:171
-#, fuzzy, kde-format
-#| msgid "Ask for confirmation when opening many folders at once."
+#, kde-format
 msgid "Ask for confirmation when renaming file changes its type."
-msgstr "Kérjen megerősítést több mappa egyidejű megnyitásakor."
+msgstr "Megerősítést kér, ha az átnevezés megváltoztatja a fájl típusát."
 
 #. i18n: ectx: label, entry (TextWidthIndex), group (IconsMode)
 #: settings/dolphin_iconsmodesettings.kcfg:27
@@ -4996,22 +4892,20 @@ msgctxt "@option:radio Show on startup"
 msgid "Folders, tabs, and window state from last time"
 msgstr "Mappák, lapok és ablak állapota a legutóbbi alkalomból"
 
+# Machine translation (2026-12), please review.
 #: settings/interface/folderstabssettingspage.cpp:54
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Show on startup:"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Show home location on startup"
-msgstr "Megjelenítés induláskor:"
+msgstr "Kezdőhely megjelenítése indításkor"
 
+# Machine translation (2026-12), please review.
 #. i18n: For entering the absolute path to a user-specified home folder. Default: /home/userName/
 #: settings/interface/folderstabssettingspage.cpp:61
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The location is empty."
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter home location path"
-msgstr "Az útvonal üres."
+msgstr "Adja meg a kezdőhely elérési útját"
 
 #: settings/interface/folderstabssettingspage.cpp:68
 #, kde-format
@@ -5215,17 +5109,16 @@ msgctxt "@title:group"
 msgid "Show previews in the view for:"
 msgstr "Előnézet megjelenítése a következőkhöz:"
 
+# Machine translation (2026-12), please review.
 #. i18n: This label forms a full sentence together with the spinbox content.
 #. Depending on the option chosen in the spinbox, it reads "Show previews for [files below n MiB]"
 #. or "Show previews for [files of any size]".
 #: settings/interface/previewssettingspage.cpp:64
 #: settings/interface/previewssettingspage.cpp:77
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Show preview"
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "Show previews for"
-msgstr "Gyorsnézet megjelenítése"
+msgstr "Előnézet megjelenítése ehhez:"
 
 # Machine translation (2026-12), please review.
 #: settings/interface/previewssettingspage.cpp:68
@@ -5274,29 +5167,26 @@ msgctxt "@title:group"
 msgid "Local storage:"
 msgstr "Helyi tároló:"
 
+# Machine translation (2026-12), please review.
 #: settings/interface/previewssettingspage.cpp:117
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Restore"
+#, kde-format
 msgctxt "@title:group"
 msgid "Remote storage:"
-msgstr "Visszaállítás"
+msgstr "Távoli tárhely:"
 
+# Machine translation (2026-12), please review.
 #: settings/interface/statusandlocationbarssettingspage.cpp:42
-#, fuzzy, kde-format
-#| msgctxt "@title:group Size"
-#| msgid "Small"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Small"
 msgstr "Kicsi"
 
+# Machine translation (2026-12), please review.
 #: settings/interface/statusandlocationbarssettingspage.cpp:43
-#, fuzzy, kde-format
-#| msgctxt "@label:listbox"
-#| msgid "Label width:"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Full width"
-msgstr "Címkeszélesség:"
+msgstr "Teljes szélesség"
 
 #: settings/interface/statusandlocationbarssettingspage.cpp:44
 #, kde-format
@@ -5545,13 +5435,12 @@ msgctxt "@title:group"
 msgid "Display style: "
 msgstr "Megjelenítési stílus: "
 
+# Machine translation (2026-12), please review.
 #: settings/viewmodes/generalviewsettingspage.cpp:64
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Show preview of files and folders"
+#, kde-format
 msgctxt "@option:check"
 msgid "Browse compressed files as folders"
-msgstr "Mappák és fájlok előnézetének megjelenítése"
+msgstr "Tömörített fájlok böngészése mappaként"
 
 #: settings/viewmodes/generalviewsettingspage.cpp:65
 #, kde-format
@@ -6320,13 +6209,12 @@ msgstr "Elrejti ezt a fájlt?"
 msgid "Hide this Folder?"
 msgstr "Elrejti ezt a mappát?"
 
+# Machine translation (2026-12), please review.
 #: views/dolphinview.cpp:2212
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Rename…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Rename"
-msgstr "Átnevezés…"
+msgstr "Átnevezés"
 
 # Machine translation (2026-12), please review.
 #: views/dolphinview.cpp:2222
@@ -7062,18 +6950,13 @@ msgstr "Nagyítás"
 #~ msgid "Restore"
 #~ msgstr "Visszaállítás"
 
-#, fuzzy
-#~| msgctxt "@label"
-#~| msgid "%1 item selected"
-#~| msgid_plural "%1 items selected"
+# Machine translation (2026-12), please review.
 #~ msgid "not selected,"
-#~ msgstr "%1 elem kijelölve"
+#~ msgstr "nincs kijelölve,"
 
-#, fuzzy
-#~| msgctxt "@option:check"
-#~| msgid "Expandable"
+# Machine translation (2026-12), please review.
 #~ msgid "expanded,"
-#~ msgstr "Kibontható"
+#~ msgstr "kibontva,"
 
 #~ msgctxt "@info"
 #~ msgid ""
@@ -7464,19 +7347,15 @@ msgstr "Nagyítás"
 #~ msgid "Unknown size"
 #~ msgstr "Ismeretlen méret"
 
-#, fuzzy
-#~| msgctxt "@title:group"
-#~| msgid "Startup"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@label:textbox"
 #~ msgid "Start in:"
-#~ msgstr "Indításkor"
+#~ msgstr "Indítás helye:"
 
-#, fuzzy
-#~| msgctxt "@action:inmenu Add current folder to places"
-#~| msgid "Add to Places"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@action:inmenu Add current folder to places"
 #~ msgid "Add '%1' to Places"
-#~ msgstr "Hozzáadás a Helyekhez"
+#~ msgstr "„%1” hozzáadása a Helyekhez"
 
 #~ msgctxt "@title:window"
 #~ msgid "Rename Items"
@@ -7497,27 +7376,21 @@ msgstr "Nagyítás"
 #~ msgid "Show facets widget"
 #~ msgstr "Oldalelem megjelenítése"
 
-#, fuzzy
-#~| msgctxt "action:button"
-#~| msgid "Fewer Options"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@action:button"
 #~ msgid "Fewer Options"
 #~ msgstr "Kevesebb beállítás"
 
-#, fuzzy
-#~| msgctxt "action:button"
-#~| msgid "More Options"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@action:button"
 #~ msgid "More Options"
-#~ msgstr "Több részlet"
+#~ msgstr "További beállítások"
 
 #~ msgctxt "@option:check"
 #~ msgid "Any"
 #~ msgstr "Bármely"
 
-#, fuzzy
-#~| msgctxt "@title:window"
-#~| msgid "Folders"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@option:check"
 #~ msgid "Folders"
 #~ msgstr "Mappák"
@@ -7635,12 +7508,10 @@ msgstr "Nagyítás"
 #~ msgid "Properties"
 #~ msgstr "Tulajdonságok"
 
-#, fuzzy
-#~| msgctxt "@title:window"
-#~| msgid "Additional Information"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@title:group"
 #~ msgid "Additional Information Shown"
-#~ msgstr "Egyéb jellemzők"
+#~ msgstr "Megjelenített további adatok"
 
 #~ msgctxt "@title:group"
 #~ msgid "Apply View Properties To"
@@ -7794,26 +7665,20 @@ msgstr "Nagyítás"
 #~ msgid "Natural sorting of items"
 #~ msgstr "Elemek természetes rendezése"
 
-#, fuzzy
-#~| msgctxt "@option:radio Apply View Properties To"
-#~| msgid "Current folder"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@action:inmenu %1 service name"
 #~ msgid "%1 - current folder"
-#~ msgstr "Aktuális mappa"
+#~ msgstr "%1 – aktuális mappa"
 
-#, fuzzy
-#~| msgctxt "@option:radio Apply View Properties To"
-#~| msgid "Current folder"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@action:inmenu %1 service name"
 #~ msgid "%1 - current device"
-#~ msgstr "Aktuális mappa"
+#~ msgstr "%1 – aktuális eszköz"
 
-#, fuzzy
-#~| msgctxt "@item"
-#~| msgid "Devices"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@action:inmenu %1 service name"
 #~ msgid "%1 - all devices"
-#~ msgstr "Eszközök"
+#~ msgstr "%1 – összes eszköz"
 
 #~ msgctxt "@action:inmenu"
 #~ msgid "Paste Into Folder"
@@ -7893,12 +7758,10 @@ msgstr "Nagyítás"
 #~ msgid "Trash"
 #~ msgstr "Kuka"
 
-#, fuzzy
-#~| msgctxt "@label:listbox"
-#~| msgid "Text width:"
+# Machine translation (2026-12), please review.
 #~ msgctxt "@option:option"
 #~ msgid "Maximum Rating"
-#~ msgstr "Szövegszélesség:"
+#~ msgstr "Legnagyobb értékelés"
 
 #~ msgctxt "option:check Refers to a filter on image size"
 #~ msgid "Small"
