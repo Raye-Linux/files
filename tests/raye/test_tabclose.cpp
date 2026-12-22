@@ -14,6 +14,8 @@
 #include "dolphinviewcontainer.h"
 #include "ui/motion.h"
 
+#include <KActionCollection>
+
 #include <QAbstractButton>
 #include <QAction>
 #include <QContextMenuEvent>
@@ -60,6 +62,36 @@ private Q_SLOTS:
         QTest::qWait(100);
         QCOMPARE(tabs->count(), 2); // one request closes one tab
         QCOMPARE(tabs->widget(0), kept);
+    }
+
+    // Two actions with one key: Qt calls it ambiguous and the key does
+    // nothing (Ctrl+L, Alt+D and F4 of the address bar, F10).
+    void noKeyBelongsToTwoActions()
+    {
+        DolphinMainWindow window;
+        QVERIFY(open(window, 1));
+        QHash<QKeySequence, QStringList> owners;
+        QSet<QAction *> actions;
+        for (QAction *action : window.findChildren<QAction *>() + window.actionCollection()->actions()) {
+            actions << action;
+        }
+        for (QAction *action : actions) {
+            // Dolphin switches delete_shortcut off while movetotrash is on.
+            if (action->objectName() == QLatin1String("delete_shortcut") || action->associatedObjects().isEmpty() || action->shortcutContext() != Qt::WindowShortcut) {
+                continue;
+            }
+            const auto keys = action->shortcuts();
+            for (const QKeySequence &key : keys) {
+                owners[key] << action->objectName();
+            }
+        }
+        QStringList doubled;
+        for (auto it = owners.cbegin(); it != owners.cend(); ++it) {
+            if (it.value().size() > 1) {
+                doubled << it.key().toString() + QStringLiteral(": ") + it.value().join(QStringLiteral(", "));
+            }
+        }
+        QVERIFY2(doubled.isEmpty(), qPrintable(doubled.join(QStringLiteral("; "))));
     }
 
     void theFirstTabsHaveTheirIcon()
