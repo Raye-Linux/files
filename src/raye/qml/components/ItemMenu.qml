@@ -39,8 +39,7 @@ Flyout {
         alignment: Qt.AlignLeft
     }
 
-    contentItem: ColumnLayout {
-        spacing: 0
+    contentItem: MenuColumn {
         Entry {
             text: i18nc("@action:inmenu", "Open")
             icon.name: "document-open"

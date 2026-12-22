@@ -62,8 +62,7 @@ Rectangle {
                         id: collectionMenu
                         y: collectionButton.height + 4
                         x: collectionButton.width - width
-                        contentItem: ColumnLayout {
-                            spacing: 0
+                        contentItem: MenuColumn {
                             Repeater {
                                 model: page.model ? page.model.collection : []
                                 OptionCheckBox {

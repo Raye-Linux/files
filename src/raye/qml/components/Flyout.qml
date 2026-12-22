@@ -23,6 +23,8 @@ T.Popup {
     property real _slide: 0
 
     padding: 4
+    // Opened near an edge, it moves back into the window.
+    margins: 4
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,

@@ -62,8 +62,7 @@ T.AbstractButton {
             parent: tile
             function popupAt(item, px, py) { x = px; y = py; open() }
             function run(f) { menu.close(); f() }
-            contentItem: ColumnLayout {
-                spacing: 0
+            contentItem: MenuColumn {
                 MenuEntry {
                     text: i18nc("@action:inmenu", "Open")
                     icon.name: "document-open"
