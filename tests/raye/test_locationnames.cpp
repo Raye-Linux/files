@@ -97,6 +97,7 @@ private Q_SLOTS:
     void missingDrivesStillShowRaye();
     void archiveCutByTheFileWhenAsked();
     void driveListerIsUsed();
+    void oneReadingPerTurn();
 };
 
 void RayeLocationNamesTest::init()
@@ -408,6 +409,29 @@ void RayeLocationNamesTest::driveListerIsUsed()
     QCOMPARE(texts(names.crumbs(QUrl::fromLocalFile(QStringLiteral("/mnt/win/Users")))), (QStringList{"This PC", "Windows", "Users"}));
     setDriveLister({});
     QVERIFY(!listDrives().isEmpty()); // back to the mounted volumes
+}
+
+void RayeLocationNamesTest::oneReadingPerTurn()
+{
+    int readings = 0;
+    const auto lister = [&readings]() {
+        ++readings;
+        return QList<Drive>{{QStringLiteral("/"), QStringLiteral("Raye"), QString(), false}};
+    };
+    setDriveLister(lister);
+    Context::system();
+    QCOMPARE(Context::system().drives.size(), 1);
+    QCOMPARE(readings, 1);
+    // A drive plugged in shows up: the next turn reads again.
+    QCoreApplication::processEvents();
+    Context::system();
+    QCOMPARE(readings, 2);
+    // So does another list, at once.
+    setDriveLister([]() {
+        return QList<Drive>();
+    });
+    QVERIFY(Context::system().drives.isEmpty());
+    setDriveLister({});
 }
 
 QTEST_GUILESS_MAIN(RayeLocationNamesTest)

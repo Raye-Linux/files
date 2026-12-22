@@ -13,14 +13,17 @@
 #include <KLocalizedString>
 #include <KUser>
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QStorageInfo>
+#include <QThread>
 #include <QUrlQuery>
 
 #include <algorithm>
+#include <optional>
 
 namespace Raye::Locations
 {
@@ -207,9 +210,20 @@ QUrl networkUrl()
     return QUrl(QStringLiteral("smb:/"));
 }
 
+namespace
+{
+std::optional<Context> &lastReading()
+{
+    static std::optional<Context> context;
+    return context;
+}
+
+}
+
 void setDriveLister(const DriveLister &lister)
 {
     driveLister() = lister;
+    lastReading().reset();
 }
 
 QList<Drive> listDrives()
@@ -217,7 +231,9 @@ QList<Drive> listDrives()
     return driveLister() ? driveLister()() : mountedVolumes();
 }
 
-Context Context::system()
+namespace
+{
+Context readSystem()
 {
     Context c;
     c.homePath = QDir::homePath();
@@ -246,6 +262,26 @@ Context Context::system()
         return QFileInfo(path).isFile();
     };
     return c;
+}
+}
+
+Context Context::system()
+{
+    // A new window asks about ten times in a row, each time reading every
+    // mounted drive. One reading serves until the event loop turns.
+    if (!qApp || QThread::currentThread() != qApp->thread()) {
+        return readSystem();
+    }
+    if (!lastReading()) {
+        lastReading() = readSystem();
+        QMetaObject::invokeMethod(
+            qApp,
+            [] {
+                lastReading().reset();
+            },
+            Qt::QueuedConnection);
+    }
+    return *lastReading();
 }
 
 LocationNames::LocationNames(Context context)
