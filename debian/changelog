@@ -1,3 +1,10 @@
+raye-files (25.12.3+raye30~dev2) resolute; urgency=medium
+
+  * Files reads the list of drives once when it opens.
+  * The sign-in check of network drives starts only once a drive was mapped.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 21:30:00 +0000
+
 raye-files (25.12.3+raye30~dev1) resolute; urgency=medium
 
   * First 4.0 build, for the Dev channel.
