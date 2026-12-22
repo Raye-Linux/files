@@ -47,6 +47,7 @@ DolphinTabWidget::DolphinTabWidget(DolphinNavigatorsWidgetAction *navigatorsWidg
     connect(tabBar, &QTabBar::tabCloseRequested, this, &DolphinTabWidget::tabCloseRequested);
 
     setTabBar(tabBar);
+    tabBar->installEventFilter(this);
     setDocumentMode(true);
     setElideMode(Qt::ElideRight);
     setUsesScrollButtons(true);
@@ -80,6 +81,12 @@ QIcon rayeTabIcon(const QUrl &url)
 
 bool DolphinTabWidget::eventFilter(QObject *watched, QEvent *event)
 {
+    if (watched == tabBar()) {
+        if (event->type() == QEvent::Show) {
+            loadTabIcons();
+        }
+        return QTabWidget::eventFilter(watched, event);
+    }
     // Raye: once the tab bar has moved to the title row, QTabWidget still
     // keeps room for it over the pages; give the pages the whole widget.
     if (tabBar()->parentWidget() != this && (event->type() == QEvent::Move || event->type() == QEvent::Resize)) {
@@ -524,19 +531,23 @@ void DolphinTabWidget::tabInserted(int index)
     QTabWidget::tabInserted(index);
 
     if (tabBar()->isVisible()) {
-        // Resolve all pending tab icons
-        for (int i = 0; i < count(); ++i) {
-            const QUrl url = tabPageAt(i)->activeViewContainer()->url();
-            if (tabBar()->tabIcon(i).isNull()) {
-                tabBar()->setTabIcon(i, rayeTabIcon(url));
-            }
-            if (tabBar()->tabToolTip(i).isEmpty()) {
-                tabBar()->setTabToolTip(index, url.toDisplayString(QUrl::PreferLocalFile));
-            }
-        }
+        loadTabIcons();
     }
 
     Q_EMIT tabCountChanged(count());
+}
+
+void DolphinTabWidget::loadTabIcons()
+{
+    for (int i = 0; i < count(); ++i) {
+        const QUrl url = tabPageAt(i)->activeViewContainer()->url();
+        if (tabBar()->tabIcon(i).isNull()) {
+            tabBar()->setTabIcon(i, rayeTabIcon(url));
+        }
+        if (tabBar()->tabToolTip(i).isEmpty()) {
+            tabBar()->setTabToolTip(i, url.toDisplayString(QUrl::PreferLocalFile));
+        }
+    }
 }
 
 void DolphinTabWidget::tabRemoved(int index)
