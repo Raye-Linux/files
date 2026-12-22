@@ -66,6 +66,10 @@ override_dh_missing:
 override_dh_auto_test:
 	RAYE_TESTS_STRICT=1 dh_auto_test -- ARGS+="-L raye --output-on-failure"
 
+# --autodest above takes no other destination, so this one goes in by hand.
+NETDRIVES_UNIT = debian/raye-files/usr/lib/systemd/user/app-raye\x2dfiles\x2dnetdrives@autostart.service.d
+
 # Every language in the source must reach a package (3.0 shipped without some).
 execute_after_dh_install:
+	install -D -m644 -t '$(NETDRIVES_UNIT)' data/netdrive/only-with-drives.conf
 	python3 -I -B tests/check_built_languages.py
