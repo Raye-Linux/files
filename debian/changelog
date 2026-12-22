@@ -1,6 +1,6 @@
 raye-files (25.12.3+raye23) resolute; urgency=medium
 
-  * Raye 4.0: the X of a tab closes it, and a closed tab no longer crashes
+  * The X of a tab closes it, and a closed tab no longer crashes
     Files.
   * Files speaks Russian again.
   * New file templates in the New menu.
