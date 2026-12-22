@@ -57,6 +57,8 @@ QStringList clearedShortcuts()
         QStringLiteral("edit_find"),
         // F3 is the search box's key (File Explorer); split_view lost it too.
         QStringLiteral("split_view_menu"),
+        // The hidden menu button took F10 from New folder.
+        QStringLiteral("hamburger_menu"),
         QStringLiteral("replace_location"),
         QStringLiteral("editable_location"),
         QStringLiteral("split_view"),

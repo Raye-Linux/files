@@ -402,6 +402,10 @@ void DolphinMainWindow::rayeSetupWindow()
     });
 
     auto *address = m_rayeShell->addressBar();
+    // raye_edit_location has the keys here; with two owners they did nothing.
+    if (auto *edit = address->findChild<QAction *>(QStringLiteral("raye_edit_address"))) {
+        edit->setShortcuts(QList<QKeySequence>());
+    }
     connect(address, &Raye::Address::AddressBar::refreshRequested, this, [this] {
         if (!m_activeViewContainer->isShowingPage()) {
             m_activeViewContainer->reload();
