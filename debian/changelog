@@ -1,3 +1,13 @@
+raye-files (25.12.3+raye30~dev1) resolute; urgency=medium
+
+  * First 4.0 build, for the Dev channel.
+  * Files opens faster, and the first tab shows its icon at once.
+  * The right-click menus of Home, Gallery and This PC stay inside the window.
+  * The X of the window is straight and clear.
+  * Missing translations filled.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
 raye-files (25.12.3+raye23) resolute; urgency=medium
 
   * The X of a tab closes it, and a closed tab no longer crashes
