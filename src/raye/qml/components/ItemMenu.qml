@@ -67,6 +67,7 @@ Flyout {
         Entry {
             text: i18nc("@action:inmenu", "Set as desktop background")
             icon.name: "preferences-desktop-wallpaper"
+            tintIcon: false     // an app icon: in one colour it is a plain square
             visible: menu.picture && menu.has("setAsBackground")
             onClicked: menu.run(() => menu.pageModel.setAsBackground(menu.url))
         }

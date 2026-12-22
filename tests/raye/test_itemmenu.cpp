@@ -5,7 +5,7 @@
  */
 
 // The right-click menu of an item on a page (Home, Gallery): all of it can
-// be reached wherever it is opened.
+// be reached wherever it is opened, and its icons can be recognised.
 
 #include "ui/tokens.h"
 
@@ -154,6 +154,18 @@ private Q_SLOTS:
         QTRY_VERIFY(inWindow(background()).contains(inWindow(last)));
         QTest::mouseClick(m_window, Qt::LeftButton, {}, inWindow(last).center().toPoint());
         QTRY_VERIFY(!m_menu->property("visible").toBool());
+    }
+
+    // An app icon has a filled background: in one colour it is a plain square.
+    void backgroundIconKeepsItsColours()
+    {
+        open(QPointF(20, 20));
+        QQuickItem *wallpaper = entry(m_window->contentItem(), QStringLiteral("Set as desktop background"));
+        QVERIFY(wallpaper);
+        QCOMPARE(wallpaper->property("tintIcon").toBool(), false);
+        QQuickItem *copy = entry(m_window->contentItem(), QStringLiteral("Copy as path"));
+        QVERIFY(copy);
+        QCOMPARE(copy->property("tintIcon").toBool(), true);
     }
 
 private:
