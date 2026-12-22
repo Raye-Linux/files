@@ -3,6 +3,9 @@ set( EXECUTABLE_OUTPUT_PATH ${CMAKE_CURRENT_BINARY_DIR} )
 find_package(Qt6Test CONFIG REQUIRED)
 include(ECMAddTests)
 
+# never shipped: no second whole-program optimisation for each test
+add_link_options(-fno-lto)
+
 include(FindGem)  # For servicemenutest, see bottom of this file
 
 # KItemSetTest
