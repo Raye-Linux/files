@@ -23,6 +23,16 @@ the menus.
 
 To build the package: `dpkg-buildpackage -b -us -uc`.
 
+## Packages and help
+
+Package: `raye-files`. The tag `raye-files/<version>` marks the commit a version was built from; older versions may have none.
+Every published file is also in [package-files](https://github.com/Raye-Linux/package-files/releases).
+
+- Where everything is: [the map of Raye's repositories](https://github.com/Raye-Linux)
+- Send a change: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Ask a question: `#development` on [Discord](https://discord.gg/rayelinux)
+- Report a bug: [an issue here](https://github.com/Raye-Linux/files/issues)
+
 ## License
 
 GPL-2.0-or-later like Dolphin (`COPYING`); other licenses used by some
