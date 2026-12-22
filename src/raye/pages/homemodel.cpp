@@ -199,6 +199,19 @@ QVariant HomeListModel::data(const QModelIndex &index, int role) const
 
 void HomeListModel::setItems(const QList<Item> &items)
 {
+    // Home is read again several times while a window opens: the same list
+    // keeps its tiles, only what they show is asked again (dates, icons).
+    const bool same = std::equal(items.cbegin(), items.cend(), m_items.cbegin(), m_items.cend(), [](const Item &a, const Item &b) {
+        const HomeResource &r = a.resource;
+        const HomeResource &s = b.resource;
+        return r.url == s.url && r.title == s.title && r.mimeType == s.mimeType && r.used == s.used && a.pinned == b.pinned && a.favorite == b.favorite;
+    });
+    if (same) {
+        if (!items.isEmpty()) {
+            Q_EMIT dataChanged(index(0), index(int(items.size()) - 1));
+        }
+        return;
+    }
     const int before = int(m_items.size());
     beginResetModel();
     m_items = items;

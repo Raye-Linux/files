@@ -87,6 +87,7 @@ private Q_SLOTS:
     void cleanupTestCase();
 
     void quickAccessPinsThenFrequent();
+    void theSameListKeepsItsTiles();
     void recentAndShowMore();
     void continueStrip();
     void favorites();
@@ -167,6 +168,19 @@ void TestHomeModel::quickAccessPinsThenFrequent()
     QCOMPARE(m.quickAccessModel()->index(2).data(HomeListModel::PinnedRole).toBool(), true);
     QVERIFY(names(m.quickAccessModel()).contains(QLatin1String("Projects")));
     QCOMPARE(m.quickAccessModel()->rowCount(), 3 + HomeModel::frequentCount);
+}
+
+void TestHomeModel::theSameListKeepsItsTiles()
+{
+    HomeModel m(&m_stats, &m_pins);
+    m.setConfigName(m_config);
+    QSignalSpy reset(m.quickAccessModel(), &QAbstractItemModel::modelReset);
+    QSignalSpy asked(m.quickAccessModel(), &QAbstractItemModel::dataChanged);
+    m.reload();
+    QCOMPARE(reset.count(), 0);
+    QVERIFY(asked.count() > 0);
+    m.togglePin(QUrl::fromLocalFile(QDir::homePath() + QStringLiteral("/Documents/Work")));
+    QVERIFY(reset.count() > 0);
 }
 
 void TestHomeModel::recentAndShowMore()
