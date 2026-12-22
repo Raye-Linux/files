@@ -2,6 +2,8 @@ raye-files (25.12.3+raye30~dev1) resolute; urgency=medium
 
   * First 4.0 build, for the Dev channel.
   * Files opens faster, and the first tab shows its icon at once.
+  * F4, Alt+D and Ctrl+L open the address to type in again, and F10 makes a
+    new folder.
   * The right-click menus of Home, Gallery and This PC stay inside the window.
   * The X of the window is straight and clear.
   * Missing translations filled.
