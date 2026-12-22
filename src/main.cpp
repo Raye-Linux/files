@@ -80,7 +80,11 @@ int main(int argc, char **argv)
 
     Raye::Ui::choosePageRenderer();
     QApplication app(argc, argv);
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.kde.dolphin"), app.windowIcon()));
+    // On Wayland the taskbar takes the icon of the desktop file; ours would
+    // be drawn for every window and never shown.
+    if (!KWindowSystem::isPlatformWayland()) {
+        app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.kde.dolphin"), app.windowIcon()));
+    }
 
 #if HAVE_STYLE_MANAGER
     /**
