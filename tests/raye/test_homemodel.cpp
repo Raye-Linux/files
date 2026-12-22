@@ -12,6 +12,7 @@
 #include "raye/pages/homesources.h"
 #include "raye/pages/host.h"
 #include "raye/pages/thumbnails.h"
+#include "raye/jobs/quickhost.h"
 #include "raye/locations/safespace.h"
 
 #include <KConfigGroup>
@@ -22,6 +23,7 @@
 #include <QDBusConnection>
 #include <QDir>
 #include <QFile>
+#include <QQuickItem>
 #include <QQuickWidget>
 #include <QSignalSpy>
 #include <QStandardPaths>
@@ -30,6 +32,7 @@
 #include <QThread>
 
 #include <algorithm>
+#include <memory>
 
 #include <sys/stat.h>
 
@@ -102,6 +105,7 @@ private Q_SLOTS:
     void pagesGiveTheHomeFolder();
     void thumbnailItemNeverReadsTheFile();
     void recentSharesAreListedNotAsked();
+    void itemMenusAreMadeWhenOpened();
 
 private:
     void writeSettings(const QMap<QString, bool> &values);
@@ -551,6 +555,80 @@ void TestHomeModel::recentSharesAreListedNotAsked()
     }));
     Raye::Locations::setMountInfoReader({});
     source.forgetHistory();
+}
+
+namespace
+{
+// Children and visual children: what a Repeater makes is only the latter.
+void collect(QObject *o, const QByteArray &type, QList<QObject *> &found, QSet<QObject *> &seen)
+{
+    if (!o || seen.contains(o)) {
+        return;
+    }
+    seen.insert(o);
+    if (QByteArray(o->metaObject()->className()).startsWith(type)) {
+        found.append(o);
+    }
+    for (QObject *child : o->children()) {
+        collect(child, type, found, seen);
+    }
+    if (auto *item = qobject_cast<QQuickItem *>(o)) {
+        const auto items = item->childItems();
+        for (QQuickItem *child : items) {
+            collect(child, type, found, seen);
+        }
+    }
+}
+
+QList<QObject *> ofType(QObject *root, const char *type)
+{
+    QList<QObject *> found;
+    QSet<QObject *> seen;
+    collect(root, QByteArray(type).append("_QML"), found, seen);
+    return found;
+}
+}
+
+// Every card and row used to build the nine entries of its menu with the
+// page, which was a good part of the time a window took to open.
+void TestHomeModel::itemMenusAreMadeWhenOpened()
+{
+    auto *model = new HomeModel(&m_stats, &m_pins); // the page takes it
+    model->setConfigName(m_config);
+    std::unique_ptr<QQuickWidget> page(Raye::Jobs::quickPage(QStringLiteral("HomePage"), {{QStringLiteral("model"), QVariant::fromValue<QObject *>(model)}}));
+    QVERIFY(page->rootObject());
+    page->setResizeMode(QQuickWidget::SizeRootObjectToView);
+    page->resize(1000, 900);
+    page->show();
+    QVERIFY(QTest::qWaitForWindowExposed(page.get()));
+
+    const QList<QObject *> cards = ofType(page->rootObject(), "HomeCard");
+    const QList<QObject *> rows = ofType(page->rootObject(), "HomeFileRow");
+    QVERIFY(!cards.isEmpty());
+    QVERIFY(!rows.isEmpty());
+    QCOMPARE(ofType(page->rootObject(), "ItemMenu").size(), 0);
+
+    for (QObject *o : {cards.first(), rows.first()}) {
+        auto *item = qobject_cast<QQuickItem *>(o);
+        QVERIFY(item);
+        const QPoint at = item->mapToScene(QPointF(30, 20)).toPoint();
+        QTest::mouseClick(page.get(), Qt::RightButton, {}, at);
+        const QList<QObject *> menus = ofType(item, "ItemMenu");
+        QCOMPARE(menus.size(), 1);
+        QObject *menu = menus.first();
+        QTRY_VERIFY(menu->property("opened").toBool());
+        QCOMPARE(menu->property("url"), item->property("url"));
+        QCOMPARE(menu->property("parent").value<QQuickItem *>(), item);
+        QCOMPARE(menu->property("x").toReal(), 30.0);
+        QVERIFY(QMetaObject::invokeMethod(menu, "close"));
+        QTRY_VERIFY(!menu->property("visible").toBool());
+        // the second time it is the same one
+        QTest::mouseClick(page.get(), Qt::RightButton, {}, at);
+        QTRY_VERIFY(menu->property("opened").toBool());
+        QCOMPARE(ofType(item, "ItemMenu").size(), 1);
+        QVERIFY(QMetaObject::invokeMethod(menu, "close"));
+        QTRY_VERIFY(!menu->property("visible").toBool());
+    }
 }
 
 QTEST_MAIN(TestHomeModel)

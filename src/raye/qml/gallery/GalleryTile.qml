@@ -29,11 +29,14 @@ T.AbstractButton {
         onTapped: (point) => itemMenu.popupAt(tile, point.position.x, point.position.y)
     }
     Keys.onMenuPressed: itemMenu.popupAt(tile, tile.width / 2, tile.height / 2)
-    ItemMenu {
+    LazyMenu {
         id: itemMenu
-        pageModel: tile.pageModel
-        url: tile.url
-        picture: !tile.video
+        sourceComponent: ItemMenu {
+            parent: tile
+            pageModel: tile.pageModel
+            url: tile.url
+            picture: !tile.video
+        }
     }
 
     hoverEnabled: true

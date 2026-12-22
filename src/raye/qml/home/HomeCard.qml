@@ -34,15 +34,18 @@ T.AbstractButton {
         onTapped: (point) => itemMenu.popupAt(card, point.position.x, point.position.y)
     }
     Keys.onMenuPressed: itemMenu.popupAt(card, 24, card.height)
-    ItemMenu {
+    LazyMenu {
         id: itemMenu
-        pageModel: card.pageModel
-        url: card.url
-        folder: true
-        showLocation: false
-        canPin: true
-        pinned: card.pinned
-        onPinToggled: card.pinToggled()
+        sourceComponent: ItemMenu {
+            parent: card
+            pageModel: card.pageModel
+            url: card.url
+            folder: true
+            showLocation: false
+            canPin: true
+            pinned: card.pinned
+            onPinToggled: card.pinToggled()
+        }
     }
 
     implicitHeight: 56

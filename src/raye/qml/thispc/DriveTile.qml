@@ -46,80 +46,84 @@ T.AbstractButton {
 
     TapHandler {
         acceptedButtons: Qt.RightButton
-        onTapped: menu.popup()
+        onTapped: lazyMenu.popupAt(tile, tile.width / 2, tile.height - 8)
     }
-    Keys.onMenuPressed: menu.popup()
+    Keys.onMenuPressed: lazyMenu.popupAt(tile, tile.width / 2, tile.height - 8)
 
     component MenuEntry: CommandButton {
         Layout.fillWidth: true
         alignment: Qt.AlignLeft
     }
 
-    Flyout {
-        id: menu
-        function popup() { x = tile.width / 2; y = tile.height - 8; open() }
-        function run(f) { menu.close(); f() }
-        contentItem: ColumnLayout {
-            spacing: 0
-            MenuEntry {
-                text: i18nc("@action:inmenu", "Open")
-                icon.name: "document-open"
-                onClicked: menu.run(() => tile.activated())
-            }
-            MenuEntry {
-                text: i18nc("@action:inmenu", "Open in new tab")
-                icon.name: "tab-new"
-                visible: tile.pageModel !== null && tile.connected
-                onClicked: menu.run(() => tile.pageModel.openInNewTab(tile.url))
-            }
-            MenuEntry {
-                text: i18nc("@action:inmenu", "Open in new window")
-                icon.name: "window-new"
-                visible: tile.pageModel !== null && tile.connected
-                onClicked: menu.run(() => tile.pageModel.openInNewWindow(tile.url))
-            }
-            MenuEntry {
-                text: tile.pageModel && tile.pageModel.isPinned(tile.url) ? i18nc("@action:inmenu", "Unpin from Quick access")
-                                                                          : i18nc("@action:inmenu", "Pin to Quick access")
-                icon.name: "window-pin"
-                visible: tile.pageModel !== null && tile.connected && !tile.isComputer
-                onClicked: menu.run(() => tile.pageModel.pinToQuickAccess(tile.url))
-            }
-            Separator { vertical: false; Layout.fillWidth: true; Layout.topMargin: 4; Layout.bottomMargin: 4; visible: tile.pageModel !== null }
-            MenuEntry {
-                text: i18nc("@action:inmenu", "Map network drive…")
-                icon.name: "folder-network"
-                visible: tile.pageModel !== null && tile.isComputer
-                onClicked: menu.run(() => tile.pageModel.mapNetworkDrive(tile.url))
-            }
-            MenuEntry {
-                text: i18nc("@action:inmenu remove a network drive", "Disconnect")
-                icon.name: "network-disconnect"
-                visible: tile.pageModel !== null && tile.mapped
-                onClicked: menu.run(() => tile.pageModel.disconnectDrive(tile.url))
-            }
-            MenuEntry {
-                text: i18nc("@action:inmenu eject a drive or disc", "Eject")
-                icon.name: "media-eject"
-                visible: tile.pageModel !== null && tile.section === "drives" && tile.removable
-                onClicked: menu.run(() => tile.pageModel.eject(tile.url))
-            }
-            MenuEntry {
-                text: i18nc("@action:inmenu erase a drive and prepare it", "Format…")
-                icon.name: "drive-harddisk"
-                visible: tile.pageModel !== null && tile.section === "drives" && tile.pageModel.canFormat()
-                onClicked: menu.run(() => tile.pageModel.format())
-            }
-            MenuEntry {
-                text: i18nc("@action:inmenu", "Copy as path")
-                icon.name: "edit-copy-path"
-                visible: tile.pageModel !== null && !tile.isComputer
-                onClicked: menu.run(() => tile.pageModel.copyAsPath(tile.url))
-            }
-            MenuEntry {
-                text: i18nc("@action:inmenu", "Properties")
-                icon.name: "document-properties"
-                onClicked: menu.run(() => tile.propertiesRequested())
+    LazyMenu {
+        id: lazyMenu
+        sourceComponent: Flyout {
+            id: menu
+            parent: tile
+            function popupAt(item, px, py) { x = px; y = py; open() }
+            function run(f) { menu.close(); f() }
+            contentItem: ColumnLayout {
+                spacing: 0
+                MenuEntry {
+                    text: i18nc("@action:inmenu", "Open")
+                    icon.name: "document-open"
+                    onClicked: menu.run(() => tile.activated())
+                }
+                MenuEntry {
+                    text: i18nc("@action:inmenu", "Open in new tab")
+                    icon.name: "tab-new"
+                    visible: tile.pageModel !== null && tile.connected
+                    onClicked: menu.run(() => tile.pageModel.openInNewTab(tile.url))
+                }
+                MenuEntry {
+                    text: i18nc("@action:inmenu", "Open in new window")
+                    icon.name: "window-new"
+                    visible: tile.pageModel !== null && tile.connected
+                    onClicked: menu.run(() => tile.pageModel.openInNewWindow(tile.url))
+                }
+                MenuEntry {
+                    text: tile.pageModel && tile.pageModel.isPinned(tile.url) ? i18nc("@action:inmenu", "Unpin from Quick access")
+                                                                              : i18nc("@action:inmenu", "Pin to Quick access")
+                    icon.name: "window-pin"
+                    visible: tile.pageModel !== null && tile.connected && !tile.isComputer
+                    onClicked: menu.run(() => tile.pageModel.pinToQuickAccess(tile.url))
+                }
+                Separator { vertical: false; Layout.fillWidth: true; Layout.topMargin: 4; Layout.bottomMargin: 4; visible: tile.pageModel !== null }
+                MenuEntry {
+                    text: i18nc("@action:inmenu", "Map network drive…")
+                    icon.name: "folder-network"
+                    visible: tile.pageModel !== null && tile.isComputer
+                    onClicked: menu.run(() => tile.pageModel.mapNetworkDrive(tile.url))
+                }
+                MenuEntry {
+                    text: i18nc("@action:inmenu remove a network drive", "Disconnect")
+                    icon.name: "network-disconnect"
+                    visible: tile.pageModel !== null && tile.mapped
+                    onClicked: menu.run(() => tile.pageModel.disconnectDrive(tile.url))
+                }
+                MenuEntry {
+                    text: i18nc("@action:inmenu eject a drive or disc", "Eject")
+                    icon.name: "media-eject"
+                    visible: tile.pageModel !== null && tile.section === "drives" && tile.removable
+                    onClicked: menu.run(() => tile.pageModel.eject(tile.url))
+                }
+                MenuEntry {
+                    text: i18nc("@action:inmenu erase a drive and prepare it", "Format…")
+                    icon.name: "drive-harddisk"
+                    visible: tile.pageModel !== null && tile.section === "drives" && tile.pageModel.canFormat()
+                    onClicked: menu.run(() => tile.pageModel.format())
+                }
+                MenuEntry {
+                    text: i18nc("@action:inmenu", "Copy as path")
+                    icon.name: "edit-copy-path"
+                    visible: tile.pageModel !== null && !tile.isComputer
+                    onClicked: menu.run(() => tile.pageModel.copyAsPath(tile.url))
+                }
+                MenuEntry {
+                    text: i18nc("@action:inmenu", "Properties")
+                    icon.name: "document-properties"
+                    onClicked: menu.run(() => tile.propertiesRequested())
+                }
             }
         }
     }

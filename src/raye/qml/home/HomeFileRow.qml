@@ -36,13 +36,16 @@ T.AbstractButton {
         onTapped: (point) => itemMenu.popupAt(row, point.position.x, point.position.y)
     }
     Keys.onMenuPressed: itemMenu.popupAt(row, 24, row.height)
-    ItemMenu {
+    LazyMenu {
         id: itemMenu
-        pageModel: row.pageModel
-        url: row.url
-        favorite: row.favorite
-        canFavorite: true
-        onFavoriteToggled: row.favoriteToggled()
+        sourceComponent: ItemMenu {
+            parent: row
+            pageModel: row.pageModel
+            url: row.url
+            favorite: row.favorite
+            canFavorite: true
+            onFavoriteToggled: row.favoriteToggled()
+        }
     }
 
     implicitHeight: 32
