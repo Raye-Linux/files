@@ -7,6 +7,7 @@
 #include "filedialog.h"
 
 #include "addressbar/addressbar.h"
+#include "addressbar/locationhistory.h"
 #include "kitemviews/kfileitemmodel.h"
 #include "navpane/navigationpane.h"
 #include "pages/host.h"
@@ -23,7 +24,6 @@
 #include <KJobWidgets>
 #include <KLocalizedString>
 #include <KSharedConfig>
-#include <KUrlNavigator>
 #include <KWindowConfig>
 
 #include <QActionGroup>
@@ -219,7 +219,7 @@ void FileDialog::buildTop()
         }
         m_pane->setCurrentUrl(url);
     });
-    connect(m_address->navigator(), &KUrlNavigator::urlChanged, this, [this] {
+    connect(m_address->navigator(), &LocationHistory::urlChanged, this, [this] {
         setFolder(m_address->url());
     });
     connect(m_pane, &Raye::NavPane::NavigationPane::urlActivated, this, &FileDialog::setFolder);

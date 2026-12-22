@@ -508,15 +508,17 @@ void DolphinTabWidget::currentTabChanged(int index)
         m_lastViewedTab->disconnectNavigators();
         m_lastViewedTab->setActive(false);
     }
-    if (tabPage->splitViewEnabled() && !m_navigatorsWidget->secondaryUrlNavigator()) {
+    if (m_navigatorsWidget && tabPage->splitViewEnabled() && !m_navigatorsWidget->secondaryUrlNavigator()) {
         m_navigatorsWidget->createSecondaryUrlNavigator();
     }
     DolphinViewContainer *viewContainer = tabPage->activeViewContainer();
     Q_EMIT activeViewChanged(viewContainer);
     Q_EMIT currentUrlChanged(viewContainer->url());
     tabPage->setActive(true);
-    tabPage->connectNavigators(m_navigatorsWidget);
-    m_navigatorsWidget->setSecondaryNavigatorVisible(tabPage->splitViewEnabled());
+    if (m_navigatorsWidget) {
+        tabPage->connectNavigators(m_navigatorsWidget);
+        m_navigatorsWidget->setSecondaryNavigatorVisible(tabPage->splitViewEnabled());
+    }
     m_lastViewedTab = tabPage;
 }
 

@@ -101,15 +101,15 @@ void DolphinTabPage::setSplitViewEnabled(bool enabled, Animated animated, const 
         const QUrl &url = (secondaryUrl.isEmpty()) ? m_primaryViewContainer->url() : secondaryUrl;
         m_secondaryViewContainer = createViewContainer(url);
 
-        auto secondaryNavigator = m_navigatorsWidget->secondaryUrlNavigator();
-        if (!secondaryNavigator) {
-            m_navigatorsWidget->createSecondaryUrlNavigator();
-            secondaryNavigator = m_navigatorsWidget->secondaryUrlNavigator();
+        if (m_navigatorsWidget) {
+            if (!m_navigatorsWidget->secondaryUrlNavigator()) {
+                m_navigatorsWidget->createSecondaryUrlNavigator();
+            }
+            m_secondaryViewContainer->connectUrlNavigator(m_navigatorsWidget->secondaryUrlNavigator());
+            m_navigatorsWidget->setSecondaryNavigatorVisible(true);
+            m_navigatorsWidget->followViewContainersGeometry(m_primaryViewContainer, m_secondaryViewContainer);
         }
-        m_secondaryViewContainer->connectUrlNavigator(secondaryNavigator);
         connect(m_secondaryViewContainer->view(), &DolphinView::redirection, this, &DolphinTabPage::slotViewUrlRedirection);
-        m_navigatorsWidget->setSecondaryNavigatorVisible(true);
-        m_navigatorsWidget->followViewContainersGeometry(m_primaryViewContainer, m_secondaryViewContainer);
 
         m_splitter->addWidget(m_secondaryViewContainer);
         m_secondaryViewContainer->setActive(true);
@@ -124,7 +124,9 @@ void DolphinTabPage::setSplitViewEnabled(bool enabled, Animated animated, const 
         }
         m_secondaryViewContainer->show();
     } else {
-        m_navigatorsWidget->setSecondaryNavigatorVisible(false);
+        if (m_navigatorsWidget) {
+            m_navigatorsWidget->setSecondaryNavigatorVisible(false);
+        }
         m_secondaryViewContainer->disconnectUrlNavigator();
         disconnect(m_secondaryViewContainer->view(), &DolphinView::redirection, this, &DolphinTabPage::slotViewUrlRedirection);
 
@@ -132,7 +134,9 @@ void DolphinTabPage::setSplitViewEnabled(bool enabled, Animated animated, const 
 
         auto swapActiveView = [this]() {
             m_primaryViewContainer->disconnectUrlNavigator();
-            m_secondaryViewContainer->connectUrlNavigator(m_navigatorsWidget->primaryUrlNavigator());
+            if (m_navigatorsWidget) {
+                m_secondaryViewContainer->connectUrlNavigator(m_navigatorsWidget->primaryUrlNavigator());
+            }
 
             // If the primary view is active, we have to swap the pointers
             // because the secondary view will be the new primary view.
@@ -151,7 +155,9 @@ void DolphinTabPage::setSplitViewEnabled(bool enabled, Animated animated, const 
             }
         }
         m_primaryViewContainer->setActive(true);
-        m_navigatorsWidget->followViewContainersGeometry(m_primaryViewContainer, nullptr);
+        if (m_navigatorsWidget) {
+            m_navigatorsWidget->followViewContainersGeometry(m_primaryViewContainer, nullptr);
+        }
 
         if (animated == WithoutAnimation) {
             view->close();
@@ -292,12 +298,12 @@ QByteArray DolphinTabPage::saveState() const
     stream << m_splitViewEnabled;
 
     stream << m_primaryViewContainer->url();
-    stream << m_primaryViewContainer->urlNavigatorInternalWithHistory()->isUrlEditable();
+    stream << false; // was: the path is typed, not clicked
     m_primaryViewContainer->view()->saveState(stream);
 
     if (m_splitViewEnabled) {
         stream << m_secondaryViewContainer->url();
-        stream << m_secondaryViewContainer->urlNavigatorInternalWithHistory()->isUrlEditable();
+        stream << false; // was: the path is typed, not clicked
         m_secondaryViewContainer->view()->saveState(stream);
     }
 
@@ -338,7 +344,6 @@ void DolphinTabPage::restoreState(const QByteArray &state)
     m_primaryViewContainer->setUrl(primaryUrl);
     bool primaryUrlEditable;
     stream >> primaryUrlEditable;
-    m_primaryViewContainer->urlNavigatorInternalWithHistory()->setUrlEditable(primaryUrlEditable);
     m_primaryViewContainer->view()->restoreState(stream);
 
     if (isSplitViewEnabled) {
@@ -347,7 +352,6 @@ void DolphinTabPage::restoreState(const QByteArray &state)
         m_secondaryViewContainer->setUrl(secondaryUrl);
         bool secondaryUrlEditable;
         stream >> secondaryUrlEditable;
-        m_secondaryViewContainer->urlNavigatorInternalWithHistory()->setUrlEditable(secondaryUrlEditable);
         m_secondaryViewContainer->view()->restoreState(stream);
     }
 

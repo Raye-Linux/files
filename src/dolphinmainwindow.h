@@ -41,6 +41,7 @@ class DolphinViewContainer;
 class DolphinRemoteEncoding;
 class DolphinTabWidget;
 class KFileItem;
+class LocationHistory;
 class KFileItemList;
 class KJob;
 class KNewFileMenu;
@@ -769,7 +770,7 @@ private:
     bool addHamburgerMenuToToolbar();
 
     /** Creates an action representing an item in the URL navigator history */
-    static QAction *urlNavigatorHistoryAction(const KUrlNavigator *urlNavigator, int historyIndex, QObject *parent = nullptr);
+    static QAction *urlNavigatorHistoryAction(const LocationHistory *urlNavigator, int historyIndex, QObject *parent = nullptr);
 
 private:
     /**

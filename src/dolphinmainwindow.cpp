@@ -173,9 +173,9 @@ DolphinMainWindow::DolphinMainWindow()
 
     setAcceptDrops(true);
 
-    auto *navigatorsWidgetAction = new DolphinNavigatorsWidgetAction(this);
-    actionCollection()->addAction(QStringLiteral("url_navigators"), navigatorsWidgetAction);
-    m_tabWidget = new DolphinTabWidget(navigatorsWidgetAction, this);
+    // Raye: no Dolphin address bar. Its toolbar is never shown, and the bar
+    // took 40 ms of every start. AddressBar follows the views' history.
+    m_tabWidget = new DolphinTabWidget(nullptr, this);
     m_tabWidget->setObjectName("tabWidget");
     connect(m_tabWidget, &DolphinTabWidget::activeViewChanged, this, &DolphinMainWindow::activeViewChanged);
     connect(m_tabWidget, &DolphinTabWidget::tabCountChanged, this, &DolphinMainWindow::tabCountChanged);
@@ -462,7 +462,7 @@ void DolphinMainWindow::slotSelectionChanged(const KFileItemList &selection)
 
 void DolphinMainWindow::updateHistory()
 {
-    const KUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
+    const LocationHistory *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
     const int index = urlNavigator->historyIndex();
 
     QAction *backAction = actionCollection()->action(KStandardAction::name(KStandardAction::Back));
@@ -1016,7 +1016,7 @@ void DolphinMainWindow::slotToolBarActionMiddleClicked(QAction *action)
     }
 }
 
-QAction *DolphinMainWindow::urlNavigatorHistoryAction(const KUrlNavigator *urlNavigator, int historyIndex, QObject *parent)
+QAction *DolphinMainWindow::urlNavigatorHistoryAction(const LocationHistory *urlNavigator, int historyIndex, QObject *parent)
 {
     const QUrl url = urlNavigator->locationUrl(historyIndex);
 
@@ -1024,7 +1024,7 @@ QAction *DolphinMainWindow::urlNavigatorHistoryAction(const KUrlNavigator *urlNa
 
     if (isSearchUrl(url)) {
         text = Search::DolphinQuery(url, QUrl{}).title();
-    } else if (urlNavigator->showFullPath()) {
+    } else if (GeneralSettings::showFullPath()) {
         text = url.toDisplayString(QUrl::PreferLocalFile);
     } else {
         const KFilePlacesModel *placesModel = DolphinPlacesModelSingleton::instance().placesModel();
@@ -1054,7 +1054,7 @@ QAction *DolphinMainWindow::urlNavigatorHistoryAction(const KUrlNavigator *urlNa
 
 void DolphinMainWindow::slotAboutToShowBackPopupMenu()
 {
-    const KUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
+    const LocationHistory *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
     int entries = 0;
     QMenu *menu = m_backAction->popupMenu();
     menu->clear();
@@ -1067,7 +1067,7 @@ void DolphinMainWindow::slotAboutToShowBackPopupMenu()
 void DolphinMainWindow::slotGoBack(QAction *action)
 {
     int gotoIndex = action->data().value<int>();
-    const KUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
+    const LocationHistory *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
     for (int i = gotoIndex - urlNavigator->historyIndex(); i > 0; --i) {
         goBack();
     }
@@ -1076,14 +1076,14 @@ void DolphinMainWindow::slotGoBack(QAction *action)
 void DolphinMainWindow::slotBackForwardActionMiddleClicked(QAction *action)
 {
     if (action) {
-        const KUrlNavigator *urlNavigator = activeViewContainer()->urlNavigatorInternalWithHistory();
+        const LocationHistory *urlNavigator = activeViewContainer()->urlNavigatorInternalWithHistory();
         openNewTab(urlNavigator->locationUrl(action->data().value<int>()));
     }
 }
 
 void DolphinMainWindow::slotAboutToShowForwardPopupMenu()
 {
-    const KUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
+    const LocationHistory *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
     int entries = 0;
     QMenu *menu = m_forwardAction->popupMenu();
     menu->clear();
@@ -1096,7 +1096,7 @@ void DolphinMainWindow::slotAboutToShowForwardPopupMenu()
 void DolphinMainWindow::slotGoForward(QAction *action)
 {
     int gotoIndex = action->data().value<int>();
-    const KUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
+    const LocationHistory *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
     for (int i = urlNavigator->historyIndex() - gotoIndex; i > 0; --i) {
         goForward();
     }
@@ -1115,10 +1115,9 @@ void DolphinMainWindow::selectAll()
     // URL instead of all items of the view
 
     KUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigator();
-    QLineEdit *lineEdit = urlNavigator->editor()->lineEdit();
-    const bool selectUrl = urlNavigator->isUrlEditable() && lineEdit->hasFocus();
+    const bool selectUrl = urlNavigator && urlNavigator->isUrlEditable() && urlNavigator->editor()->lineEdit()->hasFocus();
     if (selectUrl) {
-        lineEdit->selectAll();
+        urlNavigator->editor()->lineEdit()->selectAll();
     } else {
         m_activeViewContainer->view()->selectAll();
     }
@@ -1232,12 +1231,17 @@ void DolphinMainWindow::toggleEditLocation()
 
     QAction *action = actionCollection()->action(QStringLiteral("editable_location"));
     KUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigator();
-    urlNavigator->setUrlEditable(action->isChecked());
+    if (urlNavigator) {
+        urlNavigator->setUrlEditable(action->isChecked());
+    }
 }
 
 void DolphinMainWindow::replaceLocation()
 {
     KUrlNavigator *navigator = m_activeViewContainer->urlNavigator();
+    if (!navigator) {
+        return;
+    }
     QLineEdit *lineEdit = navigator->editor()->lineEdit();
 
     // If the text field currently has focus and everything is selected,
@@ -1288,7 +1292,7 @@ void DolphinMainWindow::slotPlacesPanelVisibilityChanged(bool visible)
 
 void DolphinMainWindow::goBack()
 {
-    DolphinUrlNavigator *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
+    LocationHistory *urlNavigator = m_activeViewContainer->urlNavigatorInternalWithHistory();
     urlNavigator->goBack();
 
     if (urlNavigator->locationState().isEmpty()) {
@@ -1310,26 +1314,27 @@ void DolphinMainWindow::goUp()
 
 void DolphinMainWindow::goHome()
 {
-    m_activeViewContainer->urlNavigatorInternalWithHistory()->goHome();
+    const QUrl home = Dolphin::homeUrl();
+    m_activeViewContainer->urlNavigatorInternalWithHistory()->setLocationUrl(home.isValid() ? home : QUrl::fromLocalFile(QDir::homePath()));
 }
 
 void DolphinMainWindow::goBackInNewTab()
 {
-    const KUrlNavigator *urlNavigator = activeViewContainer()->urlNavigatorInternalWithHistory();
+    const LocationHistory *urlNavigator = activeViewContainer()->urlNavigatorInternalWithHistory();
     const int index = urlNavigator->historyIndex() + 1;
     openNewTab(urlNavigator->locationUrl(index));
 }
 
 void DolphinMainWindow::goForwardInNewTab()
 {
-    const KUrlNavigator *urlNavigator = activeViewContainer()->urlNavigatorInternalWithHistory();
+    const LocationHistory *urlNavigator = activeViewContainer()->urlNavigatorInternalWithHistory();
     const int index = urlNavigator->historyIndex() - 1;
     openNewTab(urlNavigator->locationUrl(index));
 }
 
 void DolphinMainWindow::goUpInNewTab()
 {
-    const QUrl currentUrl = activeViewContainer()->urlNavigator()->locationUrl();
+    const QUrl currentUrl = activeViewContainer()->urlNavigatorInternalWithHistory()->locationUrl();
     openNewTab(KIO::upUrl(currentUrl));
 }
 
@@ -1706,10 +1711,11 @@ void DolphinMainWindow::activeViewChanged(DolphinViewContainer *viewContainer)
         oldViewContainer->disconnect(this);
         oldViewContainer->view()->disconnect(this);
         oldViewContainer->urlNavigatorInternalWithHistory()->disconnect(this);
-        auto navigators = static_cast<DolphinNavigatorsWidgetAction *>(actionCollection()->action(QStringLiteral("url_navigators")));
-        navigators->primaryUrlNavigator()->disconnect(this);
-        if (auto secondaryUrlNavigator = navigators->secondaryUrlNavigator()) {
-            secondaryUrlNavigator->disconnect(this);
+        if (auto navigators = static_cast<DolphinNavigatorsWidgetAction *>(actionCollection()->action(QStringLiteral("url_navigators")))) {
+            navigators->primaryUrlNavigator()->disconnect(this);
+            if (auto secondaryUrlNavigator = navigators->secondaryUrlNavigator()) {
+                secondaryUrlNavigator->disconnect(this);
+            }
         }
         oldViewContainer->disconnect(m_diskSpaceUsageMenu);
 
@@ -2826,10 +2832,13 @@ void DolphinMainWindow::connectViewSignals(DolphinViewContainer *container)
     connect(view, &DolphinView::goUpRequested, this, &DolphinMainWindow::goUp);
     connect(view, &DolphinView::doubleClickViewBackground, this, &DolphinMainWindow::slotDoubleClickViewBackground);
 
-    connect(container->urlNavigatorInternalWithHistory(), &KUrlNavigator::urlChanged, this, &DolphinMainWindow::changeUrl);
-    connect(container->urlNavigatorInternalWithHistory(), &KUrlNavigator::historyChanged, this, &DolphinMainWindow::updateHistory);
+    connect(container->urlNavigatorInternalWithHistory(), &LocationHistory::urlChanged, this, &DolphinMainWindow::changeUrl);
+    connect(container->urlNavigatorInternalWithHistory(), &LocationHistory::historyChanged, this, &DolphinMainWindow::updateHistory);
 
     auto navigators = static_cast<DolphinNavigatorsWidgetAction *>(actionCollection()->action(QStringLiteral("url_navigators")));
+    if (!navigators) {
+        return;
+    }
     const KUrlNavigator *navigator =
         m_tabWidget->currentTabPage()->primaryViewActive() ? navigators->primaryUrlNavigator() : navigators->secondaryUrlNavigator();
 
@@ -2900,7 +2909,7 @@ void DolphinMainWindow::updateSplitActions()
 void DolphinMainWindow::updateAllowedToolbarAreas()
 {
     auto navigators = static_cast<DolphinNavigatorsWidgetAction *>(actionCollection()->action(QStringLiteral("url_navigators")));
-    if (toolBar()->actions().contains(navigators)) {
+    if (navigators && toolBar()->actions().contains(navigators)) {
         toolBar()->setAllowedAreas(Qt::TopToolBarArea | Qt::BottomToolBarArea);
         if (toolBarArea(toolBar()) == Qt::LeftToolBarArea || toolBarArea(toolBar()) == Qt::RightToolBarArea) {
             addToolBar(Qt::TopToolBarArea, toolBar());
@@ -2913,7 +2922,9 @@ void DolphinMainWindow::updateAllowedToolbarAreas()
 void DolphinMainWindow::updateNavigatorsBackground()
 {
     auto navigators = static_cast<DolphinNavigatorsWidgetAction *>(actionCollection()->action(QStringLiteral("url_navigators")));
-    navigators->setBackgroundEnabled(navigators->isInToolbar());
+    if (navigators) {
+        navigators->setBackgroundEnabled(navigators->isInToolbar());
+    }
 }
 
 bool DolphinMainWindow::isKompareInstalled() const
@@ -3099,7 +3110,9 @@ void DolphinMainWindow::saveNewToolbarConfig()
                                            // based on the new config.
     auto navigators = static_cast<DolphinNavigatorsWidgetAction *>(actionCollection()->action(QStringLiteral("url_navigators")));
 
-    m_tabWidget->currentTabPage()->insertNavigatorsWidget(navigators);
+    if (navigators) {
+        m_tabWidget->currentTabPage()->insertNavigatorsWidget(navigators);
+    }
 
     updateAllowedToolbarAreas();
     updateNavigatorsBackground();

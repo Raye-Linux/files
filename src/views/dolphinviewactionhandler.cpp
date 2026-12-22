@@ -370,7 +370,16 @@ void DolphinViewActionHandler::createActions(SelectionMode::ActionTextHelper *ac
         viewSettings->addAction(action);
     }
     viewSettings->addSeparator();
-    viewSettings->addAction(zoomWidgetAction);
+    // A menu makes the zoom buttons as soon as it gets them (20 ms of every
+    // start), so they come with its first opening.
+    connect(
+        viewSettings->menu(),
+        &QMenu::aboutToShow,
+        zoomWidgetAction,
+        [menu = viewSettings->menu(), sortByActionMenu, zoomWidgetAction] {
+            menu->insertAction(sortByActionMenu, zoomWidgetAction);
+        },
+        Qt::SingleShotConnection);
     viewSettings->addAction(sortByActionMenu);
     viewSettings->addAction(visibleRolesMenu);
     viewSettings->addAction(showPreview);

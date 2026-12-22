@@ -9,6 +9,7 @@
 
 #include "config-dolphin.h"
 #include "dolphinurlnavigator.h"
+#include "raye/addressbar/locationhistory.h"
 #include "selectionmode/bottombar.h"
 #include "views/dolphinview.h"
 
@@ -124,12 +125,12 @@ public:
      * @return An UrlNavigator that contains this view's history.
      * Use urlNavigator() instead when not accessing the history.
      */
-    const DolphinUrlNavigator *urlNavigatorInternalWithHistory() const;
+    const LocationHistory *urlNavigatorInternalWithHistory() const;
     /**
      * @return An UrlNavigator that contains this view's history.
      * Use urlNavigator() instead when not accessing the history.
      */
-    DolphinUrlNavigator *urlNavigatorInternalWithHistory();
+    LocationHistory *urlNavigatorInternalWithHistory();
 
     const DolphinView *view() const;
     DolphinView *view();
@@ -491,7 +492,7 @@ private:
      * m_urlNavigator is used even when another UrlNavigator is controlling
      * the view to keep track of this object's history.
      */
-    std::unique_ptr<DolphinUrlNavigator> m_urlNavigator;
+    std::unique_ptr<LocationHistory> m_urlNavigator;
 
     /**
      * The UrlNavigator that is currently connected to the view.

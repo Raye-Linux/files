@@ -10,11 +10,13 @@
 // close requests. The X, a middle click and the tab's menu all ask that way.
 
 #include "dolphinmainwindow.h"
+#include "dolphintabpage.h"
 #include "dolphintabwidget.h"
 #include "dolphinviewcontainer.h"
 #include "ui/motion.h"
 
 #include <KActionCollection>
+#include <KUrlNavigator>
 
 #include <QAbstractButton>
 #include <QAction>
@@ -64,6 +66,20 @@ private Q_SLOTS:
         QCOMPARE(tabs->widget(0), kept);
     }
 
+    // Dolphin's own address bar is never shown: one for the window is what
+    // its actions need, not one more for each tab.
+    void tabsHaveNoHiddenAddressBar()
+    {
+        DolphinMainWindow window;
+        QVERIFY(open(window, 3));
+        int bars = 0;
+        const auto widgets = QApplication::allWidgets();
+        for (QWidget *widget : widgets) {
+            bars += qobject_cast<KUrlNavigator *>(widget) != nullptr;
+        }
+        QCOMPARE(bars, 0);
+    }
+
     // Two actions with one key: Qt calls it ambiguous and the key does
     // nothing (Ctrl+L, Alt+D and F4 of the address bar, F10).
     void noKeyBelongsToTwoActions()
@@ -92,6 +108,50 @@ private Q_SLOTS:
             }
         }
         QVERIFY2(doubled.isEmpty(), qPrintable(doubled.join(QStringLiteral("; "))));
+    }
+
+    void zoomButtonsComeWithTheirMenu()
+    {
+        DolphinMainWindow window;
+        QVERIFY(open(window, 1));
+        QMenu *menu = window.actionCollection()->action(QStringLiteral("view_settings"))->menu();
+        QAction *zoom = window.actionCollection()->action(QStringLiteral("zoom"));
+        QVERIFY(!menu->actions().contains(zoom));
+        for (int i = 0; i < 2; ++i) {
+            Q_EMIT menu->aboutToShow();
+            QCOMPARE(menu->actions().count(zoom), 1);
+            QCOMPARE(menu->actions().indexOf(zoom) + 1, menu->actions().indexOf(window.actionCollection()->action(QStringLiteral("sort"))));
+        }
+    }
+
+    // Opening and closing the second view, with either side in use.
+    void splitViewWorksWithoutABar()
+    {
+        DolphinMainWindow window;
+        DolphinTabWidget *tabs = open(window, 2);
+        QVERIFY(tabs);
+        DolphinTabPage *page = tabs->currentTabPage();
+        for (bool primary : {true, false}) {
+            page->setSplitViewEnabled(true, WithoutAnimation);
+            QVERIFY(page->splitViewEnabled());
+            QVERIFY(page->secondaryViewContainer());
+            if (primary) {
+                page->primaryViewContainer()->setActive(true);
+            }
+            tabs->activateNextTab();
+            tabs->activateNextTab();
+            QCOMPARE(tabs->currentTabPage(), page);
+            page->setSplitViewEnabled(false, WithoutAnimation);
+            QVERIFY(!page->splitViewEnabled());
+            QVERIFY(page->activeViewContainer());
+        }
+        window.activeViewContainer()->setUrl(QUrl::fromLocalFile(QStringLiteral("/usr")));
+        QTRY_COMPARE(window.activeViewContainer()->url(), QUrl::fromLocalFile(QStringLiteral("/usr")));
+        for (const QString &name : {QStringLiteral("replace_location"), QStringLiteral("editable_location"), QStringLiteral("edit_select_all")}) {
+            if (QAction *action = window.actionCollection()->action(name)) {
+                action->trigger();
+            }
+        }
     }
 
     void theFirstTabsHaveTheirIcon()

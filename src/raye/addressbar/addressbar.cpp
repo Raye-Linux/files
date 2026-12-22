@@ -5,6 +5,7 @@
  */
 
 #include "addressbar.h"
+#include "locationhistory.h"
 #include "themeicon_p.h"
 #include "addressbox.h"
 
@@ -12,7 +13,6 @@
 #include "ui/tokens.h"
 
 #include <KLocalizedString>
-#include <KUrlNavigator>
 
 #include <QAction>
 #include <QHBoxLayout>
@@ -175,7 +175,7 @@ AddressBar::~AddressBar()
     }
 }
 
-void AddressBar::setNavigator(KUrlNavigator *navigator)
+void AddressBar::setNavigator(LocationHistory *navigator)
 {
     if (m_navigator) {
         m_navigator->disconnect(this);
@@ -188,8 +188,8 @@ void AddressBar::setNavigator(KUrlNavigator *navigator)
         return;
     }
     m_navigator = navigator;
-    connect(navigator, &KUrlNavigator::urlChanged, this, &AddressBar::updateFromNavigator);
-    connect(navigator, &KUrlNavigator::historyChanged, this, &AddressBar::updateFromNavigator);
+    connect(navigator, &LocationHistory::urlChanged, this, &AddressBar::updateFromNavigator);
+    connect(navigator, &LocationHistory::historyChanged, this, &AddressBar::updateFromNavigator);
     connect(navigator, &QObject::destroyed, this, [this](QObject *gone) {
         if (gone == m_ownNavigator) {
             m_ownNavigator = nullptr;
@@ -200,7 +200,7 @@ void AddressBar::setNavigator(KUrlNavigator *navigator)
     updateFromNavigator();
 }
 
-KUrlNavigator *AddressBar::navigator() const
+LocationHistory *AddressBar::navigator() const
 {
     if (!m_navigator) {
         const_cast<AddressBar *>(this)->useOwnNavigator(Locations::homePageUrl());
@@ -211,8 +211,7 @@ KUrlNavigator *AddressBar::navigator() const
 void AddressBar::useOwnNavigator(const QUrl &url)
 {
     if (!m_ownNavigator) {
-        m_ownNavigator = new KUrlNavigator(nullptr, url, this);
-        m_ownNavigator->hide();
+        m_ownNavigator = new LocationHistory(url, this);
     }
     setNavigator(m_ownNavigator);
 }

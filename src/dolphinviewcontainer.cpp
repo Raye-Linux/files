@@ -76,7 +76,7 @@ constexpr LayoutStructure positionFor;
 DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
     : QWidget(parent)
     , m_topLayout(nullptr)
-    , m_urlNavigator{new DolphinUrlNavigator(url)}
+    , m_urlNavigator{new LocationHistory(url)}
     , m_urlNavigatorConnected{nullptr}
     , m_searchBar(nullptr)
     , m_searchModeEnabled(false)
@@ -127,10 +127,10 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
     connect(m_view, &DolphinView::urlChanged, m_messageWidget, &KMessageWidget::hide);
     // m_urlNavigator stays in sync with m_view's location changes and
     // keeps track of them so going back and forth in the history works.
-    connect(m_view, &DolphinView::urlChanged, m_urlNavigator.get(), &DolphinUrlNavigator::setLocationUrl);
-    connect(m_urlNavigator.get(), &DolphinUrlNavigator::urlChanged, this, &DolphinViewContainer::slotUrlNavigatorLocationChanged);
-    connect(m_urlNavigator.get(), &DolphinUrlNavigator::urlAboutToBeChanged, this, &DolphinViewContainer::slotUrlNavigatorLocationAboutToBeChanged);
-    connect(m_urlNavigator.get(), &DolphinUrlNavigator::urlSelectionRequested, this, &DolphinViewContainer::slotUrlSelectionRequested);
+    connect(m_view, &DolphinView::urlChanged, m_urlNavigator.get(), &LocationHistory::setLocationUrl);
+    connect(m_urlNavigator.get(), &LocationHistory::urlChanged, this, &DolphinViewContainer::slotUrlNavigatorLocationChanged);
+    connect(m_urlNavigator.get(), &LocationHistory::urlAboutToBeChanged, this, &DolphinViewContainer::slotUrlNavigatorLocationAboutToBeChanged);
+    connect(m_urlNavigator.get(), &LocationHistory::urlSelectionRequested, this, &DolphinViewContainer::slotUrlSelectionRequested);
     connect(m_view, &DolphinView::writeStateChanged, this, &DolphinViewContainer::writeStateChanged);
     connect(m_view, &DolphinView::requestItemInfo, this, &DolphinViewContainer::showItemInfo);
     connect(m_view, &DolphinView::itemActivated, this, &DolphinViewContainer::slotItemActivated);
@@ -333,12 +333,12 @@ DolphinUrlNavigator *DolphinViewContainer::urlNavigator()
     return m_urlNavigatorConnected;
 }
 
-const DolphinUrlNavigator *DolphinViewContainer::urlNavigatorInternalWithHistory() const
+const LocationHistory *DolphinViewContainer::urlNavigatorInternalWithHistory() const
 {
     return m_urlNavigator.get();
 }
 
-DolphinUrlNavigator *DolphinViewContainer::urlNavigatorInternalWithHistory()
+LocationHistory *DolphinViewContainer::urlNavigatorInternalWithHistory()
 {
     return m_urlNavigator.get();
 }
@@ -357,7 +357,6 @@ void DolphinViewContainer::connectUrlNavigator(DolphinUrlNavigator *urlNavigator
 {
     Q_CHECK_PTR(urlNavigator);
     Q_ASSERT(!m_urlNavigatorConnected);
-    Q_ASSERT(m_urlNavigator.get() != urlNavigator);
     Q_CHECK_PTR(m_view);
 
     urlNavigator->setLocationUrl(m_view->url());
@@ -370,12 +369,18 @@ void DolphinViewContainer::connectUrlNavigator(DolphinUrlNavigator *urlNavigator
     urlNavigator->setActive(isActive());
 
     // Url changes are still done via m_urlNavigator.
-    connect(urlNavigator, &DolphinUrlNavigator::urlChanged, m_urlNavigator.get(), &DolphinUrlNavigator::setLocationUrl);
+    connect(urlNavigator, &DolphinUrlNavigator::urlChanged, m_urlNavigator.get(), &LocationHistory::setLocationUrl);
     connect(urlNavigator, &DolphinUrlNavigator::urlsDropped, this, [=, this](const QUrl &destination, QDropEvent *event) {
         m_view->dropUrls(destination, event, urlNavigator->dropWidget());
     });
     // Aside from these, only visual things need to be connected.
-    connect(m_view, &DolphinView::urlChanged, urlNavigator, &DolphinUrlNavigator::setLocationUrl);
+    // Raye: Dolphin's own bar is never shown; a page (Home, Gallery) would
+    // only make it look for a raye: plugin.
+    connect(m_view, &DolphinView::urlChanged, urlNavigator, [urlNavigator](const QUrl &url) {
+        if (!Raye::Pages::PageHost::isPageUrl(url)) {
+            urlNavigator->setLocationUrl(url);
+        }
+    });
     connect(urlNavigator, &DolphinUrlNavigator::activated, this, &DolphinViewContainer::activate);
     connect(urlNavigator, &DolphinUrlNavigator::requestToLoseFocus, m_view, [this]() {
         m_view->setFocus();
@@ -392,9 +397,9 @@ void DolphinViewContainer::disconnectUrlNavigator()
         return;
     }
 
-    disconnect(m_urlNavigatorConnected, &DolphinUrlNavigator::urlChanged, m_urlNavigator.get(), &DolphinUrlNavigator::setLocationUrl);
+    disconnect(m_urlNavigatorConnected, &DolphinUrlNavigator::urlChanged, m_urlNavigator.get(), &LocationHistory::setLocationUrl);
     disconnect(m_urlNavigatorConnected, &DolphinUrlNavigator::urlsDropped, this, nullptr);
-    disconnect(m_view, &DolphinView::urlChanged, m_urlNavigatorConnected, &DolphinUrlNavigator::setLocationUrl);
+    disconnect(m_view, &DolphinView::urlChanged, m_urlNavigatorConnected, nullptr);
     disconnect(m_urlNavigatorConnected, &DolphinUrlNavigator::activated, this, &DolphinViewContainer::activate);
     disconnect(m_urlNavigatorConnected, &DolphinUrlNavigator::requestToLoseFocus, m_view, nullptr);
 
@@ -505,7 +510,7 @@ void DolphinViewContainer::setSelectionModeEnabled(bool enabled, KActionCollecti
 
     if (!m_selectionModeTopBar) {
         // Changing the location will disable selection mode.
-        connect(m_urlNavigator.get(), &DolphinUrlNavigator::urlChanged, this, [this]() {
+        connect(m_urlNavigator.get(), &LocationHistory::urlChanged, this, [this]() {
             setSelectionModeEnabled(false);
         });
 
@@ -1043,12 +1048,12 @@ void DolphinViewContainer::slotUrlSelectionRequested(const QUrl &url)
 
 void DolphinViewContainer::disableUrlNavigatorSelectionRequests()
 {
-    disconnect(m_urlNavigator.get(), &KUrlNavigator::urlSelectionRequested, this, &DolphinViewContainer::slotUrlSelectionRequested);
+    disconnect(m_urlNavigator.get(), &LocationHistory::urlSelectionRequested, this, &DolphinViewContainer::slotUrlSelectionRequested);
 }
 
 void DolphinViewContainer::enableUrlNavigatorSelectionRequests()
 {
-    connect(m_urlNavigator.get(), &KUrlNavigator::urlSelectionRequested, this, &DolphinViewContainer::slotUrlSelectionRequested);
+    connect(m_urlNavigator.get(), &LocationHistory::urlSelectionRequested, this, &DolphinViewContainer::slotUrlSelectionRequested);
 }
 
 void DolphinViewContainer::redirect(const QUrl &oldUrl, const QUrl &newUrl)

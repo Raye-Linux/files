@@ -483,6 +483,7 @@ void DolphinMainWindowTest::testWindowTitle()
 
 void DolphinMainWindowTest::testFocusLocationBar()
 {
+    QSKIP("Raye Files has its own address bar, see tests/raye/test_addressbar.cpp");
     const QUrl homePathUrl{QUrl::fromLocalFile(QDir::homePath())};
     m_mainWindow->openDirectories({homePathUrl}, false);
     m_mainWindow->show();
@@ -1217,10 +1218,6 @@ void DolphinMainWindowTest::testActivationAndTabTitleAfterRenameOpeningFolder()
 
     // Check current view is right view
     QVERIFY(tabWidget->currentTabPage()->secondaryViewContainer()->isActive());
-
-    // Check navigator in left view is inactive
-    auto leftViewNavigator = tabWidget->currentTabPage()->primaryViewContainer()->urlNavigator();
-    QVERIFY(!leftViewNavigator->isActive());
 
     // Check all tab titles are correct after rename
     // Tab 0: (b) | b

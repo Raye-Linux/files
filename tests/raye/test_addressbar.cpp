@@ -11,13 +11,13 @@
 
 #include "addressbar/addressbar.h"
 #include "addressbar/addressbox.h"
+#include "addressbar/locationhistory.h"
 #include "addressbar/subfolders.h"
 #include "locations/locationnames.h"
 #include "ui/commandbutton.h"
 #include "ui/motion.h"
 
 #include <KLineEdit>
-#include <KUrlNavigator>
 
 #include <QApplication>
 #include <QDir>
@@ -79,10 +79,11 @@ private Q_SLOTS:
     void subfoldersAreListedSorted();
     void thisPcListsItsPages();
     void ownNavigatorWhenNoneGiven();
+    void historyKeepsTheStateOfEachPlace();
 
 private:
     AddressBar *m_bar = nullptr;
-    KUrlNavigator *m_nav = nullptr;
+    LocationHistory *m_nav = nullptr;
 };
 
 void RayeAddressBarTest::initTestCase()
@@ -95,7 +96,7 @@ void RayeAddressBarTest::init()
 {
     m_bar = new AddressBar;
     m_bar->setLocationNames(LocationNames(annContext()));
-    m_nav = new KUrlNavigator(nullptr, local("/home/ann/Documents"), nullptr);
+    m_nav = new LocationHistory(local("/home/ann/Documents"));
     m_bar->setNavigator(m_nav);
     m_bar->resize(1000, AddressBar::rowHeight);
     m_bar->show();
@@ -404,6 +405,24 @@ void RayeAddressBarTest::ownNavigatorWhenNoneGiven()
     QVERIFY(bar.backButton()->isEnabled());
     bar.backButton()->click();
     QCOMPARE(bar.url(), local("/home/ann/Pictures"));
+}
+
+void RayeAddressBarTest::historyKeepsTheStateOfEachPlace()
+{
+    LocationHistory history(local("/home/ann"));
+    QSignalSpy leaving(&history, &LocationHistory::urlAboutToBeChanged);
+    QSignalSpy changed(&history, &LocationHistory::urlChanged);
+    history.saveLocationState("where ann was");
+    history.setLocationUrl(QUrl(QStringLiteral("raye:home")));
+    QCOMPARE(leaving.count(), 1);
+    QCOMPARE(changed.count(), 1);
+    QCOMPARE(changed.first().first().toUrl(), QUrl(QStringLiteral("raye:home")));
+    QVERIFY(history.locationState().isEmpty());
+    QVERIFY(history.goBack());
+    QCOMPARE(history.currentLocationUrl(), local("/home/ann"));
+    QCOMPARE(history.locationState(), QByteArray("where ann was"));
+    QVERIFY(history.goForward());
+    QCOMPARE(history.currentLocationUrl(), QUrl(QStringLiteral("raye:home")));
 }
 
 QTEST_MAIN(RayeAddressBarTest)

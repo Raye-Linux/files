@@ -144,7 +144,7 @@ QAction *WorkerIntegration::FriendAccess::actAsAdminAction()
 void WorkerIntegration::toggleActAsAdmin()
 {
     auto dolphinMainWindow = static_cast<DolphinMainWindow *>(parent());
-    QUrl url = dolphinMainWindow->activeViewContainer()->urlNavigator()->locationUrl();
+    QUrl url = dolphinMainWindow->activeViewContainer()->urlNavigatorInternalWithHistory()->locationUrl();
 
     if (url.scheme() == QStringLiteral("admin")) {
         url.setScheme(QStringLiteral("file"));

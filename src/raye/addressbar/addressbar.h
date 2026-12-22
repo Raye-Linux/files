@@ -14,7 +14,7 @@
 #include <QUrl>
 #include <QWidget>
 
-class KUrlNavigator;
+class LocationHistory;
 class QAction;
 class QDropEvent;
 class QHBoxLayout;
@@ -36,7 +36,7 @@ class Splitter;
 // Back, Forward, Up and Refresh (32 x 32), the address box, then a 4 px
 // splitter and whatever sits at the end of the row (the search box).
 //
-// History and location live in a KUrlNavigator, the one Dolphin's view
+// History and location live in a LocationHistory, the one Dolphin's view
 // container keeps for its history (urlNavigatorInternalWithHistory()):
 // Dolphin's own Back and Forward actions and this row then never disagree.
 // Without one the row keeps its own.
@@ -58,8 +58,8 @@ public:
     explicit AddressBar(QWidget *parent = nullptr);
     ~AddressBar() override;
 
-    void setNavigator(KUrlNavigator *navigator);
-    KUrlNavigator *navigator() const;
+    void setNavigator(LocationHistory *navigator);
+    LocationHistory *navigator() const;
 
     void setLocationNames(const Locations::LocationNames &names);
 
@@ -135,8 +135,8 @@ private:
     void goSteps(Direction direction, int steps);
     void showHistoryMenu(Direction direction);
 
-    QPointer<KUrlNavigator> m_navigator;
-    KUrlNavigator *m_ownNavigator = nullptr;
+    QPointer<LocationHistory> m_navigator;
+    LocationHistory *m_ownNavigator = nullptr;
     Ui::CommandButton *m_back;
     Ui::CommandButton *m_forward;
     Ui::CommandButton *m_up;
