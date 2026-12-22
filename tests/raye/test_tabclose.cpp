@@ -62,6 +62,16 @@ private Q_SLOTS:
         QCOMPARE(tabs->widget(0), kept);
     }
 
+    void theFirstTabsHaveTheirIcon()
+    {
+        DolphinMainWindow window;
+        DolphinTabWidget *tabs = open(window, 2);
+        QVERIFY(tabs);
+        QTRY_VERIFY(!tabs->tabBar()->tabIcon(0).isNull());
+        QVERIFY(!tabs->tabBar()->tabIcon(1).isNull());
+        QVERIFY(tabs->tabBar()->tabToolTip(0) != tabs->tabBar()->tabToolTip(1));
+    }
+
     // A closed tab's page is deleted a moment later; its title may still
     // change until then (the trash fills or empties, a search starts).
     void titleOfAClosedTabChanges()

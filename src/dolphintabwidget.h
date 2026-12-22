@@ -238,6 +238,8 @@ private Q_SLOTS:
 
 protected:
     void tabInserted(int index) override;
+    // The icons that waited for the tab strip to show.
+    void loadTabIcons();
     bool eventFilter(QObject *watched, QEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
     void tabRemoved(int index) override;
