@@ -23,6 +23,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPainterPathStroker>
 #include <QRegularExpression>
 #include <QTabBar>
 #include <QTimer>
@@ -227,12 +228,20 @@ private:
             }
             break;
         }
-        case Close:
+        case Close: {
+            // filled, not drawn as lines: Qt puts a thin diagonal half a
+            // pixel off, which leaves the cross grey and crooked
+            QPainterPath cross;
+            cross.moveTo(glyph.topLeft() + QPointF(half, half));
+            cross.lineTo(glyph.bottomRight() - QPointF(half, half));
+            cross.moveTo(glyph.topRight() + QPointF(-half, half));
+            cross.lineTo(glyph.bottomLeft() + QPointF(half, -half));
             pen.setCapStyle(Qt::RoundCap);
-            p->setPen(pen);
-            p->drawLine(glyph.topLeft() + QPointF(half, half), glyph.bottomRight() - QPointF(half, half));
-            p->drawLine(glyph.topRight() + QPointF(-half, half), glyph.bottomLeft() + QPointF(half, -half));
+            QPainterPath outline = QPainterPathStroker(pen).createStroke(cross);
+            outline.setFillRule(Qt::WindingFill);
+            p->fillPath(outline, ink);
             break;
+        }
         }
     }
 
