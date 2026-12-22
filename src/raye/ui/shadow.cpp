@@ -88,7 +88,7 @@ int margin(Elevation elevation, bool night)
     return p.blur + p.yOffset;
 }
 
-QImage image(const QSize &surface, qreal radius, Elevation elevation, bool night)
+QImage image(const QSize &surface, qreal radius, Elevation elevation, bool night, bool cutOut)
 {
     const Params p = params(elevation, night);
     const int m = p.blur + p.yOffset;
@@ -116,6 +116,9 @@ QImage image(const QSize &surface, qreal radius, Elevation elevation, bool night
     painter.fillRect(out.rect(), withAlpha(colour, p.opacity));
     painter.setCompositionMode(QPainter::CompositionMode_DestinationIn);
     painter.drawImage(0, 0, mask);
+    if (!cutOut) {
+        return out;
+    }
     painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setPen(Qt::NoPen);

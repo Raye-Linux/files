@@ -5,7 +5,6 @@
  */
 
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Templates as T
 import org.raye.files.kit
 
@@ -129,12 +128,11 @@ T.Dialog {
     }
 
     background: Item {
-        RectangularShadow {
-            anchors.fill: card
+        CardShadow {
+            anchors { fill: card; margins: -reach }
             radius: Kit.radiusOverlay
-            blur: Kit.night ? 56 : 40
-            offset.y: Kit.night ? 18 : 16
-            color: Kit.alpha(Kit.colors.shadow, Kit.night ? 0.5 : 0.22)
+            dialog: true
+            night: Kit.night
         }
         Rectangle {
             id: card

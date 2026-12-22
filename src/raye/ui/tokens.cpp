@@ -5,6 +5,7 @@
  */
 
 #include "tokens.h"
+#include "cardshadow.h"
 #include "motion.h"
 
 #include <QCoreApplication>
@@ -468,6 +469,7 @@ void registerQmlTypes()
         QQmlEngine::setObjectOwnership(tokens, QQmlEngine::CppOwnership);
         return tokens;
     });
+    qmlRegisterType<CardShadow>("org.raye.files.kit", 1, 0, "CardShadow");
 }
 
 }

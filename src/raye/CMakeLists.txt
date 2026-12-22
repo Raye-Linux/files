@@ -38,6 +38,7 @@ list(FILTER raye_sources EXCLUDE REGEX "/netdrive/(helper|reconnect)/")
 
 # The archive engine (raye-archive): every format is read and written by it.
 find_package(PkgConfig REQUIRED)
+find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS Multimedia)
 pkg_check_modules(RayeArchive REQUIRED IMPORTED_TARGET GLOBAL raye-archive)
 
 if(raye_sources)
@@ -66,6 +67,7 @@ if(raye_sources)
         Qt6::Gui
         Qt6::DBus
         Qt6::Qml
+        Qt6::Multimedia
         Qt6::Quick
         Qt6::QuickWidgets
         KF6::I18n
@@ -89,6 +91,7 @@ if(raye_sources)
         PkgConfig::RayeArchive
         KF6::Wallet
         Qt6::Qml
+        Qt6::Multimedia
         Qt6::Quick
         Qt6::QuickWidgets
         KF6::ConfigGui

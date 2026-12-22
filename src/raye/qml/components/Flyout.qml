@@ -5,7 +5,6 @@
  */
 
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Templates as T
 import org.raye.files.kit
 
@@ -48,12 +47,10 @@ T.Popup {
         implicitHeight: 2 * Kit.radiusOverlay
         transform: Translate { y: flyout._slide }
 
-        RectangularShadow {
-            anchors.fill: card
+        CardShadow {
+            anchors { fill: card; margins: -reach }
             radius: Kit.radiusOverlay
-            blur: Kit.night ? 28 : 20
-            offset.y: Kit.night ? 10 : 8
-            color: Kit.alpha(Kit.colors.shadow, Kit.night ? 0.4 : 0.16)
+            night: Kit.night
         }
         Rectangle {
             id: card

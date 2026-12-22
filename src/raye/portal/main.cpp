@@ -15,6 +15,7 @@
 #include "openwith/openwithdialog.h"
 #include "portalservice.h"
 #include "ui/carddialog.h"
+#include "ui/graphics.h"
 
 #include <KAboutData>
 #include <KIO/ApplicationLauncherJob>
@@ -90,6 +91,7 @@ int main(int argc, char *argv[])
     // This process is what the others call for their file dialogs: it must
     // never send its own back to the portal.
     qputenv("PLASMA_INTEGRATION_USE_PORTAL", "0");
+    Raye::Ui::choosePageRenderer();
     QApplication app(argc, argv);
     app.setQuitOnLastWindowClosed(false);
     KLocalizedString::setApplicationDomain("raye-files");

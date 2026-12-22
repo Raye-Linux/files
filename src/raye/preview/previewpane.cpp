@@ -5,6 +5,7 @@
  */
 
 #include "previewpane.h"
+#include "frameview.h"
 
 #include "ui/tokens.h"
 
@@ -26,6 +27,7 @@
 #include <QQmlContext>
 #include <QQuickItem>
 #include <QQuickWidget>
+#include <QQuickWindow>
 #include <QStackedWidget>
 #include <QStringDecoder>
 #include <QVBoxLayout>
@@ -204,6 +206,7 @@ namespace
 const char mediaQml[] = R"QML(
 import QtQuick
 import QtMultimedia
+import org.raye.files.preview
 
 Item {
     id: root
@@ -224,7 +227,8 @@ Item {
         videoOutput: output
     }
 
-    VideoOutput {
+    // VideoOutput, or FrameView when Qt draws without OpenGL
+    @VideoView@ {
         id: output
         visible: root.video
         anchors { left: parent.left; right: parent.right; top: parent.top; bottom: bar.top; margins: 12 }
@@ -621,7 +625,9 @@ void PreviewPane::showMedia(const QUrl &url, bool video)
         m_media->setClearColor(Qt::transparent);
         m_media->setAttribute(Qt::WA_AlwaysStackOnTop);
         QQmlComponent component(m_media->engine());
-        component.setData(QByteArray(mediaQml), QUrl(QStringLiteral("qrc:/raye/preview/Media.qml")));
+        qmlRegisterType<FrameView>("org.raye.files.preview", 1, 0, "FrameView");
+        const bool software = m_media->quickWindow()->rendererInterface()->graphicsApi() == QSGRendererInterface::Software;
+        component.setData(QByteArray(mediaQml).replace("@VideoView@", software ? "FrameView" : "VideoOutput"), QUrl(QStringLiteral("qrc:/raye/preview/Media.qml")));
         if (component.isError()) {
             qCWarning(RayePreview) << component.errorString();
         }

@@ -17,6 +17,7 @@
 #include "archive/archiveurl.h"
 #include "global.h"
 #include "raye/firstrun/firstrun.h"
+#include "raye/ui/graphics.h"
 #if HAVE_KUSERFEEDBACK
 #include "userfeedback/dolphinfeedbackprovider.h"
 #endif
@@ -77,6 +78,7 @@ int main(int argc, char **argv)
      */
     KIconTheme::initTheme();
 
+    Raye::Ui::choosePageRenderer();
     QApplication app(argc, argv);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.kde.dolphin"), app.windowIcon()));
 

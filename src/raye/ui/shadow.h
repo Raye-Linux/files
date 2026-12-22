@@ -44,8 +44,8 @@ RAYE_UI_EXPORT int margin(Elevation elevation, bool night);
 // The shadow of a rounded surface of this size, with the surface itself
 // cut out (an acrylic surface must not show its own shadow through it).
 // The image is the surface plus margin() on each side; the surface sits
-// at (margin, margin).
-RAYE_UI_EXPORT QImage image(const QSize &surface, qreal radius, Elevation elevation, bool night);
+// at (margin, margin). An opaque surface can do without the cut.
+RAYE_UI_EXPORT QImage image(const QSize &surface, qreal radius, Elevation elevation, bool night, bool cutOut = true);
 
 // Asks the compositor to draw that shadow around a frameless top-level
 // widget (its window handle must exist). The returned object belongs to
