@@ -51,6 +51,24 @@ private Q_SLOTS:
         init();
     }
 
+    void aDriveThatWentTakesItsFolderAlong()
+    {
+        const auto gone = [](const char *path, const char *left) {
+            return driveFolderIsGone(QString::fromLatin1(path), QString::fromLatin1(left));
+        };
+        QVERIFY(gone("/run/media/ann/STICK", "/run/media/ann"));
+        QVERIFY(gone("/run/media/ann/STICK/Photos/2026", "/run/media"));
+        QVERIFY(gone("/media/ann/My disk", "/media"));
+        QVERIFY(gone("/run/media/ann/STICK/Photos", "/"));
+        // a folder deleted on a drive that is still there
+        QVERIFY(!gone("/run/media/ann/STICK/Photos/2026", "/run/media/ann/STICK/Photos"));
+        QVERIFY(!gone("/run/media/ann/STICK/Photos", "/run/media/ann/STICK"));
+        // not a drive
+        QVERIFY(!gone("/home/ann/Photos", "/home/ann"));
+        QVERIFY(!gone("/run/media/ann", "/run/media"));
+        QVERIFY(!gone("/mediatheque/ann/STICK", "/mediatheque"));
+    }
+
     void kindsComeFromMountinfoText()
     {
         QCOMPARE(mountKindOf(QStringLiteral("/home/ann"), automountOnly), MountKind::Local);
