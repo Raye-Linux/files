@@ -1,3 +1,12 @@
+raye-files (25.12.3+raye24) resolute; urgency=medium
+
+  * Files goes to Home when its drive is ejected or unplugged.
+  * Recent files no longer list the Recycle Bin.
+  * F4, Alt+D, Ctrl+L and F10 work again.
+  * The first tab shows its icon.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 10:21:13 -0000
+
 raye-files (25.12.3+raye23) resolute; urgency=medium
 
   * The X of a tab closes it, and a closed tab no longer crashes
