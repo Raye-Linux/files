@@ -1,3 +1,13 @@
+raye-files (25.12.3+raye30~dev3) resolute; urgency=medium
+
+  * Files goes Home when the drive you look at is ejected or unplugged,
+    without a warning.
+  * The Recycle Bin and the top of a network share are no longer among the
+    recent files.
+  * The title row is glass with glossy buttons in the Windows 7 look.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 04:20:07 +0000
+
 raye-files (25.12.3+raye30~dev2) resolute; urgency=medium
 
   * Files reads the list of drives once when it opens.
