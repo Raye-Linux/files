@@ -8,6 +8,8 @@
 
 #include "dolphin_export.h"
 
+#include <KConfigWatcher>
+
 #include <QPointer>
 #include <QWidget>
 
@@ -32,6 +34,10 @@ class TabBar;
 // exception), and keeps the border, shadow, resize edges and corners. When
 // dolphinrc [Raye] OwnTitleBar=false the row stays as a tab row under the
 // normal title bar and draws no caption buttons.
+//
+// In the Windows 7 look (rayeshellrc [Appearance] Look, followed live) the
+// row is painted as blue glass with glossy caption buttons, like the frame
+// the decoration draws around it. Only the paint changes.
 class DOLPHIN_EXPORT TitleBar : public QWidget
 {
     Q_OBJECT
@@ -102,6 +108,7 @@ private:
     void relayout();
     void watchWindow();
     void updateCaptionStates();
+    void readLook();
 
     QPointer<QTabBar> m_tabs;
     QAbstractButton *m_newTab;
@@ -114,6 +121,8 @@ private:
     bool m_pressed = false;
     bool m_own = true;
     bool m_maximizeAllowed = true;
+    bool m_glass = false;
+    KConfigWatcher::Ptr m_lookWatcher;
     QString m_caption;
 };
 

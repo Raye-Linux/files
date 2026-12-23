@@ -21,6 +21,7 @@
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QMouseEvent>
+#include <QLinearGradient>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPainterPathStroker>
@@ -53,6 +54,92 @@ void sendSnapLayouts()
     message.setArguments({QStringLiteral("Raye Snap Layouts")});
     message.setAutoStartService(false);
     QDBusConnection::sessionBus().send(message);
+}
+
+// The glass of the Windows 7 look, in the colours of the taskbar
+// (ShellTokens.glassSolid) and of the window frame (kdecoration/rayeglass)
+// of raye-theme.
+constexpr int glassButtonHeight = 22;
+constexpr qreal glassButtonRadius = 5;
+
+bool isGlassLook(const QString &look)
+{
+    const QString v = look.trimmed().toLower();
+    return v == QLatin1String("windows7") || v == QLatin1String("7") || v == QLatin1String("win7");
+}
+
+QColor light(qreal alpha)
+{
+    return QColor::fromRgbF(1, 1, 1, alpha);
+}
+
+void paintGlassRow(QPainter *p, const QRect &row, bool night)
+{
+    p->fillRect(row, night ? QColor(0x22, 0x32, 0x4B) : QColor(0xA9, 0xC4, 0xE6));
+    const QRect upper(row.left(), row.top(), row.width(), row.height() / 2);
+    QLinearGradient gloss(upper.topLeft(), upper.bottomLeft());
+    gloss.setColorAt(0, light(0.26));
+    gloss.setColorAt(1, light(0.08));
+    p->fillRect(upper, gloss);
+}
+
+// One face of the joined caption buttons: glossy, red for Close; square at
+// the top edge, round where the group ends.
+void paintGlassButton(QPainter *p, const QRectF &face, bool red, bool hovered, bool pressed, bool roundLeft, bool roundRight)
+{
+    p->save();
+    const qreal r = glassButtonRadius;
+    QPainterPath shape;
+    shape.setFillRule(Qt::WindingFill);
+    shape.addRoundedRect(face.adjusted(0, -r, 0, 0), r, r);
+    if (!roundLeft) {
+        shape.addRect(QRectF(face.left(), face.bottom() - r, r, r));
+    }
+    if (!roundRight) {
+        shape.addRect(QRectF(face.right() - r, face.bottom() - r, r, r));
+    }
+    p->setClipPath(shape.simplified());
+
+    QLinearGradient gloss(face.topLeft(), face.bottomLeft());
+    gloss.setColorAt(0.00, red ? QColor(0xF0, 0xA7, 0x9B) : light(0.53));
+    gloss.setColorAt(0.48, red ? QColor(0xD6, 0x61, 0x4F) : light(0.20));
+    gloss.setColorAt(0.50, red ? QColor(0xBB, 0x2E, 0x18) : QColor(0, 0, 0, 28));
+    gloss.setColorAt(1.00, red ? QColor(0xD9, 0x69, 0x4E) : light(0.18));
+    p->fillRect(face, gloss);
+    if (pressed) {
+        p->fillRect(face, QColor(0, 0, 0, 56));
+    } else if (hovered) {
+        QColor glow = red ? QColor(0xFF, 0xD0, 0x90) : QColor(0x9A, 0xDC, 0xFF);
+        QLinearGradient lit(face.topLeft(), face.bottomLeft());
+        glow.setAlphaF(0.10);
+        lit.setColorAt(0, glow);
+        glow.setAlphaF(0.75);
+        lit.setColorAt(1, glow);
+        p->fillRect(face, lit);
+    }
+    // the line between two buttons, and around the group
+    p->setClipping(false);
+    p->setBrush(Qt::NoBrush);
+    p->setPen(QPen(QColor(0, 0, 0, 120), 1));
+    if (!roundLeft) {
+        p->drawLine(QPointF(face.left() + 0.5, face.top()), QPointF(face.left() + 0.5, face.bottom() - 0.5));
+    }
+    QPainterPath edge;
+    const QRectF line = face.adjusted(0.5, 0, -0.5, -0.5);
+    edge.moveTo(roundLeft ? line.topLeft() : QPointF(face.left(), line.bottom()));
+    if (roundLeft) {
+        edge.lineTo(line.left(), line.bottom() - r);
+        edge.arcTo(QRectF(line.left(), line.bottom() - 2 * r, 2 * r, 2 * r), 180, 90);
+    }
+    if (roundRight) {
+        edge.lineTo(line.right() - r, line.bottom());
+        edge.arcTo(QRectF(line.right() - 2 * r, line.bottom() - 2 * r, 2 * r, 2 * r), 270, 90);
+        edge.lineTo(line.topRight());
+    } else {
+        edge.lineTo(face.right(), line.bottom());
+    }
+    p->drawPath(edge);
+    p->restore();
 }
 
 // The "+" after the last tab and the three caption buttons. They share the
@@ -93,6 +180,15 @@ public:
         }
     }
 
+    // the Windows 7 look's glossy face, for the caption buttons
+    void setGlass(bool glass)
+    {
+        if (m_glass != glass) {
+            m_glass = glass;
+            update();
+        }
+    }
+
 protected:
     bool event(QEvent *event) override
     {
@@ -100,6 +196,9 @@ protected:
         case QEvent::HoverEnter:
         case QEvent::HoverLeave:
         case QEvent::EnabledChange:
+        // the colours differ between a window in use and one that is not
+        case QEvent::WindowActivate:
+        case QEvent::WindowDeactivate:
             update();
             break;
         default:
@@ -113,6 +212,19 @@ protected:
         const TokenSet &t = Tokens::current();
         const bool hovered = underMouse() && isEnabled();
         const bool pressed = isDown();
+
+        if (m_glass && m_kind != NewTab) {
+            QPainter p(this);
+            p.setRenderHint(QPainter::Antialiasing);
+            const bool red = m_kind == Close && (hovered || pressed || window()->isActiveWindow());
+            const QRectF face(0, 0, width(), glassButtonHeight);
+            paintGlassButton(&p, face, red, hovered, pressed, m_kind == Minimize, m_kind == Close);
+            // white on red and on the dark glass, dark on the pale glass of the day
+            QColor ink = red || t.night() ? QColor(Qt::white) : QColor(0x1B, 0x24, 0x30);
+            ink.setAlphaF(isEnabled() ? 1 : 0.45);
+            drawGlyph(&p, ink, glassButtonHeight);
+            return;
+        }
 
         QColor fill(Qt::transparent);
         if (m_kind == Close && (hovered || pressed)) {
@@ -146,7 +258,7 @@ protected:
         } else if (m_kind != NewTab && window() && !window()->isActiveWindow()) {
             ink = t.color(TokenSet::textSecondary);
         }
-        drawGlyph(&p, ink);
+        drawGlyph(&p, ink, height());
     }
 
 private:
@@ -176,7 +288,8 @@ private:
 
     // The glyphs of the Raye decoration: 10 px monoline, 1 px strokes on the
     // pixel grid; "+" is 12 px.
-    void drawGlyph(QPainter *p, const QColor &ink) const
+    // Centred in the top `room` pixels of the button.
+    void drawGlyph(QPainter *p, const QColor &ink, int room) const
     {
         const qreal dpr = devicePixelRatioF();
         const qreal stroke = qMax<qreal>(1.0, qRound(dpr)) / qMax<qreal>(dpr, 0.1);
@@ -185,7 +298,7 @@ private:
         auto snap = [dpr](qreal v) {
             return std::round(v * dpr) / dpr;
         };
-        const QRectF glyph(snap(width() / 2.0 - g / 2), snap(height() / 2.0 - g / 2), g, g);
+        const QRectF glyph(snap(width() / 2.0 - g / 2), snap(room / 2.0 - g / 2), g, g);
 
         QPen pen(ink, stroke);
         pen.setCapStyle(Qt::FlatCap);
@@ -248,6 +361,7 @@ private:
     Kind m_kind;
     Ui::ColorFade m_fill;
     bool m_maximized = false;
+    bool m_glass = false;
 };
 }
 
@@ -287,7 +401,27 @@ TitleBar::TitleBar(QWidget *parent)
     connect(m_maximize, &QAbstractButton::pressed, m_snapTimer, &QTimer::stop);
 
     connect(Tokens::instance(), &Tokens::changed, this, qOverload<>(&QWidget::update));
+    m_lookWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals));
+    connect(m_lookWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("Appearance")) {
+            readLook();
+        }
+    });
+    readLook();
     setOwnTitleBar(readOwnTitleBar());
+}
+
+void TitleBar::readLook()
+{
+    const bool glass = isGlassLook(m_lookWatcher->config()->group(QStringLiteral("Appearance")).readEntry("Look", QString()));
+    if (glass == m_glass) {
+        return;
+    }
+    m_glass = glass;
+    for (QAbstractButton *b : {m_minimize, m_maximize, m_close}) {
+        static_cast<RowButton *>(b)->setGlass(glass);
+    }
+    update();
 }
 
 TitleBar::~TitleBar() = default;
@@ -521,7 +655,11 @@ void TitleBar::updateCaptionStates()
 void TitleBar::paintEvent(QPaintEvent *event)
 {
     QPainter p(this);
-    p.fillRect(event->rect(), Tokens::current().color(TokenSet::bgBase));
+    if (m_glass && m_own) {
+        paintGlassRow(&p, rect(), Tokens::current().night());
+    } else {
+        p.fillRect(event->rect(), Tokens::current().color(TokenSet::bgBase));
+    }
     if (!m_caption.isEmpty()) {
         const int right = m_own ? (m_maximizeAllowed ? 3 : 2) * Metrics::captionWidth : 0;
         const QRect room(Metrics::leftMargin + 4, 0, width() - Metrics::leftMargin - 4 - right, Metrics::rowHeight);

@@ -15,6 +15,7 @@
 #include "titlebar/tabwidth.h"
 #include "titlebar/titlebar.h"
 #include "ui/motion.h"
+#include "ui/tokens.h"
 
 #include <KConfigGroup>
 #include <KSharedConfig>
@@ -78,6 +79,8 @@ private Q_SLOTS:
     void ownTitleBarOff();
     void captionRowHasNoNewTabButton();
     void ownTitleBarReadFromConfig();
+    void glassInTheWindows7Look_data();
+    void glassInTheWindows7Look();
 };
 
 void RayeTitleBarTest::initTestCase()
@@ -584,6 +587,95 @@ void RayeTitleBarTest::ownTitleBarReadFromConfig()
     QVERIFY(!row.ownTitleBar());
     group.deleteEntry("OwnTitleBar");
     group.sync();
+}
+
+void RayeTitleBarTest::glassInTheWindows7Look_data()
+{
+    QTest::addColumn<bool>("night");
+    QTest::newRow("night") << true;
+    QTest::newRow("day") << false;
+}
+
+// The Windows 7 look paints the row as blue glass with glossy caption
+// buttons. In the other looks the row is the flat one, pixel for pixel.
+void RayeTitleBarTest::glassInTheWindows7Look()
+{
+    QFETCH(bool, night);
+    using Raye::Ui::TokenSet;
+    const QPalette before = qApp->palette();
+    const TokenSet set = TokenSet::table(night);
+    qApp->setPalette(set.palette());
+    KConfigGroup look(KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals), QStringLiteral("Appearance"));
+    const auto setLook = [&look](const QString &value) {
+        look.writeEntry("Look", value, KConfig::Notify);
+        look.sync();
+    };
+    const auto grabbed = [] {
+        TitleBar row;
+        row.setOwnTitleBar(true);
+        row.resize(600, Metrics::rowHeight);
+        return row.grab().toImage();
+    };
+
+    look.deleteEntry("Look");
+    look.sync();
+    const QImage flat = grabbed();
+    const qreal dpr = flat.devicePixelRatio();
+    const auto at = [dpr](const QImage &image, int x, int y) {
+        return image.pixelColor(int(x * dpr), int(y * dpr));
+    };
+    // the empty part of the row, and Close at rest
+    for (const QPoint &p : {QPoint(300, 2), QPoint(300, 30), QPoint(558, 4), QPoint(558, 30)}) {
+        QCOMPARE(at(flat, p.x(), p.y()), set.color(TokenSet::bgBase));
+    }
+    for (const char *other : {"windows11", "windows10"}) {
+        setLook(QString::fromLatin1(other));
+        QCOMPARE(grabbed(), flat);
+    }
+
+    setLook(QStringLiteral("windows7"));
+    const QImage glass = grabbed();
+    QCOMPARE(glass.size(), flat.size());
+    const QColor body = at(glass, 300, 30);
+    QCOMPARE(body, night ? QColor(0x22, 0x32, 0x4B) : QColor(0xA9, 0xC4, 0xE6));
+    // light on the upper half; the glossy face of a button is lighter still
+    QVERIFY(at(glass, 300, 2).lightness() > body.lightness());
+    QVERIFY(at(glass, 480, 2).lightness() > at(glass, 300, 2).lightness());
+    // the line of Minimize reads on its face: light by night, dark by day
+    const int line = at(glass, 485, 11).lightness();
+    const int face = at(glass, 470, 11).lightness();
+    QVERIFY2(night ? line > face + 60 : line < face - 60, qPrintable(QStringLiteral("%1 on %2").arg(line).arg(face)));
+    // the faces end above the bottom of the row
+    QCOMPARE(at(glass, 558, 30), body);
+
+    // Close is red in the window in use, and is painted again when that changes
+    TitleBar row;
+    row.setOwnTitleBar(true);
+    row.resize(600, Metrics::rowHeight);
+    row.show();
+    row.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&row));
+    QVERIFY(at(row.grab().toImage(), 560, 14).red() > at(row.grab().toImage(), 560, 14).blue() + 80);
+    struct PaintCount : QObject {
+        int count = 0;
+        bool eventFilter(QObject *, QEvent *event) override
+        {
+            count += event->type() == QEvent::Paint;
+            return false;
+        }
+    } paints;
+    QTest::qWait(50);
+    row.button(QStringLiteral("close"))->installEventFilter(&paints);
+    QWidget other;
+    other.show();
+    other.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&other));
+    QTRY_VERIFY(paints.count > 0);
+    QVERIFY(at(row.grab().toImage(), 560, 14).red() < at(row.grab().toImage(), 560, 14).blue() + 80);
+
+    qApp->setPalette(before);
+    look.deleteEntry("Look");
+    look.sync();
 }
 
 QTEST_MAIN(RayeTitleBarTest)
