@@ -220,6 +220,8 @@ void NavigationPane::init()
     setDropIndicatorShown(false);
     setAutoExpandDelay(700);
     setMinimumWidth(160);
+    // the pictures of the rows are asked for by name: drawn again they are the new ones
+    connect(KIconLoader::global(), &KIconLoader::iconChanged, viewport(), qOverload<>(&QWidget::update));
     setMaximumWidth(480);
     setFont(Raye::Ui::textFont(Raye::Ui::TextStyle::Body));
     viewport()->setAutoFillBackground(false);
