@@ -80,6 +80,7 @@ Q_SIGNALS:
     void dropped(const QList<QUrl> &sources, const QUrl &destination, Qt::DropAction action);
 
 protected:
+    void paintEvent(QPaintEvent *event) override;
     void drawRow(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
     void drawBranches(QPainter *painter, const QRect &rect, const QModelIndex &index) const override;
     void mousePressEvent(QMouseEvent *event) override;
@@ -106,6 +107,7 @@ private:
     NavigationModel *m_model = nullptr;
     KConfigWatcher::Ptr m_watcher;
     QUrl m_currentUrl;
+    QString m_iconSet;
     QPersistentModelIndex m_hover;
     QPersistentModelIndex m_dropTarget;
     bool m_paneHovered = false;
