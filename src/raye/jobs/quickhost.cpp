@@ -78,7 +78,12 @@ QQuickWidget *quickPage(const QString &type, const QVariantMap &properties, QWid
 {
     auto *view = new QQuickWidget(pageEngine(), parent);
     holdEngine(view);
-    view->setClearColor(Raye::Ui::Tokens::current().color(QString::fromLatin1(clearToken)));
+    // the pages are see-through by day: what is behind them follows the theme
+    const auto clear = [view, token = QString::fromLatin1(clearToken)] {
+        view->setClearColor(Raye::Ui::Tokens::current().color(token));
+    };
+    clear();
+    QObject::connect(Raye::Ui::Tokens::instance(), &Raye::Ui::Tokens::changed, view, clear);
     view->loadFromModule("org.raye.files", type);
     QQuickItem *root = view->rootObject();
     if (!root) {
