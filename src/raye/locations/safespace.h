@@ -69,6 +69,11 @@ DOLPHIN_EXPORT QList<MountEntry> currentMountEntries();
 // made of.
 DOLPHIN_EXPORT bool isRemovableDevice(const QString &source, const QString &sysRoot = QStringLiteral("/sys"));
 
+// Whether path was on a drive under /run/media/<user> or /media/<user> whose
+// own folder is gone too: ejected or unplugged. nearestLeft is the closest
+// folder above path that still exists.
+DOLPHIN_EXPORT bool driveFolderIsGone(const QString &path, const QString &nearestLeft);
+
 // What holds path on the running system (or in the test reader), read from
 // mountinfo only. Anything but Local must not be stat()ed, opened or read on
 // the thread that draws a window: an automount placeholder mounts the share

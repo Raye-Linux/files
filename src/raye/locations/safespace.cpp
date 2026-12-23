@@ -13,6 +13,7 @@
 #include <QHash>
 #include <QMutex>
 #include <QMutexLocker>
+#include <QRegularExpression>
 #include <QStorageInfo>
 #include <QWaitCondition>
 
@@ -248,6 +249,13 @@ bool removableBlock(const QString &sysRoot, const QString &name, int depth)
     const QString disk = QFileInfo::exists(real + QStringLiteral("/partition")) ? QFileInfo(real).path() : real;
     return readSmallFile(disk + QStringLiteral("/removable")) == "1";
 }
+}
+
+bool driveFolderIsGone(const QString &path, const QString &nearestLeft)
+{
+    static const QRegularExpression drive(QStringLiteral("^(?:/run)?/media/[^/]+/[^/]+"));
+    const QString folder = drive.match(path).captured();
+    return !folder.isEmpty() && nearestLeft != folder && !nearestLeft.startsWith(folder + QLatin1Char('/'));
 }
 
 bool isRemovableDevice(const QString &source, const QString &sysRoot)
