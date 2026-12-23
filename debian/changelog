@@ -5,6 +5,8 @@ raye-files (25.12.3+raye30~dev5) resolute; urgency=medium
   * In the Windows 7 look, Files has the title bar buttons of every other
     window.
 
+  * The window buttons follow Settings > Personalization > Title bars and
+    borders.
  -- techoraye <techoraye@users.noreply.github.com>  Wed, 23 Dec 2026 20:07:54 +0000
 
 raye-files (25.12.3+raye30~dev4) resolute; urgency=medium
