@@ -7,6 +7,7 @@
 #include "dolphinviewcontainer.h"
 
 #include "raye/locations/locationnames.h"
+#include "raye/locations/safespace.h"
 #include "raye/pages/host.h"
 
 #include "admin/bar.h"
@@ -1207,11 +1208,15 @@ void DolphinViewContainer::slotCurrentDirectoryRemoved()
     if (url().isLocalFile()) {
         const QString dirPath = url().toLocalFile();
         const QString newPath = getNearestExistingAncestorOfPath(dirPath);
-        const QUrl newUrl = QUrl::fromLocalFile(newPath);
+        // an ejected or unplugged drive: Home, as in Windows, without a warning
+        const bool driveGone = Raye::Locations::driveFolderIsGone(dirPath, newPath);
+        const QUrl newUrl = QUrl::fromLocalFile(driveGone ? QDir::homePath() : newPath);
         // #473377: Delay changing the url to avoid modifying KCoreDirLister before KCoreDirListerCache::deleteDir() returns.
-        QTimer::singleShot(0, this, [&, newUrl, location] {
+        QTimer::singleShot(0, this, [this, newUrl, location, driveGone] {
             setUrl(newUrl);
-            showMessage(xi18n("Current location changed, <filename>%1</filename> is no longer accessible.", location), KMessageWidget::Warning);
+            if (!driveGone) {
+                showMessage(xi18n("Current location changed, <filename>%1</filename> is no longer accessible.", location), KMessageWidget::Warning);
+            }
         });
     } else
         showMessage(xi18n("Current location changed, <filename>%1</filename> is no longer accessible.", location), KMessageWidget::Warning);
