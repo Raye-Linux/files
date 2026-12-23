@@ -105,6 +105,7 @@ private Q_SLOTS:
     void sharesAreNeverAsked();
     void pagesGiveTheHomeFolder();
     void thumbnailItemNeverReadsTheFile();
+    void recentHasFilesNotPlaces();
     void recentSharesAreListedNotAsked();
     void itemMenusAreMadeWhenOpened();
 
@@ -533,6 +534,28 @@ void TestHomeModel::thumbnailItemNeverReadsTheFile()
     QCOMPARE(item.mimetype(), QStringLiteral("audio/mpeg"));
     QVERIFY(!item.isDir());
     QVERIFY(item.isFile());
+}
+
+// The Recycle Bin and the top of a share are places, not files: opening one
+// put "trash:/" among the recent files.
+void TestHomeModel::recentHasFilesNotPlaces()
+{
+    const QUrl onShare(QStringLiteral("smb://nas/data/Report.pdf"));
+    for (const QUrl &url : {QUrl(QStringLiteral("trash:/")), QUrl(QStringLiteral("trash:/0-old.txt")), QUrl(QStringLiteral("smb://nas/")),
+                            QUrl(QStringLiteral("smb://nas")), onShare}) {
+        KRecentDocument::add(url);
+    }
+    RecentDocumentsSource source;
+    QTRY_VERIFY(!source.recentFiles(50).isEmpty());
+    QList<QUrl> urls;
+    for (const HomeResource &r : source.recentFiles(50)) {
+        urls.append(r.url);
+    }
+    QVERIFY(urls.contains(onShare));
+    for (const QUrl &url : std::as_const(urls)) {
+        QVERIFY2(url.scheme() != QLatin1String("trash"), qPrintable(url.toString()));
+        QVERIFY2(url.path().size() > 1, qPrintable(url.toString()));
+    }
 }
 
 // Home's recent files come from KDE's list, read as it is written: a file
