@@ -55,14 +55,21 @@ QQmlEngine *pageEngine()
     return s_engine;
 }
 
+bool s_keep = false;
+
+void releaseEngine()
+{
+    if (--s_pages == 0 && s_engine) {
+        // a page asked for before it is gone gets a new one
+        std::exchange(s_engine, nullptr)->deleteLater();
+    }
+}
+
 void holdEngine(QQuickWidget *view)
 {
     ++s_pages;
     QObject::connect(view, &QObject::destroyed, [] {
-        if (--s_pages == 0) {
-            // a page asked for before it is gone gets a new one
-            std::exchange(s_engine, nullptr)->deleteLater();
-        }
+        releaseEngine();
 #ifdef __GLIBC__
         // the heap keeps what the page freed otherwise, and the window
         // stays the size of every page it showed
@@ -72,6 +79,19 @@ void holdEngine(QQuickWidget *view)
 #endif
     });
 }
+}
+
+void keepPageEngine(bool keep)
+{
+    if (keep == s_keep) {
+        return;
+    }
+    s_keep = keep;
+    if (keep) {
+        ++s_pages;
+    } else {
+        releaseEngine();
+    }
 }
 
 QQuickWidget *quickPage(const QString &type, const QVariantMap &properties, QWidget *parent, const char *clearToken)

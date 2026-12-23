@@ -27,4 +27,7 @@ DOLPHIN_EXPORT QQuickWidget *quickPage(const QString &type, const QVariantMap &p
 // or a window holding the view) takes its new size.
 DOLPHIN_EXPORT void fitToPage(QQuickWidget *view, int width, QWidget *resize = nullptr);
 
+// The engine of the pages stays while no page is open.
+DOLPHIN_EXPORT void keepPageEngine(bool keep);
+
 }
