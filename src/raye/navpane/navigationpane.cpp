@@ -220,11 +220,10 @@ void NavigationPane::init()
     setDropIndicatorShown(false);
     setAutoExpandDelay(700);
     setMinimumWidth(160);
-    // the pictures of the rows are asked for by name: drawn again they are the new ones
-    connect(KIconLoader::global(), &KIconLoader::iconChanged, viewport(), qOverload<>(&QWidget::update));
     setMaximumWidth(480);
     setFont(Raye::Ui::textFont(Raye::Ui::TextStyle::Body));
     viewport()->setAutoFillBackground(false);
+    connect(KIconLoader::global(), &KIconLoader::iconChanged, this, &NavigationPane::iconSetChanged);
     setAttribute(Qt::WA_Hover);
     setAccessibleName(i18nc("@info:accessible", "Navigation pane"));
 
@@ -358,6 +357,28 @@ QRect NavigationPane::chevronRect(const QModelIndex &index) const
 void NavigationPane::drawBranches(QPainter *, const QRect &, const QModelIndex &) const
 {
     // Chevrons are drawn by drawRow, in Raye's place and size.
+}
+
+// The name of the new set can come after the new colours are drawn, by
+// KIconLoader's own message or as a theme change of the window.
+void NavigationPane::iconSetChanged()
+{
+    m_iconSet.clear();
+    viewport()->update();
+}
+
+void NavigationPane::showEvent(QShowEvent *event)
+{
+    window()->installEventFilter(this);
+    QTreeView::showEvent(event);
+}
+
+bool NavigationPane::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::ThemeChange && watched == window()) {
+        iconSetChanged();
+    }
+    return QTreeView::eventFilter(watched, event);
 }
 
 void NavigationPane::paintEvent(QPaintEvent *event)
