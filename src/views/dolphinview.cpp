@@ -86,7 +86,7 @@
 #include <QToolTip>
 #include <QVBoxLayout>
 
-DolphinView::DolphinView(const QUrl &url, QWidget *parent)
+DolphinView::DolphinView(const QUrl &url, QWidget *parent, bool listWhenShown)
     : QWidget(parent)
     , m_active(true)
     , m_tabsForFiles(false)
@@ -272,7 +272,10 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent)
     applyViewProperties();
     m_topLayout->addWidget(m_container);
 
-    loadDirectory(url);
+    m_rayeListWhenShown = listWhenShown;
+    if (!listWhenShown) {
+        loadDirectory(url);
+    }
 }
 
 DolphinView::~DolphinView()
@@ -1111,6 +1114,20 @@ void DolphinView::wheelEvent(QWheelEvent *event)
         event->accept();
     } else {
         event->ignore();
+    }
+}
+
+void DolphinView::showEvent(QShowEvent *event)
+{
+    QWidget::showEvent(event);
+    if (m_rayeListWhenShown) {
+        // Raye: once the caller is done: it may be showing the view only to
+        // send it to another folder, which lists that one instead.
+        QTimer::singleShot(0, this, [this] {
+            if (m_rayeListWhenShown) {
+                loadDirectory(url());
+            }
+        });
     }
 }
 
@@ -2324,6 +2341,7 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
 
 void DolphinView::loadDirectory(const QUrl &url, bool reload)
 {
+    m_rayeListWhenShown = false;
     if (!url.isValid()) {
         const QString location(url.toDisplayString(QUrl::PreferLocalFile));
         if (location.isEmpty()) {

@@ -122,8 +122,9 @@ DolphinViewContainer::DolphinViewContainer(const QUrl &url, QWidget *parent)
     connect(m_filterBar, &FilterBar::focusViewRequest, this, &DolphinViewContainer::requestFocus);
 
     // Initialize the main view
-    // Raye: a tab opened on a page lists the home folder behind it.
-    m_view = new DolphinView(Raye::Pages::PageHost::isPageUrl(url) ? QUrl::fromLocalFile(QDir::homePath()) : url, this);
+    // Raye: a tab opened on a page has the home folder behind it, listed when shown.
+    const bool behindPage = Raye::Pages::PageHost::isPageUrl(url);
+    m_view = new DolphinView(behindPage ? QUrl::fromLocalFile(QDir::homePath()) : url, this, behindPage);
     connect(m_view, &DolphinView::urlChanged, m_filterBar, &FilterBar::clearIfUnlocked);
     connect(m_view, &DolphinView::urlChanged, m_messageWidget, &KMessageWidget::hide);
     // m_urlNavigator stays in sync with m_view's location changes and

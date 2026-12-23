@@ -91,7 +91,9 @@ public:
      * @param url              Specifies the content which should be shown.
      * @param parent           Parent widget of the view.
      */
-    DolphinView(const QUrl &url, QWidget *parent);
+    // Raye: listWhenShown is for the view behind Home, Gallery and This PC,
+    // which nobody sees until the page is left.
+    DolphinView(const QUrl &url, QWidget *parent, bool listWhenShown = false);
 
     ~DolphinView() override;
 
@@ -733,6 +735,7 @@ protected:
     /** Changes the zoom level if Control is pressed during a wheel event. */
     void wheelEvent(QWheelEvent *event) override;
 
+    void showEvent(QShowEvent *event) override;
     void hideEvent(QHideEvent *event) override;
     bool event(QEvent *event) override;
 
@@ -983,6 +986,7 @@ private:
     void updatePalette();
     void showLoadingPlaceholder();
 
+    bool m_rayeListWhenShown = false;
     bool m_active;
     bool m_tabsForFiles;
     bool m_assureVisibleCurrentIndex;

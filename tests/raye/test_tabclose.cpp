@@ -14,6 +14,7 @@
 #include "dolphintabwidget.h"
 #include "dolphinviewcontainer.h"
 #include "ui/motion.h"
+#include "views/dolphinview.h"
 
 #include <KActionCollection>
 #include <KUrlNavigator>
@@ -21,6 +22,8 @@
 #include <QAbstractButton>
 #include <QAction>
 #include <QContextMenuEvent>
+#include <QDir>
+#include <QFile>
 #include <QMenu>
 #include <QPointer>
 #include <QStandardPaths>
@@ -229,6 +232,30 @@ private Q_SLOTS:
         QApplication::sendEvent(bar, &event);
         QTRY_VERIFY(found);
         QTRY_COMPARE(tabs->count(), left);
+    }
+
+    // Behind Home, Gallery and This PC sits a folder view. It listed the home
+    // folder and started a preview helper for each folder in it, unseen, at
+    // every start of Files: it lists once the page is left.
+    void theViewBehindAPageListsNothingUntilItIsShown()
+    {
+        QFile file(QDir::homePath() + QStringLiteral("/behind-home.txt"));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.close();
+
+        DolphinMainWindow window;
+        DolphinTabWidget *tabs = open(window, 1);
+        QVERIFY(tabs);
+        tabs->openNewActivatedTab(QUrl(QStringLiteral("raye:home")));
+        DolphinViewContainer *container = tabs->currentTabPage()->activeViewContainer();
+        QVERIFY(container->isShowingPage());
+        QTest::qWait(800);
+        QCOMPARE(container->view()->itemsCount(), 0);
+
+        // the very folder it stands on: nothing else would load it
+        container->setUrl(QUrl::fromLocalFile(QDir::homePath()));
+        QVERIFY(!container->isShowingPage());
+        QTRY_VERIFY(container->view()->itemsCount() > 0);
     }
 
 private:
