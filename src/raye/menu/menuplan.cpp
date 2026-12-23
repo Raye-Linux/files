@@ -148,6 +148,9 @@ Plan plan(const Selection &s)
     if (single && first == ItemKind::Folder) {
         keep.append(QStringLiteral("pin_quick_access"));
     }
+    if (folders && s.local && s.writable && !search) {
+        keep.append(QStringLiteral("folder_color"));
+    }
     if (files && s.local) {
         keep.append(QStringLiteral("favorite"));
     }

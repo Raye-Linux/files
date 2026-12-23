@@ -19,7 +19,7 @@
 //
 //   row      cut copy paste rename share delete
 //   items    open open_with open_new_tab open_new_window open_file_location
-//            map_drive disconnect_drive pin_quick_access favorite compress extract_all extract_here extract_to
+//            map_drive disconnect_drive pin_quick_access folder_color favorite compress extract_all extract_here extract_to
 //            set_background
 //            rotate_right rotate_left copy_path create_shortcut
 //            open_terminal open_admin eject format restore empty_bin view

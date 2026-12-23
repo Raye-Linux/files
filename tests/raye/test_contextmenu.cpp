@@ -16,6 +16,7 @@
 #include "dolphincontextmenu.h"
 #include "dolphinmainwindow.h"
 #include "menu/compactmenu.h"
+#include "menu/foldercolor.h"
 #include "menu/menuactions.h"
 #include "menu/menuplan.h"
 #include "ui/carddialog.h"
@@ -137,6 +138,7 @@ private Q_SLOTS:
     void groupMenuOnWindowActions();
     void openWithMenu();
     void chooseAnotherAppShowsTheDialog();
+    void folderColors();
     void excludedPlugins();
     void adminUrl();
     void filesWindowMenus();
@@ -161,7 +163,7 @@ void RayeContextMenuTest::fixtures_data()
     Selection folder = one(ItemKind::Folder);
     folder.clipboardHasFiles = true;
     QTest::newRow("folder") << folder << ids({"cut", "copy", "paste", "rename", "share", "delete"})
-                            << ids({"open", "open_new_tab", "open_new_window", "-", "pin_quick_access", "-", "compress", "-", "copy_path",
+                            << ids({"open", "open_new_tab", "open_new_window", "-", "pin_quick_access", "folder_color", "-", "compress", "-", "copy_path",
                                     "create_shortcut", "open_terminal", "-", "properties", "-", "more_options"});
     // 3. a ZIP
     QTest::newRow("archive") << one(ItemKind::Archive) << ids({"cut", "copy", "rename", "share", "delete"})
@@ -226,7 +228,7 @@ void RayeContextMenuTest::fixtures_data()
     folders.items = {ItemKind::Folder, ItemKind::Folder};
     folders.clipboardHasFiles = true;
     QTest::newRow("two folders") << folders << ids({"cut", "copy", "rename", "share", "delete"})
-                                 << ids({"open", "open_new_tab", "open_new_window", "-", "compress", "-", "copy_path", "create_shortcut", "-", "properties",
+                                 << ids({"open", "open_new_tab", "open_new_window", "-", "folder_color", "-", "compress", "-", "copy_path", "create_shortcut", "-", "properties",
                                          "-", "more_options"});
     Selection remote = one(ItemKind::Picture);
     remote.local = false;
@@ -250,7 +252,7 @@ void RayeContextMenuTest::fixtures_data()
     Selection mapped = one(ItemKind::Folder);
     mapped.networkDrive = true;
     QTest::newRow("network drive") << mapped << ids({"cut", "copy", "rename", "share", "delete"})
-                                   << ids({"open", "open_new_tab", "open_new_window", "-", "disconnect_drive", "-", "pin_quick_access", "-", "compress",
+                                   << ids({"open", "open_new_tab", "open_new_window", "-", "disconnect_drive", "-", "pin_quick_access", "folder_color", "-", "compress",
                                            "-", "copy_path", "create_shortcut", "open_terminal", "-", "properties", "-", "more_options"});
     Selection readOnlyZip = one(ItemKind::Archive);
     readOnlyZip.writable = false;
@@ -323,7 +325,7 @@ void RayeContextMenuTest::wordsAndHints()
     QCOMPARE(copyPath->shortcutContext(), Qt::WidgetShortcut);
     // Every item of every fixture has words and an icon name.
     const QStringList all = ids({"cut", "copy", "paste", "rename", "share", "delete", "open", "open_with", "open_new_tab", "open_new_window",
-                                 "open_file_location", "pin_quick_access", "favorite", "compress", "extract_all", "set_background", "rotate_right",
+                                 "open_file_location", "pin_quick_access", "folder_color", "favorite", "compress", "extract_all", "set_background", "rotate_right",
                                  "rotate_left", "copy_path", "create_shortcut", "open_terminal", "eject", "format", "restore", "empty_bin", "view", "sort",
                                  "group", "refresh", "undo", "new", "properties", "more_options"});
     for (const QString &id : all) {
@@ -690,6 +692,60 @@ void RayeContextMenuTest::chooseAnotherAppShowsTheDialog()
     QVERIFY(page);
     QVERIFY(page->rootObject());
     dialogs.first()->close();
+}
+
+void RayeContextMenuTest::folderColors()
+{
+    using namespace Raye::Menu;
+    const QString blue = QStringLiteral("folder-raye-2672d9");
+    QCOMPARE(folderColorOf(blue), QColor(QStringLiteral("#2672d9")));
+    for (const char *other : {"folder", "folder-raye-", "folder-raye-2672d9/..", "folder-raye-2672d9\n", "folder-raye-red"}) {
+        QVERIFY2(!folderColorOf(QString::fromLatin1(other)).isValid(), other);
+    }
+
+    QTemporaryDir dir;
+    const QString path = dir.filePath(QStringLiteral(".directory"));
+    QVERIFY(writeFolderIcon(dir.path(), blue));
+    QCOMPARE(KFileItem(QUrl::fromLocalFile(dir.path())).iconName(), blue);
+    // back to normal, and nothing is left behind
+    QVERIFY(writeFolderIcon(dir.path(), QString()));
+    QVERIFY(!QFileInfo::exists(path));
+    // what another program keeps there stays
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.write("[Dolphin]\nViewMode=1\n");
+    file.close();
+    QVERIFY(writeFolderIcon(dir.path(), blue));
+    QVERIFY(writeFolderIcon(dir.path(), QString()));
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    const QByteArray left = file.readAll();
+    file.close();
+    QVERIFY(left.contains("ViewMode=1"));
+    QVERIFY(!left.contains("Icon"));
+    // never through a link that leads somewhere else
+    QTemporaryDir away;
+    const QString target = away.filePath(QStringLiteral("other"));
+    QVERIFY(QFile::remove(path));
+    QVERIFY(QFile::link(target, path));
+    QVERIFY(!writeFolderIcon(dir.path(), blue));
+    QVERIFY(!QFileInfo::exists(target));
+
+    QWidget window;
+    QMenu parent;
+    const QList<QUrl> urls{QUrl::fromLocalFile(dir.path())};
+    const auto marked = [&](const QString &icon) {
+        QStringList texts;
+        const QList<QAction *> actions = folderColorMenu(&parent, urls, icon, &window)->actions();
+        for (const QAction *action : actions) {
+            if (action->isChecked()) {
+                texts << action->text();
+            }
+        }
+        return texts;
+    };
+    QCOMPARE(marked(QStringLiteral("folder")), QStringList{QStringLiteral("Default")});
+    QCOMPARE(marked(blue), QStringList{QStringLiteral("Blue")});
+    QCOMPARE(marked(QStringLiteral("folder-raye-123456")), QStringList{QStringLiteral("Current color")});
 }
 
 void RayeContextMenuTest::excludedPlugins()

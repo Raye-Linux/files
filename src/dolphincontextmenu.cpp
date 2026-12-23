@@ -23,6 +23,7 @@
 #include "archive/archiveformat.h"
 #include "archive/archivewizardmodels.h"
 #include "archive/archivewizards.h"
+#include "menu/foldercolor.h"
 #include "menu/menuactions.h"
 #include "menu/menuplan.h"
 #include "netdrive/mapdrivedialog.h"
@@ -717,6 +718,9 @@ bool DolphinContextMenu::rayeAvailable(const QString &id)
     if (id == QLatin1String("set_background")) {
         return !QStandardPaths::findExecutable(QStringLiteral("plasma-apply-wallpaperimage")).isEmpty();
     }
+    if (id == QLatin1String("folder_color")) {
+        return Raye::Menu::folderColorsAvailable();
+    }
     return true;
 }
 
@@ -764,6 +768,9 @@ QMenu *DolphinContextMenu::rayeSubmenu(const QString &id, QMenu *parent)
         auto *menu = new QMenu(parent);
         menu->addActions(newFileMenu->menu()->actions());
         return menu;
+    }
+    if (id == QLatin1String("folder_color")) {
+        return Raye::Menu::folderColorMenu(parent, selectedUrls(), m_selectedItems.count() == 1 ? m_fileInfo.iconName() : QString(), m_mainWindow);
     }
     if (id == QLatin1String("open_with")) {
         const QString mime = selectedItemsProperties().mimeType();

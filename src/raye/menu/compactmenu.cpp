@@ -257,6 +257,7 @@ QString CompactMenu::defaultText(const QString &id)
         {QStringLiteral("open_new_window"), i18nc("@action:inmenu", "Open in new window")},
         {QStringLiteral("open_file_location"), i18nc("@action:inmenu", "Open file location")},
         {QStringLiteral("pin_quick_access"), i18nc("@action:inmenu", "Pin to Quick access")},
+        {QStringLiteral("folder_color"), i18nc("@action:inmenu", "Folder color")},
         {QStringLiteral("map_drive"), i18nc("@action:inmenu", "Map network drive…")},
         {QStringLiteral("disconnect_drive"), i18nc("@action:inmenu remove a network drive", "Disconnect")},
         {QStringLiteral("favorite"), i18nc("@action:inmenu", "Add to Favorites")},
@@ -310,6 +311,7 @@ QString CompactMenu::iconName(const QString &id)
         {QStringLiteral("open_new_window"), QStringLiteral("window-new")},
         {QStringLiteral("open_file_location"), QStringLiteral("document-open-folder")},
         {QStringLiteral("pin_quick_access"), QStringLiteral("window-pin")},
+        {QStringLiteral("folder_color"), QStringLiteral("color-management")},
         {QStringLiteral("map_drive"), QStringLiteral("folder-network")},
         {QStringLiteral("disconnect_drive"), QStringLiteral("network-disconnect")},
         {QStringLiteral("favorite"), QStringLiteral("emblem-favorite")},
@@ -493,7 +495,7 @@ void CompactMenu::addItem(const QString &id)
     }
 
     static const QStringList submenus = {QStringLiteral("open_with"), QStringLiteral("compress"), QStringLiteral("view"), QStringLiteral("sort"),
-                                         QStringLiteral("group"), QStringLiteral("new")};
+                                         QStringLiteral("group"), QStringLiteral("new"), QStringLiteral("folder_color")};
     if (submenus.contains(id)) {
         QMenu *content = m_hooks.submenu ? m_hooks.submenu(id, this) : nullptr;
         if (!content && id == QLatin1String("compress")) {
