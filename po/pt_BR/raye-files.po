@@ -3182,3 +3182,67 @@ msgstr "Nenhum item corresponde à sua pesquisa."
 msgid "This folder is empty."
 msgstr "Esta pasta está vazia."
 
+
+msgctxt "@action:inmenu"
+msgid "Folder color"
+msgstr "Cor da pasta"
+
+msgctxt "@info"
+msgid "The color of the folder could not be changed. You may not have permission to change this folder."
+msgstr "Não foi possível alterar a cor da pasta. Talvez você não tenha permissão para alterar esta pasta."
+
+msgctxt "@info"
+msgid "The folder icon could not be drawn in this color."
+msgstr "Não foi possível desenhar o ícone da pasta nesta cor."
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Red"
+msgstr "Vermelho"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Orange"
+msgstr "Laranja"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Yellow"
+msgstr "Amarelo"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Green"
+msgstr "Verde"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Teal"
+msgstr "Verde-azulado"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Blue"
+msgstr "Azul"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Purple"
+msgstr "Roxo"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Pink"
+msgstr "Rosa"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Gray"
+msgstr "Cinza"
+
+msgctxt "@action:inmenu the normal color of a folder"
+msgid "Default"
+msgstr "Padrão"
+
+msgctxt "@action:inmenu the color this folder has now"
+msgid "Current color"
+msgstr "Cor atual"
+
+msgctxt "@action:inmenu"
+msgid "Another color…"
+msgstr "Outra cor…"
+
+msgctxt "@title:window"
+msgid "Folder color"
+msgstr "Cor da pasta"

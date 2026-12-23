@@ -3182,3 +3182,67 @@ msgstr "Keine Elemente entsprechen Ihrer Suche."
 msgid "This folder is empty."
 msgstr "Dieser Ordner ist leer."
 
+
+msgctxt "@action:inmenu"
+msgid "Folder color"
+msgstr "Ordnerfarbe"
+
+msgctxt "@info"
+msgid "The color of the folder could not be changed. You may not have permission to change this folder."
+msgstr "Die Farbe des Ordners konnte nicht geändert werden. Möglicherweise haben Sie keine Berechtigung, diesen Ordner zu ändern."
+
+msgctxt "@info"
+msgid "The folder icon could not be drawn in this color."
+msgstr "Das Ordnersymbol konnte in dieser Farbe nicht gezeichnet werden."
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Red"
+msgstr "Rot"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Orange"
+msgstr "Orange"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Yellow"
+msgstr "Gelb"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Green"
+msgstr "Grün"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Teal"
+msgstr "Blaugrün"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Blue"
+msgstr "Blau"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Purple"
+msgstr "Lila"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Pink"
+msgstr "Rosa"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Gray"
+msgstr "Grau"
+
+msgctxt "@action:inmenu the normal color of a folder"
+msgid "Default"
+msgstr "Standard"
+
+msgctxt "@action:inmenu the color this folder has now"
+msgid "Current color"
+msgstr "Aktuelle Farbe"
+
+msgctxt "@action:inmenu"
+msgid "Another color…"
+msgstr "Andere Farbe…"
+
+msgctxt "@title:window"
+msgid "Folder color"
+msgstr "Ordnerfarbe"

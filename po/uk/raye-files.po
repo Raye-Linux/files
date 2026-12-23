@@ -3217,3 +3217,67 @@ msgstr "Жоден елемент не відповідає вашому зап�
 
 msgid "This folder is empty."
 msgstr "Ця папка порожня."
+
+msgctxt "@action:inmenu"
+msgid "Folder color"
+msgstr "Колір папки"
+
+msgctxt "@info"
+msgid "The color of the folder could not be changed. You may not have permission to change this folder."
+msgstr "Не вдалося змінити колір папки. Можливо, у вас немає прав на зміну цієї папки."
+
+msgctxt "@info"
+msgid "The folder icon could not be drawn in this color."
+msgstr "Не вдалося намалювати значок папки в цьому кольорі."
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Red"
+msgstr "Червоний"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Orange"
+msgstr "Помаранчевий"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Yellow"
+msgstr "Жовтий"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Green"
+msgstr "Зелений"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Teal"
+msgstr "Бірюзовий"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Blue"
+msgstr "Синій"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Purple"
+msgstr "Фіолетовий"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Pink"
+msgstr "Рожевий"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Gray"
+msgstr "Сірий"
+
+msgctxt "@action:inmenu the normal color of a folder"
+msgid "Default"
+msgstr "Типовий"
+
+msgctxt "@action:inmenu the color this folder has now"
+msgid "Current color"
+msgstr "Поточний колір"
+
+msgctxt "@action:inmenu"
+msgid "Another color…"
+msgstr "Інший колір…"
+
+msgctxt "@title:window"
+msgid "Folder color"
+msgstr "Колір папки"

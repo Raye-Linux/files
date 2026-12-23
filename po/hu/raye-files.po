@@ -3957,3 +3957,67 @@ msgstr "Nincs a keresésnek megfelelő elem."
 # Machine translation (2026-12), please review.
 msgid "This folder is empty."
 msgstr "Ez a mappa üres."
+
+msgctxt "@action:inmenu"
+msgid "Folder color"
+msgstr "Mappa színe"
+
+msgctxt "@info"
+msgid "The color of the folder could not be changed. You may not have permission to change this folder."
+msgstr "A mappa színe nem módosítható. Lehet, hogy nincs jogosultsága a mappa módosításához."
+
+msgctxt "@info"
+msgid "The folder icon could not be drawn in this color."
+msgstr "A mappaikon nem rajzolható meg ezzel a színnel."
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Red"
+msgstr "Piros"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Orange"
+msgstr "Narancssárga"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Yellow"
+msgstr "Sárga"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Green"
+msgstr "Zöld"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Teal"
+msgstr "Kékeszöld"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Blue"
+msgstr "Kék"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Purple"
+msgstr "Lila"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Pink"
+msgstr "Rózsaszín"
+
+msgctxt "@action:inmenu a color of a folder"
+msgid "Gray"
+msgstr "Szürke"
+
+msgctxt "@action:inmenu the normal color of a folder"
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgctxt "@action:inmenu the color this folder has now"
+msgid "Current color"
+msgstr "Jelenlegi szín"
+
+msgctxt "@action:inmenu"
+msgid "Another color…"
+msgstr "Másik szín…"
+
+msgctxt "@title:window"
+msgid "Folder color"
+msgstr "Mappa színe"

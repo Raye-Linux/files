@@ -6,83 +6,83 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raye-files\n"
 "Report-Msgid-Bugs-To: https://github.com/techoraye\n"
-"POT-Creation-Date: 2026-11-25 08:22+0000\n"
+"POT-Creation-Date: 2026-12-23 23:36+0000\n"
 "Language-Team: Raye\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/dolphincontextmenu.cpp:737
+#: src/dolphincontextmenu.cpp:741
 msgctxt "@action:inmenu %1 is a folder name"
 msgid "Extract to “%1/”"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:185
+#: src/dolphinmainwindow_raye.cpp:186
 msgctxt "@action:inmenu"
 msgid "Options"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:207
+#: src/dolphinmainwindow_raye.cpp:208
 msgctxt "@action:inmenu"
 msgid "Compact view"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:227
+#: src/dolphinmainwindow_raye.cpp:228
 msgctxt "@action:inmenu"
 msgid "Text document"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:230
+#: src/dolphinmainwindow_raye.cpp:231
 msgctxt "@item the name of a new file, before .txt"
 msgid "New Text Document"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:239
+#: src/dolphinmainwindow_raye.cpp:240
 msgctxt "@item the name of a new archive, before .zip"
 msgid "New Compressed (zipped) Folder"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:243
+#: src/dolphinmainwindow_raye.cpp:244
 msgctxt "@action:inmenu"
 msgid "Shortcut"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:248
+#: src/dolphinmainwindow_raye.cpp:249
 msgctxt "@title:window"
 msgid "Choose what the shortcut opens"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:253
+#: src/dolphinmainwindow_raye.cpp:254
 msgctxt "@item %1 is the name of what a shortcut opens"
 msgid "%1 - Shortcut"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:263
+#: src/dolphinmainwindow_raye.cpp:264
 msgctxt "@action"
 msgid "Search"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:271
+#: src/dolphinmainwindow_raye.cpp:272
 msgctxt "@action"
 msgid "Edit the address"
 msgstr ""
 
-#: src/dolphinmainwindow_raye.cpp:288
+#: src/dolphinmainwindow_raye.cpp:289
 msgctxt "@action:inmenu"
 msgid "Full screen"
 msgstr ""
 
-#: src/dolphinviewcontainer.cpp:111
+#: src/dolphinviewcontainer.cpp:112
 msgid "Files is running as the administrator. Be careful with what you change."
 msgstr ""
 
-#: src/dolphinviewcontainer.cpp:1014
+#: src/dolphinviewcontainer.cpp:1027
 msgctxt "@info:status"
 msgid "Web pages open in your browser."
 msgstr ""
 
-#: src/dolphinviewcontainer.cpp:1016
+#: src/dolphinviewcontainer.cpp:1029
 msgctxt "@info:status"
 msgid "Files can't show this location, so it opened in its own app."
 msgstr ""
@@ -107,11 +107,11 @@ msgctxt "@label column"
 msgid "Location"
 msgstr ""
 
-#: src/main.cpp:104
+#: src/main.cpp:155
 msgid "Files"
 msgstr ""
 
-#: src/main.cpp:106
+#: src/main.cpp:157
 msgid "Files, based on Dolphin"
 msgstr ""
 
@@ -441,7 +441,7 @@ msgstr ""
 #: src/raye/archive/archivewizards.cpp:136
 #: src/raye/archive/archivewizards.cpp:304 src/raye/jobs/dialogs.cpp:315
 #: src/raye/options/folderoptionsdialog.cpp:45
-#: src/raye/portal/filedialog.cpp:511
+#: src/raye/portal/filedialog.cpp:520
 #: src/raye/properties/propertiesdialog.cpp:49
 #, kde-format
 msgctxt "@action:button"
@@ -488,7 +488,7 @@ msgstr ""
 #: src/raye/jobs/dialogs.cpp:311 src/raye/netdrive/mapdrivedialog.cpp:186
 #: src/raye/openwith/openwithdialog.cpp:135
 #: src/raye/options/folderoptionsdialog.cpp:47
-#: src/raye/portal/filedialog.cpp:340 src/raye/portal/filedialog.cpp:660
+#: src/raye/portal/filedialog.cpp:348 src/raye/portal/filedialog.cpp:670
 #: src/raye/properties/propertiesdialog.cpp:51
 #: src/raye/qml/jobs/ProgressPage.qml:116
 #: src/raye/qml/jobs/ProgressPage.qml:214
@@ -503,7 +503,7 @@ msgctxt "@title:window"
 msgid "Add to archive"
 msgstr ""
 
-#: src/raye/archive/archivewizards.cpp:291 src/raye/portal/filedialog.cpp:659
+#: src/raye/archive/archivewizards.cpp:291 src/raye/portal/filedialog.cpp:669
 #, kde-format
 msgctxt "@action:button"
 msgid "Create"
@@ -601,7 +601,7 @@ msgctxt "@action:button show or hide the details pane"
 msgid "Details"
 msgstr ""
 
-#: src/raye/commandbar/commandbar.cpp:707 src/raye/menu/compactmenu.cpp:285
+#: src/raye/commandbar/commandbar.cpp:707 src/raye/menu/compactmenu.cpp:286
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
@@ -637,10 +637,10 @@ msgctxt "@action:inmenu"
 msgid "Invert selection"
 msgstr ""
 
-#: src/raye/commandbar/commandbar.cpp:715 src/raye/menu/compactmenu.cpp:287
-#: src/raye/navpane/navigationpane.cpp:577
+#: src/raye/commandbar/commandbar.cpp:715 src/raye/menu/compactmenu.cpp:288
+#: src/raye/navpane/navigationpane.cpp:618
 #: src/raye/qml/components/ItemMenu.qml:93
-#: src/raye/qml/thispc/DriveTile.qml:120
+#: src/raye/qml/thispc/DriveTile.qml:122
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Properties"
@@ -653,7 +653,7 @@ msgctxt "@action:inmenu folder options"
 msgid "Options"
 msgstr ""
 
-#: src/raye/commandbar/commandbar.cpp:719 src/raye/menu/compactmenu.cpp:276
+#: src/raye/commandbar/commandbar.cpp:719 src/raye/menu/compactmenu.cpp:277
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in Terminal"
@@ -701,7 +701,7 @@ msgctxt "@action:inmenu sort order"
 msgid "Descending"
 msgstr ""
 
-#: src/raye/commandbar/commandbar.cpp:796 src/raye/menu/compactmenu.cpp:283
+#: src/raye/commandbar/commandbar.cpp:796 src/raye/menu/compactmenu.cpp:284
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Group by"
@@ -738,14 +738,14 @@ msgid "Small icons"
 msgstr ""
 
 #: src/raye/commandbar/commandbar.cpp:846
-#: src/raye/commandbar/commandbar.cpp:863 src/raye/portal/filedialog.cpp:184
+#: src/raye/commandbar/commandbar.cpp:863 src/raye/portal/filedialog.cpp:194
 #, kde-format
 msgctxt "@action:inmenu view mode"
 msgid "List"
 msgstr ""
 
 #: src/raye/commandbar/commandbar.cpp:847
-#: src/raye/commandbar/commandbar.cpp:864 src/raye/portal/filedialog.cpp:182
+#: src/raye/commandbar/commandbar.cpp:864 src/raye/portal/filedialog.cpp:192
 #, kde-format
 msgctxt "@action:inmenu view mode"
 msgid "Details"
@@ -763,7 +763,7 @@ msgctxt "@action:inmenu view mode"
 msgid "Content"
 msgstr ""
 
-#: src/raye/commandbar/commandbar.cpp:862 src/raye/portal/filedialog.cpp:183
+#: src/raye/commandbar/commandbar.cpp:862 src/raye/portal/filedialog.cpp:193
 #, kde-format
 msgctxt "@action:inmenu view mode"
 msgid "Icons"
@@ -811,7 +811,7 @@ msgctxt "@action:inmenu"
 msgid "File name extensions"
 msgstr ""
 
-#: src/raye/commandbar/commandbar.cpp:886 src/raye/portal/filedialog.cpp:186
+#: src/raye/commandbar/commandbar.cpp:886 src/raye/portal/filedialog.cpp:196
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hidden items"
@@ -1265,20 +1265,20 @@ msgctxt "@info"
 msgid "Working on your files"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:72 src/raye/locations/locationnames.cpp:111
-#: src/raye/pages/homemodel.cpp:38
+#: src/raye/jobs/jobsmodel.cpp:72 src/raye/locations/locationnames.cpp:114
+#: src/raye/pages/homemodel.cpp:39
 #, kde-format
 msgctxt "@label the trash"
 msgid "Recycle Bin"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:77 src/raye/pages/homemodel.cpp:52
+#: src/raye/jobs/jobsmodel.cpp:77 src/raye/pages/homemodel.cpp:53
 #, kde-format
 msgctxt "@label the home folder"
 msgid "Home"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:80 src/raye/pages/homemodel.cpp:55
+#: src/raye/jobs/jobsmodel.cpp:80 src/raye/pages/homemodel.cpp:56
 #, kde-format
 msgctxt "@label the whole computer"
 msgid "This PC"
@@ -1290,31 +1290,31 @@ msgctxt "@info items left, then their size"
 msgid "%1 (%2)"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:146
+#: src/raye/jobs/jobsmodel.cpp:148
 #, kde-format
 msgctxt "@info progress"
 msgid "Paused - %1% complete"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:149
+#: src/raye/jobs/jobsmodel.cpp:151
 #, kde-format
 msgctxt "@info progress, the copy is over and the drive is still being written"
 msgid "Finishing writing - %1% complete"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:151
+#: src/raye/jobs/jobsmodel.cpp:153
 #, kde-format
 msgctxt "@info progress"
 msgid "%1% complete"
 msgstr ""
 
-#: src/raye/jobs/jobsmodel.cpp:160
+#: src/raye/jobs/jobsmodel.cpp:162
 #, kde-format
 msgctxt "@info"
 msgid "Speed: %1"
 msgstr ""
 
-#: src/raye/jobs/progresswindow.cpp:68
+#: src/raye/jobs/progresswindow.cpp:90
 #, kde-format
 msgctxt "@title:window progress of file operations"
 msgid "%1% complete"
@@ -1422,103 +1422,103 @@ msgctxt "@info"
 msgid "Files can't change a protected archive."
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:98
+#: src/raye/locations/locationnames.cpp:101
 #, kde-format
 msgctxt "@label the page with the drives and folders of the computer"
 msgid "This PC"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:103
+#: src/raye/locations/locationnames.cpp:106
 #, kde-format
 msgctxt "@label Files' start page"
 msgid "Home"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:107
+#: src/raye/locations/locationnames.cpp:110
 #, kde-format
 msgctxt "@label the page with all pictures"
 msgid "Gallery"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:115
+#: src/raye/locations/locationnames.cpp:118
 #, kde-format
 msgctxt "@label computers and shared folders on the network"
 msgid "Network"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:119
+#: src/raye/locations/locationnames.cpp:122
 #, kde-format
 msgctxt "@label recently used files"
 msgid "Recent"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:137
+#: src/raye/locations/locationnames.cpp:140
 #, kde-format
 msgctxt "@label a drive with no name"
 msgid "Local Disk"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:137
+#: src/raye/locations/locationnames.cpp:140
 #, kde-format
 msgctxt "@label a USB stick or disk with no name"
 msgid "USB Drive"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:261
+#: src/raye/locations/locationnames.cpp:300
 #, kde-format
 msgctxt "@label known folder"
 msgid "Desktop"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:263
+#: src/raye/locations/locationnames.cpp:302
 #, kde-format
 msgctxt "@label known folder"
 msgid "Documents"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:265
+#: src/raye/locations/locationnames.cpp:304
 #, kde-format
 msgctxt "@label known folder"
 msgid "Downloads"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:267
+#: src/raye/locations/locationnames.cpp:306
 #, kde-format
 msgctxt "@label known folder"
 msgid "Music"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:269
+#: src/raye/locations/locationnames.cpp:308
 #, kde-format
 msgctxt "@label known folder"
 msgid "Pictures"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:271
+#: src/raye/locations/locationnames.cpp:310
 #, kde-format
 msgctxt "@label known folder"
 msgid "Videos"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:297
+#: src/raye/locations/locationnames.cpp:336
 #, kde-format
 msgctxt "@label the drive Raye is installed on"
 msgid "Raye"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:444
+#: src/raye/locations/locationnames.cpp:483
 #, kde-format
 msgctxt "@label phones and cameras plugged into the computer"
 msgid "Phones and cameras"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:467
+#: src/raye/locations/locationnames.cpp:506
 #, kde-format
 msgctxt "@label the results of a search"
 msgid "Search results"
 msgstr ""
 
-#: src/raye/locations/locationnames.cpp:471
+#: src/raye/locations/locationnames.cpp:510
 #, kde-format
 msgctxt "@label %1 is the folder searched"
 msgid "Search results in %1"
@@ -1560,8 +1560,8 @@ msgctxt "@action:inmenu"
 msgid "Delete"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:254 src/raye/qml/components/ItemMenu.qml:45
-#: src/raye/qml/thispc/DriveTile.qml:65
+#: src/raye/menu/compactmenu.cpp:254 src/raye/qml/components/ItemMenu.qml:44
+#: src/raye/qml/thispc/DriveTile.qml:67
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open"
@@ -1573,209 +1573,307 @@ msgctxt "@action:inmenu"
 msgid "Open with"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:256 src/raye/navpane/navigationpane.cpp:524
-#: src/raye/qml/components/ItemMenu.qml:50 src/raye/qml/thispc/DriveTile.qml:70
+#: src/raye/menu/compactmenu.cpp:256 src/raye/navpane/navigationpane.cpp:565
+#: src/raye/qml/components/ItemMenu.qml:49 src/raye/qml/thispc/DriveTile.qml:72
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in new tab"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:257 src/raye/navpane/navigationpane.cpp:527
-#: src/raye/qml/components/ItemMenu.qml:56 src/raye/qml/thispc/DriveTile.qml:76
+#: src/raye/menu/compactmenu.cpp:257 src/raye/navpane/navigationpane.cpp:568
+#: src/raye/qml/components/ItemMenu.qml:55 src/raye/qml/thispc/DriveTile.qml:78
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in new window"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:258 src/raye/qml/components/ItemMenu.qml:62
+#: src/raye/menu/compactmenu.cpp:258 src/raye/qml/components/ItemMenu.qml:61
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open file location"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:259 src/raye/navpane/navigationpane.cpp:537
-#: src/raye/qml/components/ItemMenu.qml:75 src/raye/qml/thispc/DriveTile.qml:83
+#: src/raye/menu/compactmenu.cpp:259 src/raye/navpane/navigationpane.cpp:578
+#: src/raye/qml/components/ItemMenu.qml:75 src/raye/qml/thispc/DriveTile.qml:85
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Pin to Quick access"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:260 src/raye/navpane/navigationpane.cpp:559
-#: src/raye/qml/thispc/DriveTile.qml:90
+#: src/raye/menu/compactmenu.cpp:260
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Folder color"
+msgstr ""
+
+#: src/raye/menu/compactmenu.cpp:261 src/raye/navpane/navigationpane.cpp:600
+#: src/raye/qml/thispc/DriveTile.qml:92
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Map network drive…"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:261 src/raye/navpane/navigationpane.cpp:549
-#: src/raye/qml/thispc/DriveTile.qml:96
+#: src/raye/menu/compactmenu.cpp:262 src/raye/navpane/navigationpane.cpp:590
+#: src/raye/qml/thispc/DriveTile.qml:98
 #, kde-format
 msgctxt "@action:inmenu remove a network drive"
 msgid "Disconnect"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:262 src/raye/qml/components/ItemMenu.qml:81
+#: src/raye/menu/compactmenu.cpp:263 src/raye/qml/components/ItemMenu.qml:81
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add to Favorites"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:263
+#: src/raye/menu/compactmenu.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Compress to"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:264
+#: src/raye/menu/compactmenu.cpp:265
 #, kde-format
 msgctxt "@action:inmenu compress to"
 msgid "ZIP file"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:265
+#: src/raye/menu/compactmenu.cpp:266
 #, kde-format
 msgctxt "@action:inmenu compress to"
 msgid "7z file"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:266
+#: src/raye/menu/compactmenu.cpp:267
 #, kde-format
 msgctxt "@action:inmenu compress to"
 msgid "tar.zst file"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:267
+#: src/raye/menu/compactmenu.cpp:268
 #, kde-format
 msgctxt "@action:inmenu compress to"
 msgid "Additional options…"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:268
+#: src/raye/menu/compactmenu.cpp:269
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Extract all…"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:269
+#: src/raye/menu/compactmenu.cpp:270
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Extract here"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:270
+#: src/raye/menu/compactmenu.cpp:271
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Extract to a new folder"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:271 src/raye/qml/components/ItemMenu.qml:69
+#: src/raye/menu/compactmenu.cpp:272 src/raye/qml/components/ItemMenu.qml:68
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Set as desktop background"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:272
+#: src/raye/menu/compactmenu.cpp:273
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Rotate right"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:273
+#: src/raye/menu/compactmenu.cpp:274
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Rotate left"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:274 src/raye/qml/components/ItemMenu.qml:87
-#: src/raye/qml/thispc/DriveTile.qml:114
+#: src/raye/menu/compactmenu.cpp:275 src/raye/qml/components/ItemMenu.qml:87
+#: src/raye/qml/thispc/DriveTile.qml:116
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy as path"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:275
+#: src/raye/menu/compactmenu.cpp:276
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Create shortcut"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:277 src/raye/qml/thispc/DriveTile.qml:102
+#: src/raye/menu/compactmenu.cpp:278 src/raye/qml/thispc/DriveTile.qml:104
 #, kde-format
 msgctxt "@action:inmenu eject a drive or disc"
 msgid "Eject"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:278 src/raye/qml/thispc/DriveTile.qml:108
+#: src/raye/menu/compactmenu.cpp:279 src/raye/qml/thispc/DriveTile.qml:110
 #, kde-format
 msgctxt "@action:inmenu erase a drive and prepare it"
 msgid "Format…"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:279
+#: src/raye/menu/compactmenu.cpp:280
 #, kde-format
 msgctxt "@action:inmenu put back from the Recycle Bin"
 msgid "Restore"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:280 src/raye/navpane/navigationpane.cpp:570
+#: src/raye/menu/compactmenu.cpp:281 src/raye/navpane/navigationpane.cpp:611
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Empty Recycle Bin"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:281
+#: src/raye/menu/compactmenu.cpp:282
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "View"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:282
+#: src/raye/menu/compactmenu.cpp:283
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Sort by"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:284
+#: src/raye/menu/compactmenu.cpp:285
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Refresh"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:286
+#: src/raye/menu/compactmenu.cpp:287
 #, kde-format
 msgctxt "@action:inmenu create a new item"
 msgid "New"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:288
+#: src/raye/menu/compactmenu.cpp:289
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show more options"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:289
+#: src/raye/menu/compactmenu.cpp:290
 #, kde-format
 msgctxt "@action:inmenu open with"
 msgid "Choose another app"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:290
+#: src/raye/menu/compactmenu.cpp:291
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open as administrator"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:292 src/raye/navpane/navigationpane.cpp:533
-#: src/raye/qml/components/ItemMenu.qml:75 src/raye/qml/thispc/DriveTile.qml:82
+#: src/raye/menu/compactmenu.cpp:293 src/raye/navpane/navigationpane.cpp:574
+#: src/raye/qml/components/ItemMenu.qml:75 src/raye/qml/thispc/DriveTile.qml:84
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Unpin from Quick access"
 msgstr ""
 
-#: src/raye/menu/compactmenu.cpp:293 src/raye/qml/components/ItemMenu.qml:81
+#: src/raye/menu/compactmenu.cpp:294 src/raye/qml/components/ItemMenu.qml:81
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove from Favorites"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:68
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The color of the folder could not be changed. You may not have permission to "
+"change this folder."
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:132
+#, kde-format
+msgctxt "@info"
+msgid "The folder icon could not be drawn in this color."
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:153
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Red"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:154
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Orange"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:155
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Yellow"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:156
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Green"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:157
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Teal"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:158
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Blue"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:159
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Purple"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:160
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Pink"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:161
+#, kde-format
+msgctxt "@action:inmenu a color of a folder"
+msgid "Gray"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:176
+#, kde-format
+msgctxt "@action:inmenu the normal color of a folder"
+msgid "Default"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:185
+#, kde-format
+msgctxt "@action:inmenu the color this folder has now"
+msgid "Current color"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:188
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Another color…"
+msgstr ""
+
+#: src/raye/menu/foldercolor.cpp:192
+#, kde-format
+msgctxt "@title:window"
+msgid "Folder color"
 msgstr ""
 
 #: src/raye/menu/menuactions.cpp:178
@@ -1808,62 +1906,62 @@ msgctxt "@action:inmenu group by"
 msgid "Size"
 msgstr ""
 
-#: src/raye/menu/menuplan.cpp:257
+#: src/raye/menu/menuplan.cpp:260
 #, kde-format
 msgctxt "@item the name of a new shortcut, %1 is the item's name"
 msgid "%1 - Shortcut"
 msgstr ""
 
-#: src/raye/navpane/navigationmodel.cpp:210
+#: src/raye/navpane/navigationmodel.cpp:218
 #, kde-format
 msgctxt "@item navigation pane"
 msgid "Home"
 msgstr ""
 
-#: src/raye/navpane/navigationmodel.cpp:211
+#: src/raye/navpane/navigationmodel.cpp:219
 #, kde-format
 msgctxt "@item navigation pane"
 msgid "Gallery"
 msgstr ""
 
-#: src/raye/navpane/navigationmodel.cpp:214
+#: src/raye/navpane/navigationmodel.cpp:222
 #, kde-format
 msgctxt "@item navigation pane"
 msgid "This PC"
 msgstr ""
 
-#: src/raye/navpane/navigationmodel.cpp:218
+#: src/raye/navpane/navigationmodel.cpp:226
 #, kde-format
 msgctxt "@item navigation pane"
 msgid "Network"
 msgstr ""
 
-#: src/raye/navpane/navigationmodel.cpp:220
-#: src/raye/navpane/navigationmodel.cpp:236
+#: src/raye/navpane/navigationmodel.cpp:228
+#: src/raye/navpane/navigationmodel.cpp:244
 #, kde-format
 msgctxt "@item navigation pane"
 msgid "Recycle Bin"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:204
+#: src/raye/navpane/navigationpane.cpp:229
 #, kde-format
 msgctxt "@info:accessible"
 msgid "Navigation pane"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:544
+#: src/raye/navpane/navigationpane.cpp:585
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Eject"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:709 src/raye/preview/detailsmodel.cpp:61
+#: src/raye/navpane/navigationpane.cpp:750 src/raye/preview/detailsmodel.cpp:61
 #, kde-format
 msgctxt "@item the system drive"
 msgid "Raye"
 msgstr ""
 
-#: src/raye/navpane/navigationpane.cpp:719
+#: src/raye/navpane/navigationpane.cpp:760
 #, kde-format
 msgctxt "@item a removable drive with no name"
 msgid "USB Drive"
@@ -1918,43 +2016,43 @@ msgctxt "@title:window"
 msgid "Choose where the drive goes"
 msgstr ""
 
-#: src/raye/netdrive/networkdrives.cpp:341
+#: src/raye/netdrive/networkdrives.cpp:387
 #, kde-format
 msgctxt "@info"
 msgid "The user name or password for %1 is not right."
 msgstr ""
 
-#: src/raye/netdrive/networkdrives.cpp:343
+#: src/raye/netdrive/networkdrives.cpp:389
 #, kde-format
 msgctxt "@info"
 msgid "%1 has no shared folder with that name."
 msgstr ""
 
-#: src/raye/netdrive/networkdrives.cpp:345
+#: src/raye/netdrive/networkdrives.cpp:391
 #, kde-format
 msgctxt "@info"
 msgid "Can't reach %1. Check the name and that the computer is on."
 msgstr ""
 
-#: src/raye/netdrive/networkdrives.cpp:347
+#: src/raye/netdrive/networkdrives.cpp:393
 #, kde-format
 msgctxt "@info"
 msgid "The drive needs an empty folder of yours, in your home folder."
 msgstr ""
 
-#: src/raye/netdrive/networkdrives.cpp:349
+#: src/raye/netdrive/networkdrives.cpp:395
 #, kde-format
 msgctxt "@info"
 msgid "You aren't allowed to connect network drives."
 msgstr ""
 
-#: src/raye/netdrive/networkdrives.cpp:353
+#: src/raye/netdrive/networkdrives.cpp:399
 #, kde-format
 msgctxt "@info"
 msgid "Couldn't connect to %1."
 msgstr ""
 
-#: src/raye/netdrive/networkdrives.cpp:528
+#: src/raye/netdrive/networkdrives.cpp:574
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2036,7 +2134,7 @@ msgctxt "@title the This PC page of Files"
 msgid "This PC"
 msgstr ""
 
-#: src/raye/pages/host.cpp:161
+#: src/raye/pages/host.cpp:166
 #, kde-format
 msgctxt "@title:window"
 msgid "Add a folder to Gallery"
@@ -2096,25 +2194,25 @@ msgctxt "@title section of This PC"
 msgid "Devices and drives"
 msgstr ""
 
-#: src/raye/pages/thispcmodel.cpp:433
+#: src/raye/pages/thispcmodel.cpp:434
 #, kde-format
 msgctxt "@info"
 msgid "This drive could not be opened."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:79
+#: src/raye/portal/filedialog.cpp:89
 #, kde-format
 msgctxt "@title:window"
 msgid "Confirm Save As"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:80
+#: src/raye/portal/filedialog.cpp:90
 #, kde-format
 msgctxt "@info %1 is a file name"
 msgid "%1 already exists. Do you want to replace it?"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:81
+#: src/raye/portal/filedialog.cpp:91
 #, kde-format
 msgctxt "@info"
 msgid "%1 file already exists. Do you want to replace it?"
@@ -2122,67 +2220,67 @@ msgid_plural "%1 files already exist. Do you want to replace them?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/raye/portal/filedialog.cpp:82
+#: src/raye/portal/filedialog.cpp:92
 #, kde-format
 msgctxt "@action:button replace the file"
 msgid "Yes"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:83
+#: src/raye/portal/filedialog.cpp:93
 #, kde-format
 msgctxt "@action:button keep the file"
 msgid "No"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:99
+#: src/raye/portal/filedialog.cpp:109
 #, kde-format
 msgctxt "@title:window"
 msgid "Open"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:102
+#: src/raye/portal/filedialog.cpp:112
 #, kde-format
 msgctxt "@title:window"
 msgid "Select folder"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:106
+#: src/raye/portal/filedialog.cpp:116
 #, kde-format
 msgctxt "@title:window"
 msgid "Save as"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:156
+#: src/raye/portal/filedialog.cpp:166
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Search this folder"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:166
+#: src/raye/portal/filedialog.cpp:176
 #, kde-format
 msgctxt "@action:button"
 msgid "New folder"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:170
+#: src/raye/portal/filedialog.cpp:180
 #, kde-format
 msgctxt "@action:button how the files are shown"
 msgid "View"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:245
+#: src/raye/portal/filedialog.cpp:253
 #, kde-format
 msgctxt "@label:textbox"
 msgid "File name:"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:245
+#: src/raye/portal/filedialog.cpp:253
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Folder:"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:262
+#: src/raye/portal/filedialog.cpp:270
 #, kde-format
 msgctxt "@info"
 msgid "%1 file will be saved in the folder on screen."
@@ -2190,44 +2288,44 @@ msgid_plural "%1 files will be saved in the folder on screen."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/raye/portal/filedialog.cpp:268 src/raye/portal/filedialog.cpp:278
+#: src/raye/portal/filedialog.cpp:276 src/raye/portal/filedialog.cpp:286
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Save as type:"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:268
+#: src/raye/portal/filedialog.cpp:276
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Type of file:"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:320 src/raye/preview/detailspane.cpp:105
+#: src/raye/portal/filedialog.cpp:328 src/raye/preview/detailspane.cpp:105
 #, kde-format
 msgctxt "@action:button"
 msgid "Open"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:323
+#: src/raye/portal/filedialog.cpp:331
 #, kde-format
 msgctxt "@action:button"
 msgid "Select folder"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:327
+#: src/raye/portal/filedialog.cpp:335
 #: src/raye/qml/archive/CompressOptionsPage.qml:371
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:525
+#: src/raye/portal/filedialog.cpp:534
 #, kde-format
 msgctxt "@info"
 msgid "Choose a file on this PC."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:535
+#: src/raye/portal/filedialog.cpp:544
 #, kde-format
 msgctxt "@info %1 is a file name"
 msgid ""
@@ -2235,26 +2333,26 @@ msgid ""
 "File not found. Check the file name and try again."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:541
+#: src/raye/portal/filedialog.cpp:550
 #, kde-format
 msgctxt "@info"
 msgid "Choose one file."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:553
+#: src/raye/portal/filedialog.cpp:562
 #, kde-format
 msgctxt "@info"
 msgid "Choose one folder."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:561 src/raye/portal/filedialog.cpp:587
-#: src/raye/portal/filedialog.cpp:606
+#: src/raye/portal/filedialog.cpp:570 src/raye/portal/filedialog.cpp:596
+#: src/raye/portal/filedialog.cpp:615
 #, kde-format
 msgctxt "@info"
 msgid "Choose a folder on this PC."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:565
+#: src/raye/portal/filedialog.cpp:574
 #, kde-format
 msgctxt "@info %1 is a folder name"
 msgid ""
@@ -2262,7 +2360,7 @@ msgid ""
 "Folder not found. Check the name and try again."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:592
+#: src/raye/portal/filedialog.cpp:601
 #, kde-format
 msgctxt "@info %1 is a folder"
 msgid ""
@@ -2270,31 +2368,31 @@ msgid ""
 "Folder not found. Check the name and try again."
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:655
+#: src/raye/portal/filedialog.cpp:665
 #, kde-format
 msgctxt "@title:window"
 msgid "New folder"
 msgstr ""
 
-#: src/raye/portal/filedialog.cpp:656
+#: src/raye/portal/filedialog.cpp:666
 #, kde-format
 msgctxt "@item:intext the name a new folder starts with"
 msgid "New folder"
 msgstr ""
 
-#: src/raye/portal/main.cpp:96
+#: src/raye/portal/main.cpp:98
 #, kde-format
 msgctxt "@title the part of the system that shows Open and Save dialogs"
 msgid "File dialogs"
 msgstr ""
 
-#: src/raye/portal/main.cpp:102
+#: src/raye/portal/main.cpp:104
 #, kde-format
 msgctxt "@info:shell"
 msgid "Ask which app opens these files, then open them."
 msgstr ""
 
-#: src/raye/portal/main.cpp:104
+#: src/raye/portal/main.cpp:106
 #, kde-format
 msgctxt "@info:shell"
 msgid "Files to open."
@@ -2380,20 +2478,20 @@ msgctxt "@title details pane"
 msgid "Properties"
 msgstr ""
 
-#: src/raye/preview/previewpane.cpp:173
+#: src/raye/preview/previewpane.cpp:175
 #, kde-format
 msgctxt "@info font sample, a sentence with every letter"
 msgid "The quick brown fox jumps over the lazy dog. 1234567890"
 msgstr ""
 
-#: src/raye/preview/previewpane.cpp:440
+#: src/raye/preview/previewpane.cpp:444
 #, kde-format
 msgctxt "@info preview pane"
 msgid "Select a file to preview."
 msgstr ""
 
-#: src/raye/preview/previewpane.cpp:517 src/raye/preview/previewpane.cpp:636
-#: src/raye/preview/previewpane.cpp:661 src/raye/preview/previewpane.cpp:681
+#: src/raye/preview/previewpane.cpp:521 src/raye/preview/previewpane.cpp:642
+#: src/raye/preview/previewpane.cpp:667 src/raye/preview/previewpane.cpp:687
 #, kde-format
 msgctxt "@info preview pane"
 msgid "No preview available."
@@ -2916,43 +3014,43 @@ msgctxt "@action:button folders shown in Gallery"
 msgid "Collection"
 msgstr ""
 
-#: src/raye/qml/gallery/GalleryPage.qml:83
+#: src/raye/qml/gallery/GalleryPage.qml:82
 #, kde-format
 msgctxt "@action:inmenu add a folder to Gallery"
 msgid "Add a folder…"
 msgstr ""
 
-#: src/raye/qml/gallery/GalleryPage.qml:133
+#: src/raye/qml/gallery/GalleryPage.qml:132
 #, kde-format
 msgctxt "@info empty Gallery"
 msgid "Pictures and videos you save in Pictures will show here."
 msgstr ""
 
-#: src/raye/qml/home/HomeCard.qml:110
+#: src/raye/qml/home/HomeCard.qml:113
 #, kde-format
 msgctxt "@action:button"
 msgid "Pin to Quick access"
 msgstr ""
 
-#: src/raye/qml/home/HomeCard.qml:110
+#: src/raye/qml/home/HomeCard.qml:113
 #, kde-format
 msgctxt "@action:button"
 msgid "Unpin from Quick access"
 msgstr ""
 
-#: src/raye/qml/home/HomeFileRow.qml:102
+#: src/raye/qml/home/HomeFileRow.qml:105
 #, kde-format
 msgctxt "@action:button"
 msgid "Open file location"
 msgstr ""
 
-#: src/raye/qml/home/HomeFileRow.qml:109
+#: src/raye/qml/home/HomeFileRow.qml:112
 #, kde-format
 msgctxt "@action:button"
 msgid "Add to Favorites"
 msgstr ""
 
-#: src/raye/qml/home/HomeFileRow.qml:109
+#: src/raye/qml/home/HomeFileRow.qml:112
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove from Favorites"
@@ -4189,37 +4287,37 @@ msgctxt "@action:inmenu"
 msgid "Move tab to new window"
 msgstr ""
 
-#: src/raye/titlebar/titlebar.cpp:157
+#: src/raye/titlebar/titlebar.cpp:297
 #, kde-format
 msgctxt "@action:button"
 msgid "New tab"
 msgstr ""
 
-#: src/raye/titlebar/titlebar.cpp:158
+#: src/raye/titlebar/titlebar.cpp:298
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "New tab (Ctrl+T)"
 msgstr ""
 
-#: src/raye/titlebar/titlebar.cpp:161
+#: src/raye/titlebar/titlebar.cpp:301
 #, kde-format
 msgctxt "@action:button"
 msgid "Minimize"
 msgstr ""
 
-#: src/raye/titlebar/titlebar.cpp:164
+#: src/raye/titlebar/titlebar.cpp:304
 #, kde-format
 msgctxt "@action:button"
 msgid "Maximize"
 msgstr ""
 
-#: src/raye/titlebar/titlebar.cpp:164
+#: src/raye/titlebar/titlebar.cpp:304
 #, kde-format
 msgctxt "@action:button"
 msgid "Restore down"
 msgstr ""
 
-#: src/raye/titlebar/titlebar.cpp:167
+#: src/raye/titlebar/titlebar.cpp:307
 #, kde-format
 msgctxt "@action:button"
 msgid "Close"
@@ -4831,10 +4929,10 @@ msgctxt "@info:status %1 is '3 items selected', %2 a size"
 msgid "%1  %2"
 msgstr ""
 
-#: src/views/dolphinview.cpp:2761
+#: src/views/dolphinview.cpp:2779
 msgid "No items match your search."
 msgstr ""
 
-#: src/views/dolphinview.cpp:2763 src/views/dolphinview.cpp:2785
+#: src/views/dolphinview.cpp:2781 src/views/dolphinview.cpp:2803
 msgid "This folder is empty."
 msgstr ""
