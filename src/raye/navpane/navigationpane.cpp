@@ -21,6 +21,7 @@
 #include <KFilePlacesModel>
 #include <KIconEngine>
 #include <KIconLoader>
+#include <KIconTheme>
 #include <KIO/CopyJob>
 #include <KIO/DeleteOrTrashJob>
 #include <KIO/FileUndoManager>
@@ -355,6 +356,22 @@ QRect NavigationPane::chevronRect(const QModelIndex &index) const
 void NavigationPane::drawBranches(QPainter *, const QRect &, const QModelIndex &) const
 {
     // Chevrons are drawn by drawRow, in Raye's place and size.
+}
+
+void NavigationPane::paintEvent(QPaintEvent *event)
+{
+    // Day and night are two icon sets, each with its own ink. KIconLoader
+    // keeps the one it started with: have it read the new one after a switch.
+    // Asked once per set, so a set it cannot find costs nothing more.
+    if (const QString set = QIcon::themeName(); m_iconSet != set) {
+        m_iconSet = set;
+        const KIconTheme *loaded = KIconLoader::global()->theme();
+        if (!loaded || loaded->internalName() != set) {
+            KIconTheme::reconfigure();
+            KIconLoader::global()->reconfigure(QString());
+        }
+    }
+    QTreeView::paintEvent(event);
 }
 
 void NavigationPane::drawRow(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const

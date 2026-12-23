@@ -15,10 +15,13 @@
 #include "navpane/navigationpane.h"
 
 #include <KFilePlacesModel>
+#include <KIconLoader>
+#include <KIconTheme>
 #include <KLocalizedString>
 
 #include <QAbstractItemModelTester>
 #include <QDir>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -397,6 +400,42 @@ private Q_SLOTS:
         QTest::mouseClick(pane.viewport(), Qt::LeftButton, Qt::NoModifier, pane.chevronRect(raye).center());
         QVERIFY(pane.isExpanded(raye));
         QCOMPARE(activated.count(), 1);
+    }
+
+    // Day and night are two icon sets, each with its own ink. A sidebar that is
+    // open during the switch draws the new set, not dark signs on a dark pane.
+    void theIconsFollowTheSwitchOfTheIconSet()
+    {
+        const QString icons = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/icons/");
+        for (const char *name : {"rayetestday", "rayetestnight"}) {
+            const QString folder = icons + QLatin1String(name);
+            QVERIFY(QDir().mkpath(folder + QStringLiteral("/places/16")));
+            QFile index(folder + QStringLiteral("/index.theme"));
+            QVERIFY(index.open(QIODevice::WriteOnly));
+            index.write(QByteArray("[Icon Theme]\nName=") + name + "\nInherits=hicolor\nDirectories=places/16\n\n[places/16]\nSize=16\nContext=Places\nType=Fixed\n");
+        }
+        const QString before = QIcon::themeName();
+        const auto restore = qScopeGuard([&before] {
+            QIcon::setThemeName(before);
+            KIconTheme::reconfigure();
+            KIconLoader::global()->reconfigure(QString());
+        });
+        const auto used = [] {
+            const KIconTheme *theme = KIconLoader::global()->theme();
+            return theme ? theme->internalName() : QString();
+        };
+
+        QIcon::setThemeName(QStringLiteral("rayetestday"));
+        KIconTheme::reconfigure();
+        KIconLoader::global()->reconfigure(QString());
+        NavigationPane pane(m_places, m_drives);
+        pane.resize(240, 600);
+        pane.grab();
+        QCOMPARE(used(), QStringLiteral("rayetestday"));
+
+        QIcon::setThemeName(QStringLiteral("rayetestnight"));
+        pane.grab();
+        QCOMPARE(used(), QStringLiteral("rayetestnight"));
     }
 
 private:
