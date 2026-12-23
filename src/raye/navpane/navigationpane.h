@@ -81,6 +81,8 @@ Q_SIGNALS:
 
 protected:
     void paintEvent(QPaintEvent *event) override;
+    void showEvent(QShowEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
     void drawRow(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override;
     void drawBranches(QPainter *painter, const QRect &rect, const QModelIndex &index) const override;
     void mousePressEvent(QMouseEvent *event) override;
@@ -98,6 +100,7 @@ protected:
 private:
     void init();
     void readSettings();
+    void iconSetChanged();
     void followCurrent();
     Qt::DropAction actionFor(const QModelIndex &target, const QList<QUrl> &urls, Qt::KeyboardModifiers modifiers) const;
     void activate(const QModelIndex &index);

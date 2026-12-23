@@ -436,6 +436,25 @@ private Q_SLOTS:
         QIcon::setThemeName(QStringLiteral("rayetestnight"));
         pane.grab();
         QCOMPARE(used(), QStringLiteral("rayetestnight"));
+
+        // The name of the set comes after the window has drawn its new
+        // colours: nothing else asks for a repaint then.
+        QWidget window;
+        window.resize(300, 600);
+        NavigationPane inside(m_places, m_drives, &window);
+        inside.resize(240, 600);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QTest::qWait(100);
+        QIcon::setThemeName(QStringLiteral("rayetestday"));
+        QEvent themeChange(QEvent::ThemeChange);
+        QCoreApplication::sendEvent(&window, &themeChange);
+        QTRY_COMPARE(used(), QStringLiteral("rayetestday"));
+
+        QTest::qWait(100);
+        QIcon::setThemeName(QStringLiteral("rayetestnight"));
+        Q_EMIT KIconLoader::global()->iconChanged(KIconLoader::Desktop);
+        QTRY_COMPARE(used(), QStringLiteral("rayetestnight"));
     }
 
 private:
