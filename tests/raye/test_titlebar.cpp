@@ -640,13 +640,25 @@ void RayeTitleBarTest::glassInTheWindows7Look()
     QCOMPARE(body, night ? QColor(0x22, 0x32, 0x4B) : QColor(0xA9, 0xC4, 0xE6));
     // light on the upper half; the glossy face of a button is lighter still
     QVERIFY(at(glass, 300, 2).lightness() > body.lightness());
-    QVERIFY(at(glass, 480, 2).lightness() > at(glass, 300, 2).lightness());
-    // the line of Minimize reads on its face: light by night, dark by day
-    const int line = at(glass, 485, 11).lightness();
-    const int face = at(glass, 470, 11).lightness();
-    QVERIFY2(night ? line > face + 60 : line < face - 60, qPrintable(QStringLiteral("%1 on %2").arg(line).arg(face)));
+    QVERIFY(at(glass, 505, 3).lightness() > at(glass, 300, 2).lightness());
+    // the bold white sign of Minimize on its face
+    QVERIFY(at(glass, 509, 12).lightness() > 240);
+    QVERIFY(at(glass, 499, 12).lightness() < 240);
     // the faces end above the bottom of the row
     QCOMPARE(at(glass, 558, 30), body);
+
+    // the sizes every other window has in this look, at the right end
+    {
+        TitleBar row;
+        row.setOwnTitleBar(true);
+        row.resize(600, Metrics::rowHeight);
+        row.grab(); // a hidden row lays its buttons out when it is painted
+        QCOMPARE(row.button(QStringLiteral("minimize"))->geometry(), QRect(495, 0, 29, 19));
+        QCOMPARE(row.button(QStringLiteral("maximize"))->geometry(), QRect(524, 0, 27, 19));
+        QCOMPARE(row.button(QStringLiteral("close"))->geometry(), QRect(551, 0, 49, 19));
+        row.setMaximizeAllowed(false);
+        QCOMPARE(row.button(QStringLiteral("minimize"))->geometry(), QRect(522, 0, 29, 19));
+    }
 
     // Close is red in the window in use, and is painted again when that changes
     TitleBar row;
@@ -655,7 +667,7 @@ void RayeTitleBarTest::glassInTheWindows7Look()
     row.show();
     row.activateWindow();
     QVERIFY(QTest::qWaitForWindowActive(&row));
-    QVERIFY(at(row.grab().toImage(), 560, 14).red() > at(row.grab().toImage(), 560, 14).blue() + 80);
+    QVERIFY(at(row.grab().toImage(), 558, 14).red() > at(row.grab().toImage(), 558, 14).blue() + 80);
     struct PaintCount : QObject {
         int count = 0;
         bool eventFilter(QObject *, QEvent *event) override
@@ -671,7 +683,7 @@ void RayeTitleBarTest::glassInTheWindows7Look()
     other.activateWindow();
     QVERIFY(QTest::qWaitForWindowActive(&other));
     QTRY_VERIFY(paints.count > 0);
-    QVERIFY(at(row.grab().toImage(), 560, 14).red() < at(row.grab().toImage(), 560, 14).blue() + 80);
+    QVERIFY(at(row.grab().toImage(), 558, 14).red() < at(row.grab().toImage(), 558, 14).blue() + 80);
 
     qApp->setPalette(before);
     look.deleteEntry("Look");

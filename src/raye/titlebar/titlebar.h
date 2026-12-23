@@ -105,6 +105,7 @@ protected:
     void changeEvent(QEvent *event) override;
 
 private:
+    int captionsWidth() const;
     void relayout();
     void watchWindow();
     void updateCaptionStates();
