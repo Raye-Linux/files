@@ -127,6 +127,10 @@ QList<HomeResource> recentDocuments()
             continue;
         }
         seen.insert(url);
+        // the Recycle Bin and the top of a share are places, not files
+        if (url.scheme() == QLatin1String("trash") || url.path().size() <= 1) {
+            continue;
+        }
         HomeResource r;
         r.url = url;
         for (const QLatin1String key : {QLatin1String("added"), QLatin1String("modified"), QLatin1String("visited")}) {
