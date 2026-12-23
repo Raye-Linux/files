@@ -18,7 +18,6 @@
 #include "global.h"
 #include "raye/firstrun/firstrun.h"
 #include "raye/ui/graphics.h"
-#include "raye/window/standby.h"
 #if HAVE_KUSERFEEDBACK
 #include "userfeedback/dolphinfeedbackprovider.h"
 #endif
@@ -30,7 +29,6 @@
 #include <KIO/PreviewJob>
 #include <KIconTheme>
 #include <KLocalizedString>
-#include <KSharedConfig>
 #include <KWindowSystem>
 
 #define HAVE_STYLE_MANAGER __has_include(<KStyleManager>)
@@ -46,7 +44,6 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QSessionManager>
-#include <QTimer>
 
 #if HAVE_X11
 #include <private/qtx11extras_p.h>
@@ -56,45 +53,8 @@
 #include <unistd.h>
 #endif
 #include <iostream>
-#include <memory>
 
 constexpr auto dolphinTranslationDomain{"dolphin"};
-
-namespace
-{
-void browseArchives(QList<QUrl> &urls)
-{
-    for (QUrl &url : urls) {
-        const QFileInfo info(url.toLocalFile());
-        if (url.isLocalFile() && info.isFile()) {
-            const QString mime = QMimeDatabase().mimeTypeForFile(info).name();
-            if (Raye::Archive::isBrowsableMimeType(mime) || !Raye::Archive::detectFormat(info.absoluteFilePath()).isEmpty()) {
-                url = Raye::Archive::entryUrl(info.absoluteFilePath(), QString());
-            }
-        }
-    }
-}
-
-// Raye: the next window of a Files that stayed in memory.
-void openWaitingWindow(const QStringList &args)
-{
-    KSharedConfig::openConfig()->reparseConfiguration();
-    GeneralSettings::self()->load();
-    QList<QUrl> urls = Dolphin::validateUris(args);
-    browseArchives(urls);
-    if (urls.isEmpty()) {
-        urls.append(Dolphin::homeUrl());
-    }
-    const bool splitView = GeneralSettings::splitView();
-    if (splitView && urls.size() < 2) {
-        urls.append(urls.last());
-    }
-    auto *window = new DolphinMainWindow();
-    window->openDirectories(urls, splitView);
-    window->show();
-    window->setSessionAutoSaveEnabled(GeneralSettings::rememberOpenedTabs());
-}
-}
 
 int main(int argc, char **argv)
 {
@@ -112,11 +72,6 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 #endif
-
-    // Raye: a Files that stayed in memory shows the window, much sooner.
-    if (Raye::Window::Standby::handOver(argc, argv)) {
-        return 0;
-    }
 
     /**
      * trigger initialisation of proper icon theme
@@ -219,7 +174,15 @@ int main(int argc, char **argv)
     QList<QUrl> urls = Dolphin::validateUris(args);
     // Raye: "Open" on an archive (Files is its default app) browses it.
     if (!openFiles) {
-        browseArchives(urls);
+        for (QUrl &url : urls) {
+            const QFileInfo info(url.toLocalFile());
+            if (url.isLocalFile() && info.isFile()) {
+                const QString mime = QMimeDatabase().mimeTypeForFile(info).name();
+                if (Raye::Archive::isBrowsableMimeType(mime) || !Raye::Archive::detectFormat(info.absoluteFilePath()).isEmpty()) {
+                    url = Raye::Archive::entryUrl(info.absoluteFilePath(), QString());
+                }
+            }
+        }
     }
     // We later mutate urls, so we need to store if it was empty originally
     const bool startedWithURLs = !urls.isEmpty();
@@ -335,19 +298,6 @@ int main(int argc, char **argv)
     }
 
     mainWindow->setSessionAutoSaveEnabled(GeneralSettings::rememberOpenedTabs());
-
-    // Raye: ready for the next window once this one is closed. Made after the
-    // first window, which must not wait for it. Not with remembered tabs:
-    // those come back from a new start.
-    std::unique_ptr<Raye::Window::Standby> standby;
-    QTimer::singleShot(2000, &app, [&app, &standby] {
-        standby = std::make_unique<Raye::Window::Standby>(openWaitingWindow);
-        QObject::connect(&app, &QGuiApplication::lastWindowClosed, standby.get(), [&app, &standby] {
-            if (!app.isSavingSession() && !GeneralSettings::rememberOpenedTabs()) {
-                standby->enter();
-            }
-        });
-    });
 
     if (adminWorkerInfoWanted) {
         Admin::guideUserTowardsUsingAdminWorker();
