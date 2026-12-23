@@ -81,6 +81,7 @@ private Q_SLOTS:
     void ownTitleBarReadFromConfig();
     void glassInTheWindows7Look_data();
     void glassInTheWindows7Look();
+    void captionsFollowTheChoice();
 };
 
 void RayeTitleBarTest::initTestCase()
@@ -594,6 +595,67 @@ void RayeTitleBarTest::glassInTheWindows7Look_data()
     QTest::addColumn<bool>("night");
     QTest::newRow("night") << true;
     QTest::newRow("day") << false;
+}
+
+// Settings > Title bars and borders: the side, the order and the style of the
+// caption buttons, at once in an open window, and back again.
+void RayeTitleBarTest::captionsFollowTheChoice()
+{
+    KConfigGroup kwin(KSharedConfig::openConfig(QStringLiteral("kwinrc")), QStringLiteral("org.kde.kdecoration2"));
+    KConfigGroup frame(KSharedConfig::openConfig(QStringLiteral("rayerc")), QStringLiteral("Windeco"));
+    const auto grabbed = [](TitleBar &row) {
+        row.setOwnTitleBar(true);
+        row.resize(600, Metrics::rowHeight);
+        return row.grab().toImage();
+    };
+    TitleBar usual;
+    const QImage before = grabbed(usual);
+    QCOMPARE(usual.button(QStringLiteral("close"))->geometry().right(), 599);
+
+    kwin.writeEntry("ButtonsOnLeft", "XIA");
+    kwin.writeEntry("ButtonsOnRight", "");
+    TitleBar left;
+    grabbed(left);
+    QCOMPARE(left.button(QStringLiteral("close"))->x(), 0);
+    QCOMPARE(left.button(QStringLiteral("minimize"))->x(), Metrics::captionWidth);
+    QCOMPARE(left.button(QStringLiteral("maximize"))->x(), 2 * Metrics::captionWidth);
+    // the tabs and the "+" start after them
+    QVERIFY(left.button(QStringLiteral("newtab"))->x() > 3 * Metrics::captionWidth);
+
+    frame.writeEntry("ButtonStyle", "dots");
+    TitleBar dots;
+    grabbed(dots);
+    QCOMPARE(dots.button(QStringLiteral("close"))->x(), 6);
+    QCOMPARE(dots.button(QStringLiteral("close"))->width(), 24);
+    frame.writeEntry("ButtonStyle", "round");
+    kwin.writeEntry("ButtonsOnLeft", "");
+    kwin.writeEntry("ButtonsOnRight", "IAX");
+    TitleBar round;
+    const QImage discs = grabbed(round);
+    QCOMPARE(round.button(QStringLiteral("close"))->width(), 34);
+    QCOMPARE(round.button(QStringLiteral("close"))->geometry().right(), 593);
+    QVERIFY(discs != before);
+
+    // sizes, the wide Close and its colour, and a button that is not shown
+    frame.writeEntry("ButtonStyle", "glass");
+    frame.writeEntry("ButtonWidth", 40);
+    frame.writeEntry("ButtonHeight", 26);
+    frame.writeEntry("SignSize", 14);
+    frame.writeEntry("WideClose", "yes");
+    frame.writeEntry("CloseColor", "#2060ff");
+    kwin.writeEntry("ButtonsOnRight", "AX");
+    TitleBar sized;
+    const QImage chosen = grabbed(sized);
+    QCOMPARE(sized.button(QStringLiteral("close"))->width(), 73);
+    QCOMPARE(sized.button(QStringLiteral("maximize"))->geometry().right(), 599 - 73);
+    QVERIFY(sized.button(QStringLiteral("minimize"))->isHidden());
+    QVERIFY(!sized.button(QStringLiteral("maximize"))->isHidden());
+    QVERIFY(chosen != before);
+
+    kwin.deleteGroup();
+    frame.deleteGroup();
+    TitleBar again;
+    QCOMPARE(grabbed(again), before);
 }
 
 // The Windows 7 look paints the row as blue glass with glossy caption

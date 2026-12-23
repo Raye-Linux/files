@@ -10,6 +10,7 @@
 
 #include <KConfigWatcher>
 
+#include <QList>
 #include <QPointer>
 #include <QWidget>
 
@@ -105,11 +106,17 @@ protected:
     void changeEvent(QEvent *event) override;
 
 private:
-    int captionsWidth() const;
     void relayout();
     void watchWindow();
     void updateCaptionStates();
     void readLook();
+    // which side the caption buttons are on, their order and their style
+    // (Settings > Personalization > Title bars and borders), as the window
+    // decoration of the other programs has them
+    void readCaptions();
+    // the room of the shown caption buttons, with their margin
+    int captionsWidth() const;
+    int captionsMargin() const;
 
     QPointer<QTabBar> m_tabs;
     QAbstractButton *m_newTab;
@@ -123,6 +130,11 @@ private:
     bool m_own = true;
     bool m_maximizeAllowed = true;
     bool m_glass = false;
+    // the three caption buttons, left to right
+    QList<QAbstractButton *> m_captions;
+    bool m_captionsLeft = false;
+    KConfigWatcher::Ptr m_kwinWatcher;
+    KConfigWatcher::Ptr m_rayeWatcher;
     KConfigWatcher::Ptr m_lookWatcher;
     QString m_caption;
 };

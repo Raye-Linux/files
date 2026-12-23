@@ -67,12 +67,21 @@ qreal hairline(qreal scale)
     return std::max<qreal>(1.0, std::floor(scale)) / std::max<qreal>(scale, 0.1);
 }
 
-void paintButton(QPainter *painter, const QRectF &button, bool close, bool hovered, bool pressed, bool windowActive)
+void paintButton(QPainter *painter, const QRectF &button, bool close, bool hovered, bool pressed, bool windowActive, const QColor &closeColor)
 {
     // the face: a light upper half and a deeper lower half, as a glossy key.
     // Under the pointer it lights up from below, blue, or orange on Close
     Face face;
-    if (close && pressed) {
+    if (close && closeColor.isValid() && (pressed || hovered || windowActive)) {
+        const QColor base(pressed ? closeColor.darker(135) : hovered ? closeColor.lighter(115) : closeColor);
+        const auto lit = [&base](qreal share) {
+            const auto channel = [share](int value) {
+                return qRound(value + (255 - value) * share);
+            };
+            return QColor(channel(base.red()), channel(base.green()), channel(base.blue()));
+        };
+        face = {lit(0.55), lit(0.25), base, lit(0.30)};
+    } else if (close && pressed) {
         face = {QColor(0xC9, 0x8E, 0x80), QColor(0xA6, 0x48, 0x38), QColor(0x7C, 0x19, 0x0A), QColor(0xC0, 0x62, 0x3A)};
     } else if (close && hovered) {
         face = {QColor(0xFA, 0xC3, 0xB4), QColor(0xEB, 0x7A, 0x62), QColor(0xD4, 0x3C, 0x1C), QColor(0xFF, 0xB0, 0x68)};
@@ -117,28 +126,28 @@ void paintButtonLines(QPainter *painter, const QRectF &row, const QList<qreal> &
     painter->restore();
 }
 
-QPainterPath signShape(Sign sign, const QRectF &button, qreal scale)
+QPainterPath signShape(Sign sign, const QRectF &button, qreal scale, qreal unit)
 {
     const qreal grid = std::max<qreal>(scale, 0.1);
     const auto snap = [grid](qreal value) {
         return std::round(value * grid) / grid;
     };
-    const qreal width = snap(11);
-    const qreal height = snap(9);
-    const qreal bold = snap(2);
+    const qreal width = snap(11 * unit);
+    const qreal height = snap(9 * unit);
+    const qreal bold = snap(2 * unit);
     const QRectF box(snap(button.center().x() - width / 2), snap(button.center().y() - height / 2), width, height);
 
     QPainterPath shape;
     switch (sign) {
     case Sign::Minimize:
-        shape.addRect(QRectF(box.left(), box.bottom() - snap(3), box.width(), snap(3)));
+        shape.addRect(QRectF(box.left(), box.bottom() - snap(3 * unit), box.width(), snap(3 * unit)));
         break;
     case Sign::Maximize:
         shape = ring(box, bold);
         break;
     case Sign::Restore: {
         // a window with a second one behind it, up and right
-        const qreal step = snap(3);
+        const qreal step = snap(3 * unit);
         const QRectF front(box.left(), box.top() + step, box.width() - step, box.height() - step);
         const QRectF back(box.left() + step, box.top(), box.width() - step, box.height() - step);
         QPainterPath cover;
@@ -153,7 +162,7 @@ QPainterPath signShape(Sign sign, const QRectF &button, qreal scale)
         cross.moveTo(box.topRight());
         cross.lineTo(box.bottomLeft());
         QPainterPathStroker stroker;
-        stroker.setWidth(2.6);
+        stroker.setWidth(2.6 * unit);
         stroker.setCapStyle(Qt::FlatCap);
         shape = stroker.createStroke(cross).simplified();
         break;

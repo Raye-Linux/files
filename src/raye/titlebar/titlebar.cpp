@@ -93,6 +93,24 @@ public:
         Maximize,
         Close,
     };
+    // [Windeco] ButtonStyle of rayerc, drawn like the decoration of the other windows
+    enum Style {
+        Wide,
+        Round,
+        Dots,
+        Glass,
+    };
+    // the choices of [Windeco]; 0 is the style's own size
+    struct Look {
+        Style style = Wide;
+        int width = 0;
+        // of the disc, the dot or the glass face
+        int height = 0;
+        int sign = 0;
+        bool wideClose = false;
+        QColor close;
+        bool operator==(const Look &) const = default;
+    };
 
     RowButton(Kind kind, QWidget *parent)
         : QAbstractButton(parent)
@@ -106,7 +124,7 @@ public:
         if (kind == NewTab) {
             setFixedSize(Metrics::newTabSize, Metrics::newTabSize);
         } else {
-            setFixedSize(captionSize(false));
+            setFixedSize(captionSize());
         }
         updateTexts();
     }
@@ -120,25 +138,59 @@ public:
         }
     }
 
-    // the Windows 7 look's glossy face, for the caption buttons: `row` is the
-    // room of all of them in the title row
-    void setGlass(bool glass, const QRect &row)
+    void setLook(const Look &look)
     {
-        if (m_glass != glass || m_glassRow != row) {
-            m_glass = glass;
-            m_glassRow = row;
+        if (m_look != look) {
+            m_look = look;
             update();
         }
     }
 
-    // the size of a caption button in this look
-    QSize captionSize(bool glass) const
+    // round buttons and dots do not touch each other
+    bool loose() const
     {
-        if (!glass) {
-            return QSize(Metrics::captionWidth, Metrics::rowHeight);
+        return m_look.style == Round || m_look.style == Dots;
+    }
+
+    // the room of all the glass buttons in the title row, and whether this
+    // is the first of them
+    void setGlassRow(const QRect &row, bool first)
+    {
+        if (m_glassRow != row || m_first != first) {
+            m_glassRow = row;
+            m_first = first;
+            update();
         }
-        const int width = m_kind == Close ? CaptionGlass::closeWidth : m_kind == Minimize ? CaptionGlass::minimizeWidth : CaptionGlass::maximizeWidth;
-        return QSize(width, CaptionGlass::buttonHeight);
+    }
+
+    int glassHeight() const
+    {
+        return m_look.height > 0 ? m_look.height : CaptionGlass::buttonHeight;
+    }
+
+    // the disc of a round button or a dot
+    int disc() const
+    {
+        const int own = m_look.style == Dots ? 14 : 26;
+        const int wanted = m_look.height > 0 ? m_look.height : own;
+        return m_look.width > 0 ? qMin(wanted, m_look.width - 2) : wanted;
+    }
+
+    // the same sizes as the decoration (rayedecorationmetrics of raye-theme)
+    QSize captionSize() const
+    {
+        if (loose()) {
+            const int own = m_look.style == Dots ? 24 - 14 : 34 - 26;
+            return QSize(m_look.width > 0 ? m_look.width : own + disc(), Metrics::rowHeight);
+        }
+        if (m_look.style == Glass) {
+            const int other = m_look.width > 0 ? m_look.width : CaptionGlass::maximizeWidth;
+            const int close = m_look.wideClose ? qRound(qreal(other) * CaptionGlass::closeWidth / CaptionGlass::maximizeWidth) : other;
+            const int minimize = other + CaptionGlass::minimizeWidth - CaptionGlass::maximizeWidth;
+            return QSize(m_kind == Close ? close : m_kind == Minimize ? minimize : other, glassHeight());
+        }
+        const int width = m_look.width > 0 ? m_look.width : Metrics::captionWidth;
+        return QSize(m_kind == Close && m_look.wideClose ? qRound(width * 1.5) : width, Metrics::rowHeight);
     }
 
 protected:
@@ -165,14 +217,18 @@ protected:
         const bool hovered = underMouse() && isEnabled();
         const bool pressed = isDown();
 
-        if (m_glass && m_kind != NewTab) {
+        if (loose() && m_kind != NewTab) {
+            paintDisc(t, hovered, pressed);
+            return;
+        }
+        if (m_look.style == Glass && m_kind != NewTab) {
             paintGlass(hovered, pressed);
             return;
         }
 
         QColor fill(Qt::transparent);
         if (m_kind == Close && (hovered || pressed)) {
-            fill = t.color(pressed ? TokenSet::captionClosePressed : TokenSet::captionClose);
+            fill = closeFill(t, pressed);
         } else if (pressed) {
             fill = t.color(TokenSet::fillSubtlePressed);
         } else if (hovered) {
@@ -198,7 +254,7 @@ protected:
         if (!isEnabled()) {
             ink = t.color(TokenSet::textDisabled);
         } else if (m_kind == Close && (hovered || pressed)) {
-            ink = Qt::white;
+            ink = inkOnClose();
         } else if (m_kind != NewTab && window() && !window()->isActiveWindow()) {
             ink = t.color(TokenSet::textSecondary);
         }
@@ -223,14 +279,14 @@ private:
         p.translate(-x(), 0);
         p.setRenderHint(QPainter::Antialiasing);
         p.setClipPath(CaptionGlass::buttonsShape(row));
-        CaptionGlass::paintButton(&p, face, m_kind == Close, hovered, pressed, active);
+        CaptionGlass::paintButton(&p, face, m_kind == Close, hovered, pressed, active, m_look.close);
         p.setClipping(false);
-        CaptionGlass::paintButtonLines(&p, row, m_kind == Minimize ? QList<qreal>{} : QList<qreal>{face.left()}, Tokens::current().night(), active, scale);
+        CaptionGlass::paintButtonLines(&p, row, m_first ? QList<qreal>{} : QList<qreal>{face.left()}, Tokens::current().night(), active, scale);
         using CaptionGlass::Sign;
         const Sign sign = m_kind == Minimize ? Sign::Minimize : m_kind == Close ? Sign::Close : m_maximized ? Sign::Restore : Sign::Maximize;
-        QColor ink(Qt::white);
+        QColor ink(m_kind == Close && active ? inkOnClose() : QColor(Qt::white));
         ink.setAlphaF(isEnabled() ? 1 : 0.45);
-        CaptionGlass::paintSign(&p, CaptionGlass::signShape(sign, face, scale), ink, scale);
+        CaptionGlass::paintSign(&p, CaptionGlass::signShape(sign, face, scale, m_look.sign > 0 ? qreal(m_look.sign) / Metrics::captionGlyph : 1), ink, scale);
     }
 
     void updateTexts()
@@ -257,6 +313,58 @@ private:
         }
     }
 
+    QColor closeFill(const TokenSet &t, bool pressed) const
+    {
+        if (m_look.close.isValid()) {
+            return pressed ? m_look.close.darker(120) : m_look.close;
+        }
+        return t.color(pressed ? TokenSet::captionClosePressed : TokenSet::captionClose);
+    }
+
+    // white on the red of Close, dark on a light chosen colour
+    QColor inkOnClose() const
+    {
+        return m_look.close.isValid() && qGray(m_look.close.rgb()) > 160 ? QColor(0x1A, 0x10, 0x28) : QColor(Qt::white);
+    }
+
+    // a round button, or a coloured dot whose sign shows under the pointer
+    void paintDisc(const TokenSet &t, bool hovered, bool pressed)
+    {
+        const bool dot = m_look.style == Dots;
+        const bool active = !window() || window()->isActiveWindow();
+        QColor fill;
+        QColor ink = t.color(active ? TokenSet::textPrimary : TokenSet::textSecondary);
+        if (dot) {
+            fill = !active ? (t.night() ? QColor(0x5C, 0x59, 0x66) : QColor(0xC4, 0xC1, 0xCC))
+                : m_kind == Close    ? (m_look.close.isValid() ? m_look.close : QColor(0xE5, 0x48, 0x4D))
+                : m_kind == Minimize ? QColor(0xE8, 0xA3, 0x17)
+                                     : QColor(0x3D, 0xA8, 0x6B);
+            fill = pressed ? fill.darker(125) : fill;
+            ink = !active ? QColor(Qt::white) : m_kind == Close && m_look.close.isValid() ? inkOnClose() : QColor(0x14, 0x0C, 0x1E);
+        } else if (m_kind == Close && (hovered || pressed)) {
+            fill = closeFill(t, pressed);
+            ink = inkOnClose();
+        } else {
+            fill = t.night() ? QColor(Qt::white) : QColor(0x1A, 0x10, 0x28);
+            fill.setAlphaF(pressed ? 0.20 : hovered ? 0.15 : 0.08);
+        }
+        const qreal size = disc();
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(fill);
+        p.drawEllipse(QRectF((width() - size) / 2, (height() - size) / 2, size, size));
+        if (dot) {
+            if (!hovered && !pressed) {
+                return;
+            }
+            p.translate(width() / 2.0, height() / 2.0);
+            p.scale(0.7, 0.7);
+            p.translate(-width() / 2.0, -height() / 2.0);
+        }
+        drawGlyph(&p, ink, height());
+    }
+
     // The glyphs of the Raye decoration: 10 px monoline, 1 px strokes on the
     // pixel grid; "+" is 12 px.
     // Centred in the top `room` pixels of the button.
@@ -265,7 +373,7 @@ private:
         const qreal dpr = devicePixelRatioF();
         const qreal stroke = qMax<qreal>(1.0, qRound(dpr)) / qMax<qreal>(dpr, 0.1);
         const qreal half = stroke / 2;
-        const qreal g = m_kind == NewTab ? 12 : Metrics::captionGlyph;
+        const qreal g = m_kind == NewTab ? 12 : m_look.sign > 0 ? m_look.sign : Metrics::captionGlyph;
         auto snap = [dpr](qreal v) {
             return std::round(v * dpr) / dpr;
         };
@@ -296,16 +404,17 @@ private:
             const qreal radius = 1.5;
             if (m_maximized) {
                 // restore: a square with a second one behind it, up and right
-                const QRectF front(glyph.left() + half, glyph.top() + 2 + half, 8 - stroke, 8 - stroke);
+                const qreal step = snap(g / 5);
+                const QRectF front(glyph.left() + half, glyph.top() + step + half, g - step - stroke, g - step - stroke);
                 p->drawRoundedRect(front, radius, radius);
                 QPainterPath back;
-                back.moveTo(glyph.left() + 2 + half, glyph.top() + 2);
-                back.lineTo(glyph.left() + 2 + half, glyph.top() + half + radius);
-                back.arcTo(QRectF(glyph.left() + 2 + half, glyph.top() + half, 2 * radius, 2 * radius), 180, -90);
+                back.moveTo(glyph.left() + step + half, glyph.top() + step);
+                back.lineTo(glyph.left() + step + half, glyph.top() + half + radius);
+                back.arcTo(QRectF(glyph.left() + step + half, glyph.top() + half, 2 * radius, 2 * radius), 180, -90);
                 back.lineTo(glyph.right() - half - radius, glyph.top() + half);
                 back.arcTo(QRectF(glyph.right() - half - 2 * radius, glyph.top() + half, 2 * radius, 2 * radius), 90, -90);
-                back.lineTo(glyph.right() - half, glyph.bottom() - 2 - half);
-                back.lineTo(glyph.right() - 2, glyph.bottom() - 2 - half);
+                back.lineTo(glyph.right() - half, glyph.bottom() - step - half);
+                back.lineTo(glyph.right() - step, glyph.bottom() - step - half);
                 p->drawPath(back);
             } else {
                 p->drawRoundedRect(glyph.adjusted(half, half, -half, -half), radius, radius);
@@ -332,7 +441,8 @@ private:
     Kind m_kind;
     Ui::ColorFade m_fill;
     bool m_maximized = false;
-    bool m_glass = false;
+    Look m_look;
+    bool m_first = false;
     QRect m_glassRow;
 };
 }
@@ -379,8 +489,69 @@ TitleBar::TitleBar(QWidget *parent)
             readLook();
         }
     });
+    m_captions = {m_minimize, m_maximize, m_close};
+    m_kwinWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("kwinrc")));
+    m_rayeWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("rayerc")));
+    connect(m_kwinWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("org.kde.kdecoration2")) {
+            readCaptions();
+        }
+    });
+    connect(m_rayeWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("Windeco")) {
+            readCaptions();
+        }
+    });
     readLook();
     setOwnTitleBar(readOwnTitleBar());
+    readCaptions();
+}
+
+void TitleBar::readCaptions()
+{
+    const KConfigGroup kwin = m_kwinWatcher->config()->group(QStringLiteral("org.kde.kdecoration2"));
+    const QString left = kwin.readEntry("ButtonsOnLeft", QString());
+    const QString letters = left + kwin.readEntry("ButtonsOnRight", QStringLiteral("IAX"));
+    QList<QAbstractButton *> captions;
+    for (const QChar letter : letters) {
+        QAbstractButton *b = letter == QLatin1Char('I') ? m_minimize : letter == QLatin1Char('A') ? m_maximize : letter == QLatin1Char('X') ? m_close : nullptr;
+        if (b && !captions.contains(b)) {
+            captions.append(b);
+        }
+    }
+    // a window can always be closed with the mouse
+    if (!captions.contains(m_close)) {
+        captions.append(m_close);
+    }
+    const KConfigGroup frame = m_rayeWatcher->config()->group(QStringLiteral("Windeco"));
+    const QString name = frame.readEntry("ButtonStyle", QString());
+    const auto size = [&frame](const char *key, int largest) {
+        return qBound(0, frame.readEntry(key, 0), largest);
+    };
+    RowButton::Look look;
+    look.style = name == QLatin1String("round") ? RowButton::Round
+        : name == QLatin1String("dots")         ? RowButton::Dots
+        : name == QLatin1String("glass") || (m_glass && name != QLatin1String("wide")) ? RowButton::Glass
+                                                                                        : RowButton::Wide;
+    look.width = size("ButtonWidth", 80);
+    look.height = size("ButtonHeight", Metrics::rowHeight - 2);
+    look.sign = size("SignSize", 20);
+    look.wideClose = frame.readEntry("WideClose", QString()) == QLatin1String("yes")
+        || (look.style == RowButton::Glass && frame.readEntry("WideClose", QString()) != QLatin1String("no"));
+    const QString color = frame.readEntry("CloseColor", QString());
+    if (color.size() == 7 && color.startsWith(QLatin1Char('#'))) {
+        look.close = QColor::fromString(color);
+    }
+    for (QAbstractButton *b : std::as_const(captions)) {
+        static_cast<RowButton *>(b)->setLook(look);
+    }
+    m_captions = captions;
+    for (QAbstractButton *b : {m_minimize, m_maximize}) {
+        b->setVisible(m_own && captions.contains(b) && (b != m_maximize || m_maximizeAllowed));
+    }
+    m_captionsLeft = left.contains(QLatin1Char('X'));
+    relayout();
+    update();
 }
 
 void TitleBar::readLook()
@@ -391,8 +562,7 @@ void TitleBar::readLook()
     }
     m_glass = glass;
     updateGeometry();
-    relayout();
-    update();
+    readCaptions();
 }
 
 TitleBar::~TitleBar() = default;
@@ -443,8 +613,8 @@ bool TitleBar::decorationHidesTitleBar(const QString &windowClass)
 void TitleBar::setOwnTitleBar(bool own)
 {
     m_own = own;
-    m_minimize->setVisible(own);
-    m_maximize->setVisible(own && m_maximizeAllowed);
+    m_minimize->setVisible(own && m_captions.contains(m_minimize));
+    m_maximize->setVisible(own && m_maximizeAllowed && m_captions.contains(m_maximize));
     m_close->setVisible(own);
     if (!own) {
         m_snapTimer->stop();
@@ -464,7 +634,7 @@ void TitleBar::setCaption(const QString &text)
 void TitleBar::setMaximizeAllowed(bool allowed)
 {
     m_maximizeAllowed = allowed;
-    m_maximize->setVisible(m_own && allowed);
+    m_maximize->setVisible(m_own && allowed && m_captions.contains(m_maximize));
     relayout();
 }
 
@@ -547,34 +717,42 @@ int TitleBar::captionsWidth() const
     if (!m_own) {
         return 0;
     }
-    int width = 0;
-    for (QAbstractButton *b : {m_minimize, m_maximize, m_close}) {
+    int width = captionsMargin();
+    for (const QAbstractButton *b : m_captions) {
         if (b != m_maximize || m_maximizeAllowed) {
-            width += static_cast<RowButton *>(b)->captionSize(m_glass).width();
+            width += static_cast<const RowButton *>(b)->captionSize().width();
         }
     }
     return width;
+}
+
+// round buttons and dots stand clear of the side of the window
+int TitleBar::captionsMargin() const
+{
+    return static_cast<const RowButton *>(m_close)->loose() ? 6 : 0;
 }
 
 void TitleBar::relayout()
 {
     const int captions = captionsWidth();
     if (m_own) {
-        int x = width() - captions;
-        for (QAbstractButton *b : {m_minimize, m_maximize, m_close}) {
+        int x = m_captionsLeft ? captionsMargin() : width() - captions;
+        const QRect row(x, 0, captions - captionsMargin(), static_cast<RowButton *>(m_close)->glassHeight());
+        for (QAbstractButton *b : std::as_const(m_captions)) {
             if (b == m_maximize && !m_maximizeAllowed) {
                 continue;
             }
             auto *button = static_cast<RowButton *>(b);
-            button->setGlass(m_glass, QRect(width() - captions, 0, captions, CaptionGlass::buttonHeight));
-            button->setFixedSize(button->captionSize(m_glass));
+            button->setGlassRow(row, x == row.left());
+            button->setFixedSize(button->captionSize());
             button->move(x, 0);
             x += button->width();
         }
     }
+    const int before = m_captionsLeft ? captions : 0;
 
     const int tabsTop = Metrics::rowHeight - Metrics::tabHeight;
-    int x = Metrics::leftMargin;
+    int x = before + Metrics::leftMargin;
     const int room = qMax(0, width() - Metrics::leftMargin - Metrics::newTabGap - Metrics::newTabSize - Metrics::minDragSpace - captions);
     if (m_tabs) {
         if (auto *raye = qobject_cast<TabBar *>(m_tabs)) {
@@ -649,8 +827,9 @@ void TitleBar::paintEvent(QPaintEvent *event)
         p.fillRect(event->rect(), Tokens::current().color(TokenSet::bgBase));
     }
     if (!m_caption.isEmpty()) {
-        const int right = captionsWidth();
-        const QRect room(Metrics::leftMargin + 4, 0, width() - Metrics::leftMargin - 4 - right, Metrics::rowHeight);
+        const int captions = captionsWidth();
+        const int left = Metrics::leftMargin + 4 + (m_captionsLeft ? captions : 0);
+        const QRect room(left, 0, width() - Metrics::leftMargin - 4 - captions, Metrics::rowHeight);
         p.setPen(Tokens::current().color(isActiveWindow() ? TokenSet::textPrimary : TokenSet::textSecondary));
         p.drawText(room, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine, p.fontMetrics().elidedText(m_caption, Qt::ElideRight, room.width()));
     }
