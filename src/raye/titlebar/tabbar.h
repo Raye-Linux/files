@@ -63,6 +63,20 @@ public:
         return m_hoverIndex;
     }
 
+    // The tabs stand on the strong blue row of the retro look: those not
+    // chosen are written in white.
+    void setOnBlue(bool blue)
+    {
+        if (m_onBlue != blue) {
+            m_onBlue = blue;
+            update();
+        }
+    }
+    bool onBlue() const
+    {
+        return m_onBlue;
+    }
+
     // Closes a tab the way the close button does: it shrinks out, then
     // tabCloseRequested() is emitted.
     void requestClose(int index);
@@ -123,6 +137,7 @@ private:
     QList<TabState> m_states;
     quint64 m_nextId = 1;
     int m_available = -1;
+    bool m_onBlue = false;
     int m_hoverIndex = -1;
     int m_dropIndex = -1;
     int m_dragIndex = -1;

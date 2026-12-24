@@ -722,6 +722,25 @@ void RayeTitleBarTest::glassInTheWindows7Look()
         QCOMPARE(row.button(QStringLiteral("minimize"))->geometry(), QRect(522, 0, 29, 19));
     }
 
+    // the retro look: strong blue behind three square buttons, away from the side
+    setLook(QStringLiteral("retro"));
+    {
+        TitleBar row;
+        row.setOwnTitleBar(true);
+        row.resize(600, Metrics::rowHeight);
+        const QImage retro = row.grab().toImage();
+        const QColor blue = at(retro, 300, 15);
+        QVERIFY(blue.blue() > blue.red() + 20);
+        QVERIFY(blue != body);
+        QCOMPARE(row.button(QStringLiteral("minimize"))->width(), 23);
+        QCOMPARE(row.button(QStringLiteral("close"))->geometry(), QRect(571, 0, 23, Metrics::rowHeight));
+        // the row shows between the side and Close
+        QCOMPARE(at(retro, 597, 15), blue);
+        const QColor close = at(retro, 576, Metrics::rowHeight / 2);
+        QVERIFY(close.red() > close.blue());
+    }
+    setLook(QStringLiteral("windows7"));
+
     // Close is red in the window in use, and is painted again when that changes
     TitleBar row;
     row.setOwnTitleBar(true);

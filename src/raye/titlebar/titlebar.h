@@ -130,6 +130,7 @@ private:
     bool m_own = true;
     bool m_maximizeAllowed = true;
     bool m_glass = false;
+    bool m_retro = false;
     // the three caption buttons, left to right
     QList<QAbstractButton *> m_captions;
     bool m_captionsLeft = false;

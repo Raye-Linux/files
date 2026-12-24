@@ -7,6 +7,7 @@
 #include "titlebar.h"
 
 #include "captionglass.h"
+#include "captionretro.h"
 #include "tabbar.h"
 #include "tabwidth.h"
 
@@ -67,6 +68,11 @@ bool isGlassLook(const QString &look)
     return v == QLatin1String("windows7") || v == QLatin1String("7") || v == QLatin1String("win7");
 }
 
+bool isRetroLook(const QString &look)
+{
+    return look.trimmed().compare(QLatin1String("retro"), Qt::CaseInsensitive) == 0;
+}
+
 QColor light(qreal alpha)
 {
     return QColor::fromRgbF(1, 1, 1, alpha);
@@ -99,6 +105,7 @@ public:
         Round,
         Dots,
         Glass,
+        Retro,
     };
     // the choices of [Windeco]; 0 is the style's own size
     struct Look {
@@ -146,10 +153,19 @@ public:
         }
     }
 
-    // round buttons and dots do not touch each other
+    // round buttons, dots and square keys do not touch each other
     bool loose() const
     {
-        return m_look.style == Round || m_look.style == Dots;
+        return m_look.style == Round || m_look.style == Dots || m_look.style == Retro;
+    }
+
+    // the title row under the button is strong blue: light signs
+    void setOnBlue(bool blue)
+    {
+        if (m_onBlue != blue) {
+            m_onBlue = blue;
+            update();
+        }
     }
 
     // the room of all the glass buttons in the title row, and whether this
@@ -179,6 +195,11 @@ public:
     // the same sizes as the decoration (rayedecorationmetrics of raye-theme)
     QSize captionSize() const
     {
+        if (m_look.style == Retro) {
+            const int other = m_look.width > 0 ? m_look.width : CaptionRetro::buttonSize;
+            const int own = m_kind == Close && m_look.wideClose ? qRound(other * 1.5) : other;
+            return QSize(own + CaptionRetro::buttonsSpacing, Metrics::rowHeight);
+        }
         if (loose()) {
             const int own = m_look.style == Dots ? 24 - 14 : 34 - 26;
             return QSize(m_look.width > 0 ? m_look.width : own + disc(), Metrics::rowHeight);
@@ -217,6 +238,10 @@ protected:
         const bool hovered = underMouse() && isEnabled();
         const bool pressed = isDown();
 
+        if (m_look.style == Retro && m_kind != NewTab) {
+            paintRetro(hovered, pressed);
+            return;
+        }
         if (loose() && m_kind != NewTab) {
             paintDisc(t, hovered, pressed);
             return;
@@ -230,9 +255,9 @@ protected:
         if (m_kind == Close && (hovered || pressed)) {
             fill = closeFill(t, pressed);
         } else if (pressed) {
-            fill = t.color(TokenSet::fillSubtlePressed);
+            fill = m_onBlue ? light(0.12) : t.color(TokenSet::fillSubtlePressed);
         } else if (hovered) {
-            fill = t.color(TokenSet::fillSubtleHover);
+            fill = m_onBlue ? light(0.20) : t.color(TokenSet::fillSubtleHover);
         }
         if (m_fill.target() != fill) {
             // The close red comes in at once, like the decoration's.
@@ -251,7 +276,9 @@ protected:
         }
 
         QColor ink = t.color(TokenSet::textPrimary);
-        if (!isEnabled()) {
+        if (m_onBlue) {
+            ink = light(isEnabled() ? 1 : 0.45);
+        } else if (!isEnabled()) {
             ink = t.color(TokenSet::textDisabled);
         } else if (m_kind == Close && (hovered || pressed)) {
             ink = inkOnClose();
@@ -287,6 +314,17 @@ private:
         QColor ink(m_kind == Close && active ? inkOnClose() : QColor(Qt::white));
         ink.setAlphaF(isEnabled() ? 1 : 0.45);
         CaptionGlass::paintSign(&p, CaptionGlass::signShape(sign, face, scale, m_look.sign > 0 ? qreal(m_look.sign) / Metrics::captionGlyph : 1), ink, scale);
+    }
+
+    void paintRetro(bool hovered, bool pressed)
+    {
+        const int size = m_look.height > 0 ? m_look.height : CaptionRetro::buttonSize;
+        const QRectF face(CaptionRetro::buttonsSpacing / 2.0, (height() - size) / 2, width() - CaptionRetro::buttonsSpacing, size);
+        const bool active = !window() || window()->isActiveWindow();
+        QPainter p(this);
+        CaptionRetro::paintButton(&p, face, m_kind == Close, hovered, pressed, active, isEnabled(), Tokens::current().night(), m_look.close);
+        p.setRenderHint(QPainter::Antialiasing);
+        drawGlyph(&p, m_kind == Close ? inkOnClose() : QColor(Qt::white), height());
     }
 
     void updateTexts()
@@ -443,6 +481,7 @@ private:
     bool m_maximized = false;
     Look m_look;
     bool m_first = false;
+    bool m_onBlue = false;
     QRect m_glassRow;
 };
 }
@@ -532,6 +571,7 @@ void TitleBar::readCaptions()
     look.style = name == QLatin1String("round") ? RowButton::Round
         : name == QLatin1String("dots")         ? RowButton::Dots
         : name == QLatin1String("glass") || (m_glass && name != QLatin1String("wide")) ? RowButton::Glass
+        : m_retro && name != QLatin1String("wide")                                      ? RowButton::Retro
                                                                                         : RowButton::Wide;
     look.width = size("ButtonWidth", 80);
     look.height = size("ButtonHeight", Metrics::rowHeight - 2);
@@ -556,11 +596,14 @@ void TitleBar::readCaptions()
 
 void TitleBar::readLook()
 {
-    const bool glass = isGlassLook(m_lookWatcher->config()->group(QStringLiteral("Appearance")).readEntry("Look", QString()));
-    if (glass == m_glass) {
+    const QString look = m_lookWatcher->config()->group(QStringLiteral("Appearance")).readEntry("Look", QString());
+    const bool glass = isGlassLook(look);
+    const bool retro = isRetroLook(look);
+    if (glass == m_glass && retro == m_retro) {
         return;
     }
     m_glass = glass;
+    m_retro = retro;
     updateGeometry();
     readCaptions();
 }
@@ -734,6 +777,14 @@ int TitleBar::captionsMargin() const
 
 void TitleBar::relayout()
 {
+    const bool blue = m_retro && m_own;
+    static_cast<RowButton *>(m_newTab)->setOnBlue(blue);
+    for (QAbstractButton *b : {m_minimize, m_maximize, m_close}) {
+        static_cast<RowButton *>(b)->setOnBlue(blue);
+    }
+    if (auto *raye = qobject_cast<TabBar *>(m_tabs)) {
+        raye->setOnBlue(blue);
+    }
     const int captions = captionsWidth();
     if (m_own) {
         int x = m_captionsLeft ? captionsMargin() : width() - captions;
@@ -823,6 +874,8 @@ void TitleBar::paintEvent(QPaintEvent *event)
     QPainter p(this);
     if (m_glass && m_own) {
         paintGlassRow(&p, rect(), Tokens::current().night());
+    } else if (m_retro && m_own) {
+        CaptionRetro::paintRow(&p, rect(), Tokens::current().night(), isActiveWindow());
     } else {
         p.fillRect(event->rect(), Tokens::current().color(TokenSet::bgBase));
     }
@@ -830,7 +883,7 @@ void TitleBar::paintEvent(QPaintEvent *event)
         const int captions = captionsWidth();
         const int left = Metrics::leftMargin + 4 + (m_captionsLeft ? captions : 0);
         const QRect room(left, 0, width() - Metrics::leftMargin - 4 - captions, Metrics::rowHeight);
-        p.setPen(Tokens::current().color(isActiveWindow() ? TokenSet::textPrimary : TokenSet::textSecondary));
+        p.setPen(m_retro && m_own ? light(isActiveWindow() ? 1 : 0.85) : Tokens::current().color(isActiveWindow() ? TokenSet::textPrimary : TokenSet::textSecondary));
         p.drawText(room, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine, p.fontMetrics().elidedText(m_caption, Qt::ElideRight, room.width()));
     }
 }

@@ -290,7 +290,7 @@ private:
             p->setBrush(t.color(TokenSet::bgLayerSolid));
             p->drawPath(selectedShape(tab->rect));
         } else if (hovered) {
-            p->setBrush(t.color(TokenSet::fillSubtleHover));
+            p->setBrush(bar && bar->onBlue() ? QColor(255, 255, 255, 50) : t.color(TokenSet::fillSubtleHover));
             p->drawRoundedRect(bodyOf(tab->rect).adjusted(0, 2, 0, -4), Ui::Metrics::radiusControl, Ui::Metrics::radiusControl);
         }
 
@@ -301,7 +301,7 @@ private:
             if (next != bar->currentIndex() && next != bar->hoveredIndex()) {
                 const qreal x = tab->rect.right() + 0.5;
                 const qreal y = tab->rect.top() + (tab->rect.height() - Metrics::dividerHeight - 4) / 2.0;
-                p->setPen(QPen(t.color(TokenSet::strokeDivider), 1));
+                p->setPen(QPen(bar->onBlue() ? QColor(255, 255, 255, 90) : t.color(TokenSet::strokeDivider), 1));
                 p->drawLine(QPointF(x, y), QPointF(x, y + Metrics::dividerHeight));
             }
         }
@@ -353,7 +353,8 @@ private:
         if (textRight > textLeft) {
             const QFont font = widget ? widget->font() : Ui::textFont(Ui::TextStyle::Body);
             p->setFont(font);
-            p->setPen(t.color(selected || hovered || tab->position == QStyleOptionTab::Moving ? TokenSet::textPrimary : TokenSet::textSecondary));
+            const bool raised = selected || tab->position == QStyleOptionTab::Moving;
+            p->setPen(bar && bar->onBlue() && !raised ? QColor(Qt::white) : t.color(raised || hovered ? TokenSet::textPrimary : TokenSet::textSecondary));
             const QFontMetricsF fm(font);
             const QString text = fm.elidedText(shownText(tab->text), Qt::ElideRight, textRight - textLeft);
             p->drawText(QRectF(textLeft, tab->rect.top(), textRight - textLeft, tab->rect.height() - 2), Qt::AlignVCenter | Qt::AlignLeft, text);
@@ -419,7 +420,9 @@ protected:
 
         const qreal g = Metrics::closeGlyph;
         const QRectF glyph(width() / 2.0 - g / 2, height() / 2.0 - g / 2, g, g);
-        QPen pen(t.color(TokenSet::textPrimary), 1.2);
+        const auto *bar = qobject_cast<const TabBar *>(parentWidget());
+        const bool white = bar && bar->onBlue() && bar->tabAt(geometry().center()) != bar->currentIndex();
+        QPen pen(white ? QColor(Qt::white) : t.color(TokenSet::textPrimary), 1.2);
         pen.setCapStyle(Qt::RoundCap);
         p.setPen(pen);
         p.drawLine(glyph.topLeft(), glyph.bottomRight());
