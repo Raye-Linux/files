@@ -4981,6 +4981,7 @@ msgctxt "@title:window"
 msgid "Folder color"
 msgstr "Couleur du dossier"
 
+# Machine translation (2026-12), please review.
 #, kde-format
 msgctxt "@option:check"
 msgid "Show Gallery"

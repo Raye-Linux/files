@@ -4022,6 +4022,7 @@ msgctxt "@title:window"
 msgid "Folder color"
 msgstr "Mappa színe"
 
+# Machine translation (2026-12), please review.
 #, kde-format
 msgctxt "@option:check"
 msgid "Show Gallery"

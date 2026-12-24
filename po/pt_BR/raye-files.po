@@ -3247,6 +3247,7 @@ msgctxt "@title:window"
 msgid "Folder color"
 msgstr "Cor da pasta"
 
+# Machine translation (2026-12), please review.
 #, kde-format
 msgctxt "@option:check"
 msgid "Show Gallery"
