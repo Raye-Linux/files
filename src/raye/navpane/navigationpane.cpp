@@ -49,7 +49,7 @@ namespace Raye::NavPane
 
 namespace
 {
-constexpr int rowNormal = 32;
+constexpr const Raye::Ui::Metrics::Shape &rowNormal = Raye::Ui::Metrics::controlHeight; // Settings > Shapes
 constexpr int rowCompact = 24;
 constexpr int separatorHeight = 9;
 constexpr int indentStep = 16;
@@ -201,6 +201,10 @@ NavigationPane::~NavigationPane() = default;
 void NavigationPane::init()
 {
     setObjectName(QStringLiteral("RayeNavigationPane"));
+    connect(Raye::Ui::Tokens::instance(), &Raye::Ui::Tokens::changed, this, [this] {
+        scheduleDelayedItemsLayout();
+        viewport()->update();
+    });
     setModel(m_model);
     setItemDelegate(new RowDelegate(this));
     setHeaderHidden(true);
@@ -297,7 +301,7 @@ bool NavigationPane::expandToOpenFolder() const
 
 int NavigationPane::rowHeight() const
 {
-    return m_compact ? rowCompact : rowNormal;
+    return m_compact ? rowCompact : int(rowNormal);
 }
 
 QSize NavigationPane::sizeHint() const

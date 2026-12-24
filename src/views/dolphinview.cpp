@@ -139,6 +139,7 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent, bool listWhenShown)
 
     // Raye: Compact view and item check boxes follow [Raye] at once.
     connect(Raye::ViewDefaults::Settings::instance(), &Raye::ViewDefaults::Settings::compactChanged, this, &DolphinView::applyRayeMode);
+    connect(Raye::Ui::Tokens::instance(), &Raye::Ui::Tokens::changed, this, &DolphinView::applyRayeMode);
     auto applyCheckBoxes = [this](bool show) {
         m_view->setEnabledSelectionToggles(show ? DolphinItemListView::SelectionTogglesEnabled::True : DolphinItemListView::SelectionTogglesEnabled::FollowSetting);
     };
@@ -2722,7 +2723,7 @@ Raye::ViewDefaults::Mode DolphinView::rayeViewMode() const
 void DolphinView::applyRayeMode()
 {
     const auto mode = Raye::ViewDefaults::Mode(m_rayeMode);
-    const Raye::ViewDefaults::ModeSpec spec = Raye::ViewDefaults::spec(mode, Raye::ViewDefaults::Settings::instance()->compact());
+    const Raye::ViewDefaults::ModeSpec spec = Raye::ViewDefaults::spec(mode, Raye::ViewDefaults::Settings::instance()->compact(), Raye::Ui::Metrics::controlHeight);
     m_view->setRayeMetrics(spec.rowHeight, spec.cellWidth, Raye::ViewDefaults::flowsInRows(mode));
     // Tiles: the name, then the type and the size under it, like Windows.
     // In memory only: List keeps the roles stored for the compact layout.

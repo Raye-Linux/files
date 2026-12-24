@@ -50,9 +50,10 @@ struct ModeSpec {
 };
 
 // The layout and sizes of a mode. compact is Windows' "Compact view": rows
-// of 24 instead of 32 in Details and List. Content uses the details layout
+// of 24 instead of normalRow (32, or what Settings > Shapes > Density says)
+// in Details, List and Small icons. Content uses the details layout
 // with 48 px icons until a layout of its own exists (spec 3.6 allows it).
-DOLPHIN_EXPORT ModeSpec spec(Mode mode, bool compact = false);
+DOLPHIN_EXPORT ModeSpec spec(Mode mode, bool compact = false, int normalRow = 32);
 
 // Whether the compact layout of this mode flows in rows (Small icons,
 // Tiles) rather than in columns (List).

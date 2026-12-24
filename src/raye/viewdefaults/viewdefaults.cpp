@@ -67,19 +67,19 @@ constexpr const char *settingsGroup = "Raye";
 namespace Raye::ViewDefaults
 {
 
-ModeSpec spec(Mode mode, bool compact)
+ModeSpec spec(Mode mode, bool compact, int normalRow)
 {
     const ModeRow &r = row(mode);
     ModeSpec s{r.layout, r.iconSize, 0, 0};
     switch (mode) {
     case Mode::SmallIcons:
         // Flows in rows, a name beside each icon, like Windows' Small icons.
-        s.rowHeight = compact ? 24 : 32;
+        s.rowHeight = compact ? 24 : normalRow;
         s.cellWidth = 240;
         break;
     case Mode::List:
     case Mode::Details:
-        s.rowHeight = compact ? 24 : 32;
+        s.rowHeight = compact ? 24 : normalRow;
         break;
     case Mode::Tiles:
         s.cellWidth = 272;

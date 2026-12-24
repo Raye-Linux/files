@@ -16,6 +16,7 @@
 #include "preview/detailspane.h"
 #include "ui/tokens.h"
 #include "viewdefaults/viewdefaults.h"
+#include "views/dolphinview.h"
 
 #include <QApplication>
 #include <QDir>
@@ -37,7 +38,10 @@
 
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
+#include <KConfigGroup>
+#include <KConfigWatcher>
 #include <KLocalizedContext>
+#include <KSharedConfig>
 QT_WARNING_POP
 
 using Raye::ViewDefaults::Mode;
@@ -79,6 +83,34 @@ private Q_SLOTS:
             QFile f(m_temp.filePath(QStringLiteral("file %1.txt").arg(i, 3, 10, QLatin1Char('0'))));
             QVERIFY(f.open(QIODevice::WriteOnly));
         }
+    }
+
+    void rowsFollowTheDensity()
+    {
+        // a folder that is open while Settings > Shapes writes
+        DolphinView view(QUrl::fromLocalFile(m_temp.path()), nullptr);
+        view.setRayeViewMode(Raye::ViewDefaults::Mode::Details);
+        auto *container = view.findChild<KItemListContainer *>();
+        QVERIFY(container);
+        auto *list = qobject_cast<KStandardItemListView *>(container->controller()->view());
+        QVERIFY(list);
+        QCOMPARE(list->rayeRowHeight(), 32);
+        KSharedConfigPtr shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals);
+        KConfigGroup shapes = shell->group(QStringLiteral("Shapes"));
+        const auto tell = [&] {
+            shell->sync();
+            Q_EMIT KConfigWatcher::create(shell)->configChanged(shapes, {});
+        };
+        shapes.writeEntry("Density", "roomy");
+        tell();
+        QCOMPARE(list->rayeRowHeight(), 36);
+        QCOMPARE(list->itemSize().height(), 36.0);
+        shapes.writeEntry("Density", "compact");
+        tell();
+        QCOMPARE(list->itemSize().height(), 28.0);
+        shapes.deleteEntry("Density");
+        tell();
+        QCOMPARE(list->itemSize().height(), 32.0);
     }
 
     void notchIsAboutAHundredPixels()

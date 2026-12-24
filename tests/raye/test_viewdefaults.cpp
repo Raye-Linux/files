@@ -44,6 +44,10 @@ private Q_SLOTS:
         QCOMPARE(spec(Mode::Details).layout, Layout::Details);
         QCOMPARE(spec(Mode::Details).rowHeight, 32);
         QCOMPARE(spec(Mode::Details, true).rowHeight, 24);
+        // Density of Settings; Files' own compact view wins
+        QCOMPARE(spec(Mode::Details, false, 36).rowHeight, 36);
+        QCOMPARE(spec(Mode::Details, true, 36).rowHeight, 24);
+        QCOMPARE(spec(Mode::Tiles, false, 36).rowHeight, 64);
         QCOMPARE(spec(Mode::List).layout, Layout::Compact);
         QCOMPARE(spec(Mode::List, true).rowHeight, 24);
         QCOMPARE(spec(Mode::Tiles).cellWidth, 272);

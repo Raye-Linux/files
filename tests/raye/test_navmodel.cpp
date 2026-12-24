@@ -14,10 +14,13 @@
 #include "navpane/navigationmodel.h"
 #include "navpane/navigationpane.h"
 
+#include <KConfigGroup>
+#include <KConfigWatcher>
 #include <KFilePlacesModel>
 #include <KIconLoader>
 #include <KIconTheme>
 #include <KLocalizedString>
+#include <KSharedConfig>
 
 #include <QAbstractItemModelTester>
 #include <QDir>
@@ -376,6 +379,19 @@ private Q_SLOTS:
         pane.setCompact(true);
         QTRY_COMPARE(pane.visualRect(model->index(0, 0)).height(), 24);
         pane.setCompact(false);
+        // Settings > Shapes writes while the pane is on the screen
+        KSharedConfigPtr shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals);
+        KConfigGroup shapes = shell->group(QStringLiteral("Shapes"));
+        const auto tell = [&] {
+            shell->sync();
+            Q_EMIT KConfigWatcher::create(shell)->configChanged(shapes, {});
+        };
+        shapes.writeEntry("Density", "roomy");
+        tell();
+        QTRY_COMPARE(pane.visualRect(pane.navigationModel()->index(0, 0)).height(), 36);
+        shapes.deleteEntry("Density");
+        tell();
+        QTRY_COMPARE(pane.visualRect(pane.navigationModel()->index(0, 0)).height(), 32);
 
         // A folder below a pin selects the pin; with "Expand to open folder" the folder.
         const QUrl work = at(QStringLiteral("Documents/Work"));
