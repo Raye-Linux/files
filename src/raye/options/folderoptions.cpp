@@ -92,6 +92,7 @@ FolderOptions::Values FolderOptions::read(bool defaultsOnly) const
     v.statusBar = g.readEntry("ShowStatusBar", statusBarFullWidth) != statusBarDisabled;
     v.compact = r.readEntry("Compact", v.compact);
     v.allFolders = r.readEntry("ShowAllFolders", v.allFolders);
+    v.gallery = galleryInPane(r);
     v.expandToOpen = r.readEntry("ExpandToOpenFolder", v.expandToOpen);
     v.checkBoxes = r.readEntry("ItemCheckBoxes", v.checkBoxes);
 
@@ -177,6 +178,17 @@ void FolderOptions::setShowAllFolders(bool on)
 {
     set(&Values::allFolders, on);
 }
+bool FolderOptions::galleryInPane(const KConfigGroup &raye)
+{
+    const auto shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+    shell->reparseConfiguration();
+    const QString look = shell->group(QStringLiteral("Appearance")).readEntry("Look", QString());
+    return raye.readEntry("ShowGallery", look != QLatin1String("windows7") && look != QLatin1String("retro"));
+}
+void FolderOptions::setShowGallery(bool on)
+{
+    set(&Values::gallery, on);
+}
 void FolderOptions::setExpandToOpenFolder(bool on)
 {
     set(&Values::expandToOpen, on);
@@ -216,6 +228,7 @@ bool FolderOptions::apply()
     put("ShowExtensions", !v.hideExtensions, !old.hideExtensions);
     put("Compact", v.compact, old.compact);
     put("ShowAllFolders", v.allFolders, old.allFolders);
+    put("ShowGallery", v.gallery, old.gallery);
     put("ExpandToOpenFolder", v.expandToOpen, old.expandToOpen);
     put("ItemCheckBoxes", v.checkBoxes, old.checkBoxes);
     if (v.statusBar != old.statusBar) {
@@ -260,6 +273,7 @@ void FolderOptions::restoreDefaults(int tab)
         m_v.statusBar = d.statusBar;
         m_v.compact = d.compact;
         m_v.allFolders = d.allFolders;
+        m_v.gallery = d.gallery;
         m_v.expandToOpen = d.expandToOpen;
         m_v.checkBoxes = d.checkBoxes;
         break;

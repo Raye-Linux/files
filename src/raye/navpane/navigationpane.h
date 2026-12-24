@@ -109,6 +109,7 @@ private:
     DriveSource *m_ownDrives = nullptr;
     NavigationModel *m_model = nullptr;
     KConfigWatcher::Ptr m_watcher;
+    KConfigWatcher::Ptr m_lookWatcher;
     QUrl m_currentUrl;
     QString m_iconSet;
     QPersistentModelIndex m_hover;

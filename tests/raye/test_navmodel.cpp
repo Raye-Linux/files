@@ -187,6 +187,22 @@ private Q_SLOTS:
         QCOMPARE(model.rowCount(), rows);
     }
 
+    // out of the list only: the page still opens
+    void galleryLeavesTheList()
+    {
+        NavigationModel model(m_places, m_drives);
+        const int rows = model.rowCount();
+        QCOMPARE(model.indexForUrl(NavigationModel::galleryUrl()).row(), 1);
+        QSignalSpy removed(&model, &QAbstractItemModel::rowsRemoved);
+        model.setShowGallery(false);
+        QCOMPARE(removed.count(), 1);
+        QCOMPARE(model.rowCount(), rows - 1);
+        QVERIFY(!model.indexForUrl(NavigationModel::galleryUrl()).isValid());
+        QCOMPARE(model.index(0, 0).data(NavigationModel::UrlRole).toUrl(), NavigationModel::homeUrl());
+        model.setShowGallery(true);
+        QCOMPARE(model.indexForUrl(NavigationModel::galleryUrl()).row(), 1);
+    }
+
     void drives()
     {
         StaticDriveSource source(sampleDrives());

@@ -100,6 +100,8 @@ public:
     // Windows' "Show all folders": the Recycle Bin joins the top level.
     void setShowAllFolders(bool show);
     bool showAllFolders() const;
+    void setShowGallery(bool show);
+    bool showGallery() const;
 
     // The URLs of the fixed rows.
     static QUrl homeUrl();
@@ -167,6 +169,7 @@ private:
     QPointer<DriveSource> m_drives;
     std::unique_ptr<Node> m_root;
     bool m_showAllFolders = false;
+    bool m_showGallery = true;
     int m_listing = 0;
 };
 

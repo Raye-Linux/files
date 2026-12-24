@@ -251,6 +251,12 @@ Item {
                 }
                 OptionCheckBox {
                     Layout.fillWidth: true
+                    text: i18nc("@option:check", "Show Gallery")
+                    checked: page.options && page.options.showGallery
+                    onToggled: page.options.showGallery = checked
+                }
+                OptionCheckBox {
+                    Layout.fillWidth: true
                     text: i18nc("@option:check", "Expand to open folder")
                     checked: page.options && page.options.expandToOpenFolder
                     onToggled: page.options.expandToOpenFolder = checked

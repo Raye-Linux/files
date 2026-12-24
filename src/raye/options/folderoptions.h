@@ -13,6 +13,8 @@
 
 #include <functional>
 
+class KConfigGroup;
+
 namespace Raye::Options
 {
 
@@ -39,6 +41,7 @@ class DOLPHIN_EXPORT FolderOptions : public QObject
     Q_PROPERTY(bool showStatusBar READ showStatusBar WRITE setShowStatusBar NOTIFY changed)
     Q_PROPERTY(bool compact READ compact WRITE setCompact NOTIFY changed)
     Q_PROPERTY(bool showAllFolders READ showAllFolders WRITE setShowAllFolders NOTIFY changed)
+    Q_PROPERTY(bool showGallery READ showGallery WRITE setShowGallery NOTIFY changed)
     Q_PROPERTY(bool expandToOpenFolder READ expandToOpenFolder WRITE setExpandToOpenFolder NOTIFY changed)
     Q_PROPERTY(bool itemCheckBoxes READ itemCheckBoxes WRITE setItemCheckBoxes NOTIFY changed)
     // Search
@@ -125,6 +128,13 @@ public:
         return m_v.allFolders;
     }
     void setShowAllFolders(bool on);
+    // Gallery in the navigation pane. Nothing chosen: not in the 7 and retro looks.
+    static bool galleryInPane(const KConfigGroup &raye);
+    bool showGallery() const
+    {
+        return m_v.gallery;
+    }
+    void setShowGallery(bool on);
     bool expandToOpenFolder() const
     {
         return m_v.expandToOpen;
@@ -178,6 +188,7 @@ private:
         bool statusBar = true;
         bool compact = false;
         bool allFolders = false;
+        bool gallery = true;
         bool expandToOpen = false;
         bool checkBoxes = false;
         bool contents = true;

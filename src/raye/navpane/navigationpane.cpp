@@ -11,6 +11,7 @@
 
 #include "netdrive/mapdrivedialog.h"
 #include "netdrive/networkdrives.h"
+#include "options/folderoptions.h"
 #include "pages/thispcmodel.h"
 
 #include "navpane/droprules.h"
@@ -247,6 +248,13 @@ void NavigationPane::init()
             readSettings();
         }
     });
+    // Gallery follows the look until the person chooses
+    m_lookWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("rayeshellrc")));
+    connect(m_lookWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("Appearance")) {
+            readSettings();
+        }
+    });
     readSettings();
 }
 
@@ -257,6 +265,7 @@ void NavigationPane::readSettings()
     const KConfigGroup group = config->group(QStringLiteral("Raye"));
     setCompact(group.readEntry("Compact", false));
     setShowAllFolders(group.readEntry("ShowAllFolders", false));
+    m_model->setShowGallery(Options::FolderOptions::galleryInPane(group));
     setExpandToOpenFolder(group.readEntry("ExpandToOpenFolder", false));
 }
 

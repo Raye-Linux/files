@@ -75,6 +75,7 @@ private Q_SLOTS:
     void searchContentsInBaloo();
     void dirtyAndSignals();
     void restoreDefaults();
+    void galleryFollowsTheLook();
     void restoreDefaultsPerTab();
     void resetFolders();
     void clearHistoryHook();
@@ -187,6 +188,30 @@ void TestOptions::roundTrip()
     again.setShowStatusBar(true);
     QVERIFY(again.apply());
     QCOMPARE(userGroup(QStringLiteral("dolphinrc"), QStringLiteral("General")).readEntry("ShowStatusBar", 0), 1);
+}
+
+// the 7 and retro looks have no Gallery in the navigation pane, unless the
+// person wants it there
+void TestOptions::galleryFollowsTheLook()
+{
+    QVERIFY(FolderOptions(files()).showGallery());
+    const auto shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"));
+    KConfigGroup appearance = shell->group(QStringLiteral("Appearance"));
+    for (const char *look : {"windows7", "retro"}) {
+        appearance.writeEntry("Look", look);
+        QVERIFY(shell->sync());
+        QVERIFY(!FolderOptions(files()).showGallery());
+    }
+    {
+        FolderOptions o(files());
+        o.setShowGallery(true);
+        QVERIFY(o.apply());
+    }
+    KSharedConfig::openConfig(QStringLiteral("dolphinrc"), KConfig::NoGlobals)->reparseConfiguration();
+    QVERIFY(FolderOptions(files()).showGallery());
+    appearance.deleteEntry("Look");
+    QVERIFY(shell->sync());
+    QVERIFY(FolderOptions(files()).showGallery());
 }
 
 void TestOptions::writesOnlyWhatChanged()

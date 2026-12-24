@@ -206,6 +206,11 @@ QUrl NavigationModel::recycleBinUrl()
     return QUrl(QStringLiteral("trash:/"));
 }
 
+static std::unique_ptr<Node> galleryNode()
+{
+    return makeNode(NavigationModel::Fixed, NavigationModel::galleryUrl(), i18nc("@item navigation pane", "Gallery"), QStringLiteral("image-x-generic"));
+}
+
 void NavigationModel::rebuild()
 {
     beginResetModel();
@@ -216,7 +221,9 @@ void NavigationModel::rebuild()
         m_root->children.push_back(std::move(node));
     };
     add(makeNode(Fixed, homeUrl(), i18nc("@item navigation pane", "Home"), QStringLiteral("user-home")));
-    add(makeNode(Fixed, galleryUrl(), i18nc("@item navigation pane", "Gallery"), QStringLiteral("image-x-generic")));
+    if (m_showGallery) {
+        add(galleryNode());
+    }
     add(makeNode(Separator, QUrl(), QString(), QString()));
     add(makeNode(Separator, QUrl(), QString(), QString()));
     auto thisPc = makeNode(Fixed, thisPcUrl(), i18nc("@item navigation pane", "This PC"), QStringLiteral("computer"));
@@ -255,6 +262,31 @@ void NavigationModel::setShowAllFolders(bool show)
 bool NavigationModel::showAllFolders() const
 {
     return m_showAllFolders;
+}
+
+// Gallery is the second row, after Home.
+void NavigationModel::setShowGallery(bool show)
+{
+    if (show == m_showGallery) {
+        return;
+    }
+    m_showGallery = show;
+    if (show) {
+        beginInsertRows(QModelIndex(), 1, 1);
+        auto node = galleryNode();
+        node->parent = m_root.get();
+        m_root->children.insert(m_root->children.begin() + 1, std::move(node));
+        endInsertRows();
+    } else {
+        beginRemoveRows(QModelIndex(), 1, 1);
+        m_root->children.erase(m_root->children.begin() + 1);
+        endRemoveRows();
+    }
+}
+
+bool NavigationModel::showGallery() const
+{
+    return m_showGallery;
 }
 
 // Pins sit between the two separators of the top level.
