@@ -1,3 +1,10 @@
+raye-files (25.12.3+raye30~dev8) resolute; urgency=medium
+
+  * In Glass and Retro, Gallery is not in the navigation pane. The page itself
+    stays, and Files options > View > "Show Gallery" brings it back.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 13:49:18 +0000
+
 raye-files (25.12.3+raye30~dev7) resolute; urgency=medium
 
   * In the retro look the Files window wears the title bar and the colours of
