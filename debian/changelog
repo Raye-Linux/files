@@ -1,3 +1,10 @@
+raye-files (25.12.3+raye30~dev6) resolute; urgency=medium
+
+  * Folder color in the right-click menu of a folder: nine colours, one of
+    your own, and back to the normal one.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 01:15:00 +0000
+
 raye-files (25.12.3+raye30~dev5) resolute; urgency=medium
 
   * The icons in the sidebar of an open window follow the switch between day
