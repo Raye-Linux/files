@@ -28,7 +28,6 @@ constexpr int tabIconGap = 8;
 constexpr int closeHit = 24;
 constexpr int closeGlyph = 8; // the cross in the close button
 constexpr int closeMargin = 4; // right of the close button
-constexpr int tabTopRadius = 8;
 constexpr int newTabSize = 32;
 constexpr int newTabGap = 4;
 constexpr int captionWidth = 46;

@@ -18,6 +18,10 @@
 #include "ui/commandbutton.h"
 #include "ui/motion.h"
 
+#include <KConfigGroup>
+#include <KConfigWatcher>
+#include <KSharedConfig>
+
 #include <QAction>
 #include <QActionGroup>
 #include <QApplication>
@@ -27,6 +31,7 @@
 #include <QMenu>
 #include <QMimeData>
 #include <QSignalSpy>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -163,6 +168,7 @@ private Q_SLOTS:
     // the bar
     void windowsOrder();
     void sizes();
+    void followsTheDensity();
     void rayeWordsNotKdes();
     void disabledWithoutSelection();
     void enabledWithSelection();
@@ -197,6 +203,7 @@ private:
 
 void RayeCommandBarTest::initTestCase()
 {
+    QStandardPaths::setTestModeEnabled(true);
     Raye::Ui::Motion::setSpeedFactor(0);
 }
 
@@ -312,6 +319,25 @@ void RayeCommandBarTest::sizes()
     auto *sortButton = qobject_cast<Raye::Ui::CommandButton *>(m_bar->button(QStringLiteral("sort")));
     QVERIFY(sortButton->showsChevron());
     QVERIFY(!sortButton->iconOnly());
+}
+
+void RayeCommandBarTest::followsTheDensity()
+{
+    // an open window: Settings > Shapes writes while the bar is on the screen
+    KSharedConfigPtr shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals);
+    KConfigGroup shapes = shell->group(QStringLiteral("Shapes"));
+    const auto tell = [&] {
+        shell->sync();
+        Q_EMIT KConfigWatcher::create(shell)->configChanged(shapes, {});
+    };
+    QWidget *cut = m_bar->button(QStringLiteral("cut"));
+    shapes.writeEntry("Density", "roomy");
+    tell();
+    QCOMPARE(cut->height(), 36);
+    QCOMPARE(cut->y(), 6);
+    shapes.deleteEntry("Density");
+    tell();
+    QCOMPARE(cut->height(), 32);
 }
 
 void RayeCommandBarTest::rayeWordsNotKdes()

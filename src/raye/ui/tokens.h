@@ -59,6 +59,7 @@ constexpr int splitChevronWidth = 28; // the menu half of a split button
 inline constexpr Shape radiusControl{4, Shape::Corner};
 inline constexpr Shape radiusOverlay{8, Shape::Corner};
 inline constexpr Shape radiusSmall{2, Shape::Corner};
+inline constexpr Shape radiusItem{5, Shape::Corner}; // a file in the view, its status bar
 constexpr int focusMargin = 3; // focus ring outside the control
 constexpr int focusOuter = 2;
 constexpr int focusInner = 1;

@@ -7,6 +7,7 @@
 #pragma once
 
 #include "dolphin_export.h"
+#include "ui/tokens.h"
 
 #include "locations/locationnames.h"
 
@@ -41,7 +42,7 @@ class DOLPHIN_EXPORT AddressBox : public QWidget
 public:
     // Room around the box for the focus glow.
     static constexpr int glowMargin = 3;
-    static constexpr int boxHeight = 32;
+    static constexpr const Ui::Metrics::Shape &boxHeight = Ui::Metrics::controlHeight;
 
     explicit AddressBox(QWidget *parent = nullptr);
     ~AddressBox() override;

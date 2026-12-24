@@ -8,6 +8,7 @@
 
 #include "dolphin_generalsettings.h"
 #include "raye/pages/host.h"
+#include "ui/tokens.h" // Raye
 #include "statusbarspaceinfo.h"
 #include "views/dolphinview.h"
 #include "views/zoomlevelinfo.h"
@@ -455,7 +456,7 @@ void DolphinStatusBar::paintEvent(QPaintEvent *paintEvent)
             opt.palette.setColor(QPalette::Base, palette().window().color());
             p.setBrush(palette().window().color());
             p.setPen(Qt::transparent);
-            p.drawRoundedRect(opt.rect, 5, 5); // Radius is from Breeze style.
+            p.drawRoundedRect(opt.rect, Raye::Ui::Metrics::radiusItem, Raye::Ui::Metrics::radiusItem);
             style()->drawPrimitive(QStyle::PE_Frame, &opt, &p, this);
         }
     }

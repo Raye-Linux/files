@@ -317,6 +317,7 @@ AddressBox::AddressBox(QWidget *parent)
     connect(m_edit, &QLineEdit::returnPressed, this, &AddressBox::finishEditing);
 
     connect(Tokens::instance(), &Tokens::changed, this, [this]() {
+        relayout();
         update();
     });
 }

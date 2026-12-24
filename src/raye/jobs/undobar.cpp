@@ -91,7 +91,7 @@ void UndoBar::paintEvent(QPaintEvent *event)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
     QPainterPath path;
-    path.addRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 8, 8);
+    path.addRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), Raye::Ui::Metrics::radiusOverlay, Raye::Ui::Metrics::radiusOverlay);
     p.fillPath(path, t.color(Raye::Ui::TokenSet::bgCardSolid));
     p.setPen(QPen(t.color(Raye::Ui::TokenSet::strokeSurface), 1));
     p.drawPath(path);

@@ -149,6 +149,7 @@ CommandBar::CommandBar(QWidget *parent)
 
     addDefaultSets(this);
     updateStates();
+    connect(Ui::Tokens::instance(), &Ui::Tokens::changed, this, &CommandBar::relayout);
 }
 
 CommandBar::~CommandBar()

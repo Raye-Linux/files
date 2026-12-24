@@ -66,8 +66,8 @@ QPainterPath selectedShape(const QRect &slot)
     const qreal bottom = r.top() + r.height();
     const qreal left = r.left() + Metrics::tabFoot;
     const qreal right = r.left() + r.width() - Metrics::tabFoot;
-    const qreal foot = Metrics::tabFoot;
-    const qreal radius = Metrics::tabTopRadius;
+    const qreal radius = Ui::Metrics::radiusOverlay;
+    const qreal foot = std::min<qreal>(Metrics::tabFoot, radius);
 
     QPainterPath path;
     path.moveTo(left - foot, bottom);

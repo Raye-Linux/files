@@ -117,6 +117,14 @@ KItemListView::KItemListView(QGraphicsWidget *parent)
 
     m_sizeHintResolver = new KItemListSizeHintResolver(this);
 
+    // Raye: the corners of Settings > Shapes, in an open window too
+    connect(Raye::Ui::Tokens::instance(), &Raye::Ui::Tokens::changed, this, [this] {
+        for (KItemListWidget *widget : std::as_const(m_visibleItems)) {
+            widget->clearHoverCache();
+            widget->update();
+        }
+    });
+
     m_layouter = new KItemListViewLayouter(m_sizeHintResolver, this);
 
     m_animation = new KItemListViewAnimation(this);

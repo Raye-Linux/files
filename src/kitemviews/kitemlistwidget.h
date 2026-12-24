@@ -220,6 +220,7 @@ protected:
     virtual void iconSizeChanged(int current, int previous);
     void resizeEvent(QGraphicsSceneResizeEvent *event) override;
     void clearHoverCache();
+    friend class KItemListView; // Raye: it clears the caches when the corners change
 
     /**
      * Called when the user starts hovering this item.

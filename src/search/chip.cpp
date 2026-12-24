@@ -5,6 +5,7 @@
 */
 
 #include "chip.h"
+#include "ui/tokens.h" // Raye
 
 #include <KColorUtils>
 #include <KLocalizedString>
@@ -44,7 +45,7 @@ void ChipBase::paintEvent(QPaintEvent *event)
     rect.adjust(penMargin, penMargin, -penMargin, -penMargin);
     painter.setBrush(palette().base());
     painter.setPen(pen);
-    painter.drawRoundedRect(rect, 5, 5); // 5 is the current default Breeze corner radius
+    painter.drawRoundedRect(rect, Raye::Ui::Metrics::radiusItem, Raye::Ui::Metrics::radiusItem);
     QWidget::paintEvent(event);
 }
 

@@ -241,6 +241,8 @@ SearchBox::SearchBox(QWidget *parent)
     buildOptionsMenu();
 
     connect(Tokens::instance(), &Tokens::changed, this, [this] {
+        QResizeEvent same(size(), size()); // the box may be higher or lower
+        resizeEvent(&same);
         update();
         changeEvent(nullptr);
     });

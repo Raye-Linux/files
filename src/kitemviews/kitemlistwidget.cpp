@@ -10,6 +10,7 @@
 
 #include "kitemlistview.h"
 #include "private/kitemlistselectiontoggle.h"
+#include "ui/tokens.h" // Raye
 
 #include <KConfigGroup>
 #include <KSharedConfig>
@@ -622,7 +623,7 @@ void KItemListWidget::setPressed(bool enabled)
 void KItemListWidget::drawItemStyleOption(QPainter *painter, QWidget *widget, QStyle::State styleState)
 {
     QStyleOptionViewItem viewItemOption;
-    constexpr int roundness = 5; // From Breeze style.
+    const int roundness = Raye::Ui::Metrics::radiusItem; // Raye: Settings > Shapes
     constexpr qreal penWidth = 1.25;
     initStyleOption(&viewItemOption);
     viewItemOption.state = styleState;

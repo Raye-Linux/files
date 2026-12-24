@@ -7,6 +7,7 @@
 #pragma once
 
 #include "dolphin_export.h"
+#include "ui/tokens.h"
 #include "searchoptions.h"
 #include "ui/flyout.h"
 
@@ -46,7 +47,7 @@ class DOLPHIN_EXPORT SearchBox : public QWidget
 {
     Q_OBJECT
 public:
-    static constexpr int boxHeight = 32;
+    static constexpr const Ui::Metrics::Shape &boxHeight = Ui::Metrics::controlHeight;
     static constexpr int glowMargin = 3;
     static constexpr int innerPadding = 10;
     static constexpr int focusStroke = 2;
