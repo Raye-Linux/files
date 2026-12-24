@@ -54,18 +54,26 @@ QIcon swatch(const QColor &color)
     return icon;
 }
 
-void writeAll(const QList<QUrl> &folders, const QString &iconName, QWidget *window)
+void writeAll(const KFileItemList &folders, const QString &iconName, QWidget *window)
 {
     QList<QUrl> changed;
-    for (const QUrl &folder : folders) {
-        if (folder.isLocalFile() && writeFolderIcon(folder.toLocalFile(), iconName)) {
-            changed.append(folder);
+    qsizetype written = 0;
+    for (const KFileItem &folder : folders) {
+        // the desktop names its folders desktop:/Work: the file is at the local path
+        const QString path = folder.localPath();
+        if (path.isEmpty() || !writeFolderIcon(path, iconName)) {
+            continue;
+        }
+        ++written;
+        changed.append(folder.url());
+        if (const QUrl local = QUrl::fromLocalFile(path); local != folder.url()) {
+            changed.append(local);
         }
     }
     if (!changed.isEmpty()) {
         org::kde::KDirNotify::emitFilesChanged(changed);
     }
-    if (changed.size() != folders.size()) {
+    if (written != folders.size()) {
         KMessageBox::error(window, i18nc("@info", "The color of the folder could not be changed. You may not have permission to change this folder."));
     }
 }
@@ -114,7 +122,7 @@ bool writeFolderIcon(const QString &folder, const QString &iconName)
     return !QFileInfo::exists(path) || QFile::remove(path);
 }
 
-void setFolderColor(const QList<QUrl> &folders, const QColor &color, QWidget *window)
+void setFolderColor(const KFileItemList &folders, const QColor &color, QWidget *window)
 {
     if (!color.isValid()) {
         writeAll(folders, QString(), window);
@@ -144,7 +152,7 @@ void setFolderColor(const QList<QUrl> &folders, const QColor &color, QWidget *wi
     process->start(iconTool(), {QStringLiteral("folder"), color.name(QColor::HexRgb)});
 }
 
-QMenu *folderColorMenu(QMenu *parent, const QList<QUrl> &folders, const QString &current, QWidget *window)
+QMenu *folderColorMenu(QMenu *parent, const KFileItemList &folders, const QString &current, QWidget *window)
 {
     struct Ready {
         QString name;

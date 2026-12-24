@@ -44,6 +44,9 @@
 #include <KStandardAction>
 #include <KFileItemActions>
 #include <KIO/SimpleJob>
+#include <KIO/UDSEntry>
+
+#include <sys/stat.h>
 
 #include <memory>
 #include <vector>
@@ -732,10 +735,11 @@ void RayeContextMenuTest::folderColors()
 
     QWidget window;
     QMenu parent;
-    const QList<QUrl> urls{QUrl::fromLocalFile(dir.path())};
+    const QUrl url = QUrl::fromLocalFile(dir.path());
+    const KFileItemList folders{KFileItem(url)};
     const auto marked = [&](const QString &icon) {
         QStringList texts;
-        const QList<QAction *> actions = folderColorMenu(&parent, urls, icon, &window)->actions();
+        const QList<QAction *> actions = folderColorMenu(&parent, folders, icon, &window)->actions();
         for (const QAction *action : actions) {
             if (action->isChecked()) {
                 texts << action->text();
@@ -747,9 +751,15 @@ void RayeContextMenuTest::folderColors()
     // the desktop gives no window
     QVERIFY(writeFolderIcon(dir.path(), QString()) || QFile::remove(path));
     QVERIFY(writeFolderIcon(dir.path(), blue));
-    std::unique_ptr<QMenu> bare(folderColorMenu(nullptr, urls, blue, nullptr));
+    // and names its folders desktop:/Work, with the local path beside it
+    KIO::UDSEntry entry;
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("Work"));
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFDIR);
+    entry.fastInsert(KIO::UDSEntry::UDS_LOCAL_PATH, dir.path());
+    const KFileItemList onDesktop{KFileItem(entry, QUrl(QStringLiteral("desktop:/Work")))};
+    std::unique_ptr<QMenu> bare(folderColorMenu(nullptr, onDesktop, blue, nullptr));
     bare->actions().first()->trigger();
-    QVERIFY(KFileItem(urls.first()).iconName() != blue);
+    QVERIFY(KFileItem(url).iconName() != blue);
     QCOMPARE(marked(blue), QStringList{QStringLiteral("Blue")});
     QCOMPARE(marked(QStringLiteral("folder-raye-123456")), QStringList{QStringLiteral("Current color")});
 }

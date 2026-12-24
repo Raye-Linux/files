@@ -8,10 +8,10 @@
 
 #include "dolphin_export.h"
 
+#include <KFileItem>
+
 #include <QColor>
-#include <QList>
 #include <QString>
-#include <QUrl>
 
 class QMenu;
 class QWidget;
@@ -31,9 +31,9 @@ DOLPHIN_EXPORT QColor folderColorOf(const QString &iconName);
 DOLPHIN_EXPORT bool writeFolderIcon(const QString &folder, const QString &iconName);
 
 // An invalid colour gives the normal icon back.
-DOLPHIN_EXPORT void setFolderColor(const QList<QUrl> &folders, const QColor &color, QWidget *window);
+DOLPHIN_EXPORT void setFolderColor(const KFileItemList &folders, const QColor &color, QWidget *window);
 
 // current: the icon name of the folder, for the mark on its colour.
-DOLPHIN_EXPORT QMenu *folderColorMenu(QMenu *parent, const QList<QUrl> &folders, const QString &current, QWidget *window);
+DOLPHIN_EXPORT QMenu *folderColorMenu(QMenu *parent, const KFileItemList &folders, const QString &current, QWidget *window);
 
 }

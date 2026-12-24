@@ -770,7 +770,7 @@ QMenu *DolphinContextMenu::rayeSubmenu(const QString &id, QMenu *parent)
         return menu;
     }
     if (id == QLatin1String("folder_color")) {
-        return Raye::Menu::folderColorMenu(parent, selectedUrls(), m_selectedItems.count() == 1 ? m_fileInfo.iconName() : QString(), m_mainWindow);
+        return Raye::Menu::folderColorMenu(parent, m_selectedItems, m_selectedItems.count() == 1 ? m_fileInfo.iconName() : QString(), m_mainWindow);
     }
     if (id == QLatin1String("open_with")) {
         const QString mime = selectedItemsProperties().mimeType();
