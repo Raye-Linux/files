@@ -483,9 +483,11 @@ QColor Tokens::lookAccent(bool night) const
 void Tokens::refresh()
 {
     TokenSet set = TokenSet::fromPalette(QGuiApplication::palette());
+    m_ofLook = false;
     if (sameRgb(set.color(TokenSet::accent), TokenSet::defaultAccent())) {
         if (const QColor accent = lookAccent(set.night()); accent.isValid()) {
             set.setAccent(accent);
+            m_ofLook = true;
         }
     }
     if (set == m_set && !m_map.isEmpty()) {
@@ -494,6 +496,12 @@ void Tokens::refresh()
     m_set = set;
     m_map = m_set.toVariantMap();
     Q_EMIT changed();
+}
+
+QColor Tokens::accentOver(const QColor &ofPalette)
+{
+    const Tokens *tokens = instance();
+    return tokens->m_ofLook ? tokens->m_set.color(TokenSet::accent) : ofPalette;
 }
 
 bool Tokens::eventFilter(QObject *watched, QEvent *event)

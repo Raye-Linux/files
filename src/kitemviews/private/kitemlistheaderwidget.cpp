@@ -637,7 +637,7 @@ QPixmap KItemListHeaderWidget::createRolePixmap(int roleIndex) const
 
     // Apply a highlighting-color
     const QPalette::ColorGroup group = isActiveWindow() ? QPalette::Active : QPalette::Inactive;
-    QColor highlightColor = palette().color(group, QPalette::Highlight);
+    QColor highlightColor = Raye::Ui::Tokens::accentOver(palette().color(group, QPalette::Highlight));
     highlightColor.setAlpha(64);
     painter.fillRect(rect, highlightColor);
 

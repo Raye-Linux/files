@@ -214,6 +214,8 @@ public:
     }
     // Shorthand for widgets: Tokens::current().color(TokenSet::bgBase).
     static const TokenSet &current();
+    // The accent of a palette, or the one of the look when the look brings its own.
+    static QColor accentOver(const QColor &ofPalette);
 
     bool night() const
     {
@@ -290,6 +292,7 @@ private:
     explicit Tokens(QObject *parent = nullptr);
 
     bool readShapes();
+    bool m_ofLook = false;
     QColor lookAccent(bool night) const;
 
     TokenSet m_set;

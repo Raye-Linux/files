@@ -327,8 +327,11 @@ void RayeUiTokensTest::takesTheAccentOfTheLook()
         return Tokens::current().color(TokenSet::accent);
     };
     QCOMPARE(accent(QStringLiteral("retro"), false), QColor(0x2c62c9));
+    // the frame and the plate of the file list are painted with this one
+    QCOMPARE(Tokens::accentOver(Qt::red), QColor(0x2c62c9));
     // a violet the person chose stays
     QCOMPARE(accent(QStringLiteral("retro"), true), TokenSet::defaultAccent());
+    QCOMPARE(Tokens::accentOver(Qt::red), QColor(Qt::red));
     QCOMPARE(accent(QStringLiteral("windows11"), false), TokenSet::defaultAccent());
     // another colour in the scheme is the person's own
     QGuiApplication::setPalette(TokenSet::table(false, QColor(0xc00030)).palette());
