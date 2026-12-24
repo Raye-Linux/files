@@ -744,6 +744,12 @@ void RayeContextMenuTest::folderColors()
         return texts;
     };
     QCOMPARE(marked(QStringLiteral("folder")), QStringList{QStringLiteral("Default")});
+    // the desktop gives no window
+    QVERIFY(writeFolderIcon(dir.path(), QString()) || QFile::remove(path));
+    QVERIFY(writeFolderIcon(dir.path(), blue));
+    std::unique_ptr<QMenu> bare(folderColorMenu(nullptr, urls, blue, nullptr));
+    bare->actions().first()->trigger();
+    QVERIFY(KFileItem(urls.first()).iconName() != blue);
     QCOMPARE(marked(blue), QStringList{QStringLiteral("Blue")});
     QCOMPARE(marked(QStringLiteral("folder-raye-123456")), QStringList{QStringLiteral("Current color")});
 }

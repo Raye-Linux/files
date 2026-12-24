@@ -14,6 +14,7 @@
 #include <KMessageBox>
 
 #include <QActionGroup>
+#include <QApplication>
 #include <QColorDialog>
 #include <QFile>
 #include <QFileInfo>
@@ -162,6 +163,9 @@ QMenu *folderColorMenu(QMenu *parent, const QList<QUrl> &folders, const QString 
     };
 
     auto *menu = new QMenu(parent);
+    // the desktop has no window to give; the menu may be gone before the answer
+    QObject *context = window ? static_cast<QObject *>(window) : qApp;
+    const QPointer<QWidget> guard(window);
     auto *group = new QActionGroup(menu);
     const QColor now = folderColorOf(current);
     const auto add = [&](const QString &text, const QColor &color) {
@@ -169,8 +173,8 @@ QMenu *folderColorMenu(QMenu *parent, const QList<QUrl> &folders, const QString 
         action->setCheckable(true);
         action->setChecked(color == now);
         group->addAction(action);
-        QObject::connect(action, &QAction::triggered, window, [folders, color, window] {
-            setFolderColor(folders, color, window);
+        QObject::connect(action, &QAction::triggered, context, [folders, color, guard] {
+            setFolderColor(folders, color, guard);
         });
     };
     add(i18nc("@action:inmenu the normal color of a folder", "Default"), QColor());
@@ -186,12 +190,12 @@ QMenu *folderColorMenu(QMenu *parent, const QList<QUrl> &folders, const QString 
     }
     menu->addSeparator();
     QAction *other = menu->addAction(i18nc("@action:inmenu", "Another color…"));
-    QObject::connect(other, &QAction::triggered, window, [folders, now, window] {
-        auto *dialog = new QColorDialog(now.isValid() ? now : QColor(0x2672d9), window);
+    QObject::connect(other, &QAction::triggered, context, [folders, now, guard, context] {
+        auto *dialog = new QColorDialog(now.isValid() ? now : QColor(0x2672d9), guard);
         dialog->setAttribute(Qt::WA_DeleteOnClose);
         dialog->setWindowTitle(i18nc("@title:window", "Folder color"));
-        QObject::connect(dialog, &QColorDialog::colorSelected, window, [folders, window](const QColor &color) {
-            setFolderColor(folders, color, window);
+        QObject::connect(dialog, &QColorDialog::colorSelected, context, [folders, guard](const QColor &color) {
+            setFolderColor(folders, color, guard);
         });
         dialog->open();
     });

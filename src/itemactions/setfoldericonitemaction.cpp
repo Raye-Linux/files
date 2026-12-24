@@ -6,6 +6,7 @@
 
 #include "setfoldericonitemaction.h"
 #include "../dolphindebug.h"
+#include "../raye/menu/foldercolor.h"
 
 #include <KConfigGroup>
 #include <KDesktopFile>
@@ -25,6 +26,8 @@
 #include <QPushButton>
 #include <QUrl>
 #include <QWidgetAction>
+
+#include <algorithm>
 
 K_PLUGIN_CLASS_WITH_JSON(SetFolderIconItemAction, "setfoldericonitemaction.json")
 
@@ -169,6 +172,22 @@ public:
 
 QList<QAction *> SetFolderIconItemAction::actions(const KFileItemListProperties &fileItemInfos, QWidget *parentWidget)
 {
+    // Raye: the same menu as in Files, for the desktop and for the full menu.
+    if (Raye::Menu::folderColorsAvailable()) {
+        const KFileItemList items = fileItemInfos.items();
+        const bool folders = std::all_of(items.begin(), items.end(), [](const KFileItem &item) {
+            return item.isDir() && item.isWritable();
+        });
+        if (items.isEmpty() || !folders || !fileItemInfos.isLocal() || !fileItemInfos.supportsWriting()) {
+            return {};
+        }
+        // this object outlives the menu that asked; one menu at a time
+        m_colors.reset(Raye::Menu::folderColorMenu(nullptr, items.urlList(), items.count() == 1 ? items.first().iconName() : QString(), parentWidget));
+        m_colors->setTitle(i18ndc("raye-files", "@action:inmenu", "Folder color"));
+        m_colors->setIcon(QIcon::fromTheme(QStringLiteral("color-management")));
+        return {m_colors->menuAction()};
+    }
+
     if (fileItemInfos.items().count() != 1) {
         return {};
     }

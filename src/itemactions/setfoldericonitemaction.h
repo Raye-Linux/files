@@ -9,6 +9,10 @@
 #include <KAbstractFileItemActionPlugin>
 #include <KFileItemListProperties>
 
+#include <QMenu>
+
+#include <memory>
+
 class SetFolderIconItemAction : public KAbstractFileItemActionPlugin
 {
     Q_OBJECT
@@ -22,4 +26,5 @@ private:
     void setFolderIcon(bool check);
     QUrl m_url;
     QUrl m_localUrl;
+    std::unique_ptr<QMenu> m_colors;
 };
