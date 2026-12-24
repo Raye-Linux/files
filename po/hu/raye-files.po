@@ -4021,3 +4021,8 @@ msgstr "Másik szín…"
 msgctxt "@title:window"
 msgid "Folder color"
 msgstr "Mappa színe"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show Gallery"
+msgstr "Galéria megjelenítése"

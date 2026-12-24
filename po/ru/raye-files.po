@@ -3281,3 +3281,8 @@ msgstr "Другой цвет…"
 msgctxt "@title:window"
 msgid "Folder color"
 msgstr "Цвет папки"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show Gallery"
+msgstr "Показать галерею"

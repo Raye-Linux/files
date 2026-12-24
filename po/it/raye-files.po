@@ -3246,3 +3246,8 @@ msgstr "Altro colore…"
 msgctxt "@title:window"
 msgid "Folder color"
 msgstr "Colore della cartella"
+
+#, kde-format
+msgctxt "@option:check"
+msgid "Show Gallery"
+msgstr "Mostra Raccolta"
