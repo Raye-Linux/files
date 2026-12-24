@@ -12,9 +12,13 @@
 
 #include <QCoreApplication>
 #include <QEvent>
+#include <QFile>
 #include <QGuiApplication>
 #include <QHash>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QQmlEngine>
+#include <QStandardPaths>
 #include <QtMath>
 
 #include <cmath>
@@ -401,6 +405,11 @@ Tokens::Tokens(QObject *parent)
     m_shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals);
     m_shellWatcher = KConfigWatcher::create(m_shell);
     connect(m_shellWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("Appearance")) {
+            m_shell->reparseConfiguration();
+            refresh();
+            return;
+        }
         if (group.name() != QLatin1String("Shapes")) {
             return;
         }
@@ -452,9 +461,33 @@ const TokenSet &Tokens::current()
     return instance()->set();
 }
 
+// The accent of the look, while the person has not chosen one: the same rule
+// as org.raye.ui Tokens.accent. The default look has no file.
+QColor Tokens::lookAccent(bool night) const
+{
+    const KConfigGroup appearance = m_shell->group(QStringLiteral("Appearance"));
+    const QString look = appearance.readEntry("Look", QString());
+    static const QStringList withFile{QStringLiteral("windows10"), QStringLiteral("windows7"), QStringLiteral("retro")};
+    if (!withFile.contains(look) || appearance.readEntry("AccentChosen", false)) {
+        return {};
+    }
+    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(look)));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+    const QJsonObject data = QJsonDocument::fromJson(file.readAll()).object();
+    const QString own = data.value(night ? QLatin1String("night") : QLatin1String("day")).toObject().value(QLatin1String("accent")).toString();
+    return QColor::fromString(own.isEmpty() ? data.value(QLatin1String("values")).toObject().value(QLatin1String("accent")).toString() : own);
+}
+
 void Tokens::refresh()
 {
-    const TokenSet set = TokenSet::fromPalette(QGuiApplication::palette());
+    TokenSet set = TokenSet::fromPalette(QGuiApplication::palette());
+    if (sameRgb(set.color(TokenSet::accent), TokenSet::defaultAccent())) {
+        if (const QColor accent = lookAccent(set.night()); accent.isValid()) {
+            set.setAccent(accent);
+        }
+    }
     if (set == m_set && !m_map.isEmpty()) {
         return;
     }

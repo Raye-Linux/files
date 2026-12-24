@@ -52,6 +52,7 @@ private Q_SLOTS:
     void applicationTokensFollowThePalette();
     void qmlSeesTheSameTable();
     void followsTheShapes();
+    void takesTheAccentOfTheLook();
     void matchesTheTheme();
 };
 
@@ -304,6 +305,38 @@ void RayeUiTokensTest::qmlSeesTheSameTable()
     QApplication::setPalette(TokenSet::table(false).palette());
     QTRY_COMPARE(object->property("base").value<QColor>(), QColor(QStringLiteral("#f5f4f7")));
     QApplication::setPalette(TokenSet::table(true).palette());
+}
+
+void RayeUiTokensTest::takesTheAccentOfTheLook()
+{
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/looks/retro");
+    QVERIFY(QDir().mkpath(folder));
+    QFile look(folder + QStringLiteral("/look.json"));
+    QVERIFY(look.open(QIODevice::WriteOnly));
+    look.write(R"({"values":{"accent":"#2c62c9"}})");
+    look.close();
+    const QPalette before = QGuiApplication::palette();
+    QGuiApplication::setPalette(TokenSet::table(false).palette());
+    Tokens *tokens = Tokens::instance();
+    KConfigGroup appearance = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals)->group(QStringLiteral("Appearance"));
+    const auto accent = [&](const QString &id, bool chosen) {
+        appearance.writeEntry("Look", id);
+        appearance.writeEntry("AccentChosen", chosen);
+        appearance.sync();
+        tokens->refresh();
+        return Tokens::current().color(TokenSet::accent);
+    };
+    QCOMPARE(accent(QStringLiteral("retro"), false), QColor(0x2c62c9));
+    // a violet the person chose stays
+    QCOMPARE(accent(QStringLiteral("retro"), true), TokenSet::defaultAccent());
+    QCOMPARE(accent(QStringLiteral("windows11"), false), TokenSet::defaultAccent());
+    // another colour in the scheme is the person's own
+    QGuiApplication::setPalette(TokenSet::table(false, QColor(0xc00030)).palette());
+    QCOMPARE(accent(QStringLiteral("retro"), false), QColor(0xc00030));
+    accent(QStringLiteral("windows11"), false);
+    QGuiApplication::setPalette(before);
+    tokens->refresh();
+    QVERIFY(look.remove());
 }
 
 void RayeUiTokensTest::followsTheShapes()

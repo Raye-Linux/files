@@ -171,6 +171,7 @@ public:
     bool operator==(const TokenSet &other) const;
 
 private:
+    friend class Tokens;
     void setAccent(const QColor &accentColor);
 
     bool m_night = true;
@@ -289,6 +290,7 @@ private:
     explicit Tokens(QObject *parent = nullptr);
 
     bool readShapes();
+    QColor lookAccent(bool night) const;
 
     TokenSet m_set;
     QVariantMap m_map;
