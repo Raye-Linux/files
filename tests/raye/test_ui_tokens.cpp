@@ -10,19 +10,31 @@
 
 #include "ui/tokens.h"
 
+#include <KConfigGroup>
+#include <KConfigWatcher>
+#include <KSharedConfig>
+
 #include <QApplication>
 #include <QDir>
 #include <QQmlComponent>
 #include <QQmlEngine>
 #include <QSignalSpy>
+#include <QStandardPaths>
 #include <QTest>
 
 using Raye::Ui::TokenSet;
 using Raye::Ui::Tokens;
+namespace Metrics = Raye::Ui::Metrics;
 
 class RayeUiTokensTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        QStandardPaths::setTestModeEnabled(true);
+    }
 
 private Q_SLOTS:
     void tableHasTheThemeValues();
@@ -39,6 +51,7 @@ private Q_SLOTS:
     void contrastOfTheTable();
     void applicationTokensFollowThePalette();
     void qmlSeesTheSameTable();
+    void followsTheShapes();
     void matchesTheTheme();
 };
 
@@ -291,6 +304,40 @@ void RayeUiTokensTest::qmlSeesTheSameTable()
     QApplication::setPalette(TokenSet::table(false).palette());
     QTRY_COMPARE(object->property("base").value<QColor>(), QColor(QStringLiteral("#f5f4f7")));
     QApplication::setPalette(TokenSet::table(true).palette());
+}
+
+void RayeUiTokensTest::followsTheShapes()
+{
+    QCOMPARE(int(Metrics::radiusOverlay), 8);
+    QCOMPARE(Tokens::instance()->controlHeight(), 32);
+    KSharedConfigPtr shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals);
+    KConfigGroup shapes = shell->group(QStringLiteral("Shapes"));
+    const auto tell = [&] {
+        shell->sync();
+        // what KConfigWatcher says when Settings writes a choice
+        const auto watcher = KConfigWatcher::create(shell);
+        Q_EMIT watcher->configChanged(shapes, {});
+    };
+    QSignalSpy changed(Tokens::instance(), &Tokens::changed);
+    shapes.writeEntry("Corners", 0);
+    shapes.writeEntry("Density", "compact");
+    tell();
+    QCOMPARE(changed.count(), 1);
+    QCOMPARE(int(Metrics::radiusControl), 0);
+    QCOMPARE(Tokens::instance()->controlHeight(), 28);
+    shapes.writeEntry("Corners", 150);
+    shapes.writeEntry("Density", "roomy");
+    tell();
+    QCOMPARE(int(Metrics::radiusControl), 6);
+    QCOMPARE(int(Metrics::controlHeight), 36);
+    // a wrong value is no choice
+    shapes.writeEntry("Corners", 9000);
+    shapes.writeEntry("Density", "huge");
+    tell();
+    QCOMPARE(int(Metrics::radiusControl), 4);
+    QCOMPARE(int(Metrics::controlHeight), 32);
+    shell->deleteGroup(QStringLiteral("Shapes"));
+    tell();
 }
 
 void RayeUiTokensTest::matchesTheTheme()

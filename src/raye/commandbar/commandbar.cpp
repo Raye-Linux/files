@@ -36,7 +36,7 @@ using Ui::CommandButton;
 
 namespace
 {
-constexpr int buttonHeight = Ui::Metrics::controlHeight;
+constexpr const Ui::Metrics::Shape &buttonHeight = Ui::Metrics::controlHeight;
 constexpr int separatorWidth = 2 * CommandBar::separatorMargin + 1;
 constexpr int detailsGap = 8; // between "…" and Details when they meet
 

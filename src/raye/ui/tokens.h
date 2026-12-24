@@ -8,6 +8,9 @@
 
 #include "uiexport.h"
 
+#include <KConfigWatcher>
+#include <KSharedConfig>
+
 #include <QColor>
 #include <QFont>
 #include <QObject>
@@ -24,7 +27,28 @@ namespace Raye::Ui
 // colours are in TokenSet; these never change with the mode.
 namespace Metrics
 {
-constexpr int controlHeight = 32;
+// A size that follows the shapes a person chose (Settings > Personalization >
+// Shapes): it reads as the int it is now, and as Raye's own without a choice.
+class RAYE_UI_EXPORT Shape
+{
+public:
+    enum Kind {
+        Corner,
+        Height,
+    };
+    constexpr Shape(int own, Kind kind)
+        : m_own(own)
+        , m_kind(kind)
+    {
+    }
+    operator int() const;
+
+private:
+    int m_own;
+    Kind m_kind;
+};
+
+inline constexpr Shape controlHeight{32, Shape::Height};
 constexpr int compactHeight = 24;
 constexpr int iconButtonWidth = 40; // a command bar button with no label
 constexpr int labelPadding = 12; // left and right of a labelled button
@@ -32,9 +56,9 @@ constexpr int iconSize = 16;
 constexpr int iconTextGap = 8;
 constexpr int chevronSize = 12;
 constexpr int splitChevronWidth = 28; // the menu half of a split button
-constexpr int radiusControl = 4;
-constexpr int radiusOverlay = 8;
-constexpr int radiusSmall = 2;
+inline constexpr Shape radiusControl{4, Shape::Corner};
+inline constexpr Shape radiusOverlay{8, Shape::Corner};
+inline constexpr Shape radiusSmall{2, Shape::Corner};
 constexpr int focusMargin = 3; // focus ring outside the control
 constexpr int focusOuter = 2;
 constexpr int focusInner = 1;
@@ -43,7 +67,7 @@ constexpr int separatorLength = 24;
 constexpr int flyoutPadding = 4;
 constexpr int flyoutGap = 4; // between the anchor and the flyout
 constexpr int flyoutSlide = 6; // the popup comes in from this far
-constexpr int menuItemHeight = 32;
+inline constexpr Shape menuItemHeight{32, Shape::Height};
 constexpr int pivotHeight = 40;
 constexpr int pivotPadding = 12;
 constexpr int pillWidth = 16; // selected pivot item underline
@@ -162,13 +186,13 @@ class RAYE_UI_EXPORT Tokens : public QObject
     Q_OBJECT
     Q_PROPERTY(bool night READ night NOTIFY changed)
     Q_PROPERTY(QVariantMap colors READ colors NOTIFY changed)
-    Q_PROPERTY(int controlHeight READ controlHeight CONSTANT)
+    Q_PROPERTY(int controlHeight READ controlHeight NOTIFY changed)
     Q_PROPERTY(int wheelLine READ wheelLine CONSTANT)
     Q_PROPERTY(int compactHeight READ compactHeight CONSTANT)
     Q_PROPERTY(int iconButtonWidth READ iconButtonWidth CONSTANT)
     Q_PROPERTY(int iconSize READ iconSize CONSTANT)
-    Q_PROPERTY(int radiusControl READ radiusControl CONSTANT)
-    Q_PROPERTY(int radiusOverlay READ radiusOverlay CONSTANT)
+    Q_PROPERTY(int radiusControl READ radiusControl NOTIFY changed)
+    Q_PROPERTY(int radiusOverlay READ radiusOverlay NOTIFY changed)
     Q_PROPERTY(int durationFaster READ durationFaster NOTIFY motionChanged)
     Q_PROPERTY(int durationFast READ durationFast NOTIFY motionChanged)
     Q_PROPERTY(int durationNormal READ durationNormal NOTIFY motionChanged)
@@ -263,8 +287,12 @@ protected:
 private:
     explicit Tokens(QObject *parent = nullptr);
 
+    bool readShapes();
+
     TokenSet m_set;
     QVariantMap m_map;
+    KSharedConfigPtr m_shell;
+    KConfigWatcher::Ptr m_shellWatcher;
 };
 
 // Registers org.raye.files.kit (Kit, the Tokens above) for QML. Done once

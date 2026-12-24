@@ -8,6 +8,8 @@
 #include "cardshadow.h"
 #include "motion.h"
 
+#include <KConfigGroup>
+
 #include <QCoreApplication>
 #include <QEvent>
 #include <QGuiApplication>
@@ -47,6 +49,13 @@ const char *const s_extraNames[] = {
 };
 
 static_assert(s_tableSize + int(sizeof(s_extraNames) / sizeof(s_extraNames[0])) == TokenSet::RoleCount);
+
+// The person's shapes: corners in % of Raye's own, and how much taller a
+// control is. Kept here so that Metrics reads them without a lookup.
+constexpr int maxCorners = 200;
+constexpr int densityStep = 4;
+int s_corners = 100;
+int s_heightStep = 0;
 
 // The hand-tuned shades of the Raye violet (theme token table).
 const AccentShades s_nightViolet = {QColor(0x7b3cff), QColor(0x8950ff), QColor(0x6a2fe6), QColor(0xb48cff), QColor(0x3a2a5e), QColor(0xffffff)};
@@ -389,6 +398,18 @@ Tokens::Tokens(QObject *parent)
         qApp->installEventFilter(this);
     }
     connect(Motion::notifier(), &Motion::Notifier::speedChanged, this, &Tokens::motionChanged);
+    m_shell = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals);
+    m_shellWatcher = KConfigWatcher::create(m_shell);
+    connect(m_shellWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() != QLatin1String("Shapes")) {
+            return;
+        }
+        m_shell->reparseConfiguration();
+        if (readShapes()) {
+            Q_EMIT changed();
+        }
+    });
+    readShapes();
     refresh();
 }
 
@@ -400,6 +421,30 @@ Tokens *Tokens::instance()
         tokens = new Tokens(qApp);
     }
     return tokens;
+}
+
+Metrics::Shape::operator int() const
+{
+    if (qApp) {
+        Tokens::instance();
+    }
+    return m_kind == Corner ? qRound(m_own * s_corners / 100.0) : m_own + s_heightStep;
+}
+
+bool Tokens::readShapes()
+{
+    const KConfigGroup shapes = m_shell->group(QStringLiteral("Shapes"));
+    bool ok = false;
+    int corners = shapes.readEntry("Corners", QString()).toInt(&ok);
+    if (!ok || corners < 0 || corners > maxCorners) {
+        corners = 100;
+    }
+    const QString density = shapes.readEntry("Density", QString());
+    const int step = density == QLatin1String("compact") ? -densityStep : density == QLatin1String("roomy") ? densityStep : 0;
+    const bool other = corners != s_corners || step != s_heightStep;
+    s_corners = corners;
+    s_heightStep = step;
+    return other;
 }
 
 const TokenSet &Tokens::current()
