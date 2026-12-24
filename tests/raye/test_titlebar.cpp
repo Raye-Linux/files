@@ -24,6 +24,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QMenu>
+#include <QPaintEvent>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -765,6 +766,31 @@ void RayeTitleBarTest::glassInTheWindows7Look()
     QVERIFY(QTest::qWaitForWindowActive(&other));
     QTRY_VERIFY(paints.count > 0);
     QVERIFY(at(row.grab().toImage(), 558, 14).red() < at(row.grab().toImage(), 558, 14).blue() + 80);
+
+    // inside a window the whole row is painted again, not the buttons alone
+    QWidget holder;
+    TitleBar inside(&holder);
+    inside.setOwnTitleBar(true);
+    inside.resize(600, Metrics::rowHeight);
+    holder.resize(600, 200);
+    holder.show();
+    holder.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&holder));
+    QTest::qWait(50);
+    struct Painted : QObject {
+        QRegion region;
+        bool eventFilter(QObject *, QEvent *event) override
+        {
+            if (event->type() == QEvent::Paint) {
+                region += static_cast<QPaintEvent *>(event)->region();
+            }
+            return false;
+        }
+    } painted;
+    inside.installEventFilter(&painted);
+    other.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&other));
+    QTRY_VERIFY(painted.region.contains(QPoint(300, 15)));
 
     qApp->setPalette(before);
     look.deleteEntry("Look");

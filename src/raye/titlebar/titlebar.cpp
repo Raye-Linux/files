@@ -823,6 +823,9 @@ bool TitleBar::event(QEvent *event)
         relayout();
     } else if (event->type() == QEvent::Show) {
         watchWindow();
+    } else if (event->type() == QEvent::WindowActivate || event->type() == QEvent::WindowDeactivate) {
+        // ActivationChange goes to the window alone
+        update();
     }
     return QWidget::event(event);
 }
