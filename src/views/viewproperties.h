@@ -13,6 +13,8 @@
 
 #include <QUrl>
 
+#include <optional>
+
 class ViewPropertySettings;
 /**
  * @brief Maintains the view properties like 'view mode' or
@@ -175,6 +177,18 @@ private:
     bool m_autoSave;
     QString m_filePath;
     ViewPropertySettings *m_node;
+
+    // Raye: see keepPlaceDefaultsOut()
+    struct PlaceValues {
+        int viewMode = 0;
+        bool groupedSorting = false;
+        bool sortFoldersFirst = true;
+        QString sortRole;
+        int sortOrder = 0;
+    };
+    void keepPlaceDefaultsOut();
+    std::optional<PlaceValues> m_everyFolder;
+    PlaceValues m_thisPlace;
 };
 
 #endif

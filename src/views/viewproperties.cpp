@@ -228,6 +228,13 @@ ViewProperties::ViewProperties(const QUrl &url)
         const bool modeUnset = !m_node->config()->group(QStringLiteral("Dolphin")).hasKey("ViewMode");
         const bool placeDiffers = defaults.mode != Raye::ViewDefaults::Mode::Details || !defaults.groupRole.isEmpty();
         if (modeUnset || (useGlobalViewProps && placeDiffers)) {
+            if (useGlobalViewProps && placeDiffers) {
+                m_everyFolder = PlaceValues{modeUnset ? int(DolphinView::DetailsView) : m_node->viewMode(),
+                                            m_node->groupedSorting(),
+                                            m_node->sortFoldersFirst(),
+                                            m_node->sortRole(),
+                                            m_node->sortOrder()};
+            }
             // Details is written as the plain layout: a folder later set to
             // Details by hand then matches it and leaves no file behind.
             if (defaults.mode == Raye::ViewDefaults::Mode::Details) {
@@ -241,6 +248,7 @@ ViewProperties::ViewProperties(const QUrl &url)
                 m_node->setSortOrder(defaults.sortOrder);
                 m_node->setSortFoldersFirst(false);
             }
+            m_thisPlace = PlaceValues{m_node->viewMode(), m_node->groupedSorting(), m_node->sortFoldersFirst(), m_node->sortRole(), m_node->sortOrder()};
         }
     }
 
@@ -553,9 +561,35 @@ void ViewProperties::update()
     m_node->setTimestamp(QDateTime::currentDateTime());
 }
 
+// Raye: Pictures and Downloads look different by default, on top of the one set
+// of properties every folder shares. What nobody changed goes back before that
+// set is written, or a visit to Pictures would turn every folder into icons.
+void ViewProperties::keepPlaceDefaultsOut()
+{
+    if (!m_everyFolder) {
+        return;
+    }
+    if (m_node->viewMode() == m_thisPlace.viewMode) {
+        m_node->setViewMode(m_everyFolder->viewMode);
+    }
+    if (m_node->groupedSorting() == m_thisPlace.groupedSorting) {
+        m_node->setGroupedSorting(m_everyFolder->groupedSorting);
+    }
+    if (m_node->sortFoldersFirst() == m_thisPlace.sortFoldersFirst) {
+        m_node->setSortFoldersFirst(m_everyFolder->sortFoldersFirst);
+    }
+    if (m_node->sortRole() == m_thisPlace.sortRole) {
+        m_node->setSortRole(m_everyFolder->sortRole);
+    }
+    if (m_node->sortOrder() == m_thisPlace.sortOrder) {
+        m_node->setSortOrder(m_everyFolder->sortOrder);
+    }
+}
+
 void ViewProperties::save()
 {
     qCDebug(DolphinDebug) << "Saving view-properties to" << m_filePath;
+    keepPlaceDefaultsOut();
 
     auto cleanDotDirectoryFile = [this]() {
         const QString settingsFile = m_filePath + QDir::separator() + ViewPropertiesFileName;
