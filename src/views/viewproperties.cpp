@@ -13,6 +13,7 @@
 #include "viewdefaults/viewdefaults.h" // Raye
 
 #include <QCryptographicHash>
+#include <QScopeGuard>
 #include <QTemporaryFile>
 
 #include <KFileItem>
@@ -229,11 +230,10 @@ ViewProperties::ViewProperties(const QUrl &url)
         const bool placeDiffers = defaults.mode != Raye::ViewDefaults::Mode::Details || !defaults.groupRole.isEmpty();
         if (modeUnset || (useGlobalViewProps && placeDiffers)) {
             if (useGlobalViewProps && placeDiffers) {
-                m_everyFolder = PlaceValues{modeUnset ? int(DolphinView::DetailsView) : m_node->viewMode(),
-                                            m_node->groupedSorting(),
-                                            m_node->sortFoldersFirst(),
-                                            m_node->sortRole(),
-                                            m_node->sortOrder()};
+                m_everyFolder = placeValues();
+                if (modeUnset) {
+                    m_everyFolder->viewMode = int(DolphinView::DetailsView);
+                }
             }
             // Details is written as the plain layout: a folder later set to
             // Details by hand then matches it and leaves no file behind.
@@ -248,7 +248,7 @@ ViewProperties::ViewProperties(const QUrl &url)
                 m_node->setSortOrder(defaults.sortOrder);
                 m_node->setSortFoldersFirst(false);
             }
-            m_thisPlace = PlaceValues{m_node->viewMode(), m_node->groupedSorting(), m_node->sortFoldersFirst(), m_node->sortRole(), m_node->sortOrder()};
+            m_thisPlace = placeValues();
         }
     }
 
@@ -543,6 +543,7 @@ void ViewProperties::setDirProperties(const ViewProperties &props)
     setVisibleRoles(props.visibleRoles());
     setHeaderColumnWidths(props.headerColumnWidths());
     m_node->setVersion(props.m_node->version());
+    m_everyFolder.reset(); // Raye: copied on purpose, also what looks like the default of this place
 }
 
 void ViewProperties::setAutoSaveEnabled(bool autoSave)
@@ -559,6 +560,20 @@ void ViewProperties::update()
 {
     m_changedProps = true;
     m_node->setTimestamp(QDateTime::currentDateTime());
+}
+
+ViewProperties::PlaceValues ViewProperties::placeValues() const
+{
+    return {m_node->viewMode(), m_node->groupedSorting(), m_node->sortFoldersFirst(), m_node->sortRole(), m_node->sortOrder()};
+}
+
+void ViewProperties::setPlaceValues(const PlaceValues &values)
+{
+    m_node->setViewMode(values.viewMode);
+    m_node->setGroupedSorting(values.groupedSorting);
+    m_node->setSortFoldersFirst(values.sortFoldersFirst);
+    m_node->setSortRole(values.sortRole);
+    m_node->setSortOrder(values.sortOrder);
 }
 
 // Raye: Pictures and Downloads look different by default, on top of the one set
@@ -589,7 +604,12 @@ void ViewProperties::keepPlaceDefaultsOut()
 void ViewProperties::save()
 {
     qCDebug(DolphinDebug) << "Saving view-properties to" << m_filePath;
+    // Raye: written without them, but this object still says what its place shows
+    const PlaceValues shown = placeValues();
     keepPlaceDefaultsOut();
+    const auto showAgain = qScopeGuard([this, &shown] {
+        setPlaceValues(shown);
+    });
 
     auto cleanDotDirectoryFile = [this]() {
         const QString settingsFile = m_filePath + QDir::separator() + ViewPropertiesFileName;
