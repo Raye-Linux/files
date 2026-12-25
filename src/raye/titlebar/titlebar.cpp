@@ -257,10 +257,8 @@ protected:
         QColor fill(Qt::transparent);
         const bool red = m_kind == Close && (hovered || pressed || (m_look.closeFilled && window() && window()->isActiveWindow()));
         if (red) {
-            fill = closeFill(t, pressed);
-            if (m_look.closeFilled && hovered && !pressed) {
-                fill = fill.lighter(118);
-            }
+            // on red at rest it is the darker one, like the decoration's
+            fill = closeFill(t, pressed || !hovered);
         } else if (pressed) {
             fill = m_ink.isValid() ? inked(0.12) : t.color(TokenSet::fillSubtlePressed);
         } else if (hovered) {
