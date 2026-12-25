@@ -462,22 +462,27 @@ const TokenSet &Tokens::current()
     return instance()->set();
 }
 
+// The file of a look (raye/looks/<id>/look.json of raye-theme). A word,
+// never a path; the default look has no file.
+QJsonObject Tokens::lookFile(const QString &look)
+{
+    static const QRegularExpression word(QStringLiteral("\\A[a-z][a-z0-9-]{1,31}\\z"));
+    if (!word.match(look).hasMatch()) {
+        return {};
+    }
+    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(look)));
+    return file.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(file.readAll()).object() : QJsonObject();
+}
+
 // The accent of the look, while the person has not chosen one: the same rule
 // as org.raye.ui Tokens.accent. The default look has no file.
 QColor Tokens::lookAccent(bool night) const
 {
     const KConfigGroup appearance = m_shell->group(QStringLiteral("Appearance"));
-    const QString look = appearance.readEntry("Look", QString());
-    // a word, never a path; the default look has no file
-    static const QRegularExpression word(QStringLiteral("\\A[a-z][a-z0-9-]{1,31}\\z"));
-    if (!word.match(look).hasMatch() || appearance.readEntry("AccentChosen", false)) {
+    if (appearance.readEntry("AccentChosen", false)) {
         return {};
     }
-    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(look)));
-    if (!file.open(QIODevice::ReadOnly)) {
-        return {};
-    }
-    const QJsonObject data = QJsonDocument::fromJson(file.readAll()).object();
+    const QJsonObject data = lookFile(appearance.readEntry("Look", QString()));
     const QString own = data.value(night ? QLatin1String("night") : QLatin1String("day")).toObject().value(QLatin1String("accent")).toString();
     return QColor::fromString(own.isEmpty() ? data.value(QLatin1String("values")).toObject().value(QLatin1String("accent")).toString() : own);
 }

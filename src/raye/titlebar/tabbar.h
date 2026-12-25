@@ -63,18 +63,29 @@ public:
         return m_hoverIndex;
     }
 
-    // The tabs stand on the strong blue row of the retro look: those not
-    // chosen are written in white.
-    void setOnBlue(bool blue)
+    // The tabs stand on a row of a strong colour (the retro look, or a look
+    // with a flat frame): those not chosen are written in `ink`. `row` is
+    // that colour when it is a plain one.
+    void setOnColor(const QColor &ink, const QColor &row = QColor())
     {
-        if (m_onBlue != blue) {
-            m_onBlue = blue;
+        if (m_ink != ink || m_row != row) {
+            m_ink = ink;
+            m_row = row;
             update();
         }
     }
-    bool onBlue() const
+    // not valid on the usual row
+    QColor ink(qreal alpha = 1) const
     {
-        return m_onBlue;
+        QColor ink = m_ink;
+        if (ink.isValid()) {
+            ink.setAlphaF(alpha);
+        }
+        return ink;
+    }
+    QColor rowColor() const
+    {
+        return m_row;
     }
 
     // Closes a tab the way the close button does: it shrinks out, then
@@ -137,7 +148,8 @@ private:
     QList<TabState> m_states;
     quint64 m_nextId = 1;
     int m_available = -1;
-    bool m_onBlue = false;
+    QColor m_ink;
+    QColor m_row;
     int m_hoverIndex = -1;
     int m_dropIndex = -1;
     int m_dragIndex = -1;

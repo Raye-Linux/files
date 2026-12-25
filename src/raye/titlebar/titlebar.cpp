@@ -6,6 +6,7 @@
 
 #include "titlebar.h"
 
+#include "captionflat.h"
 #include "captionglass.h"
 #include "captionretro.h"
 #include "tabbar.h"
@@ -115,6 +116,8 @@ public:
         int height = 0;
         int sign = 0;
         bool wideClose = false;
+        // Close is red in a window in use without the pointer on it
+        bool closeFilled = false;
         QColor close;
         bool operator==(const Look &) const = default;
     };
@@ -159,11 +162,11 @@ public:
         return m_look.style == Round || m_look.style == Dots || m_look.style == Retro;
     }
 
-    // the title row under the button is strong blue: light signs
-    void setOnBlue(bool blue)
+    // the title row under the button has a strong colour: signs in one ink
+    void setOnColor(const QColor &ink)
     {
-        if (m_onBlue != blue) {
-            m_onBlue = blue;
+        if (m_ink != ink) {
+            m_ink = ink;
             update();
         }
     }
@@ -252,12 +255,16 @@ protected:
         }
 
         QColor fill(Qt::transparent);
-        if (m_kind == Close && (hovered || pressed)) {
+        const bool red = m_kind == Close && (hovered || pressed || (m_look.closeFilled && window() && window()->isActiveWindow()));
+        if (red) {
             fill = closeFill(t, pressed);
+            if (m_look.closeFilled && hovered && !pressed) {
+                fill = fill.lighter(118);
+            }
         } else if (pressed) {
-            fill = m_onBlue ? light(0.12) : t.color(TokenSet::fillSubtlePressed);
+            fill = m_ink.isValid() ? inked(0.12) : t.color(TokenSet::fillSubtlePressed);
         } else if (hovered) {
-            fill = m_onBlue ? light(0.20) : t.color(TokenSet::fillSubtleHover);
+            fill = m_ink.isValid() ? inked(0.20) : t.color(TokenSet::fillSubtleHover);
         }
         if (m_fill.target() != fill) {
             // The close red comes in at once, like the decoration's.
@@ -276,11 +283,11 @@ protected:
         }
 
         QColor ink = t.color(TokenSet::textPrimary);
-        if (m_onBlue) {
-            ink = light(isEnabled() ? 1 : 0.45);
+        if (m_ink.isValid() && !(red && m_look.closeFilled)) {
+            ink = inked(isEnabled() ? 1 : 0.45);
         } else if (!isEnabled()) {
             ink = t.color(TokenSet::textDisabled);
-        } else if (m_kind == Close && (hovered || pressed)) {
+        } else if (red) {
             ink = inkOnClose();
         } else if (m_kind != NewTab && window() && !window()->isActiveWindow()) {
             ink = t.color(TokenSet::textSecondary);
@@ -357,6 +364,13 @@ private:
             return pressed ? m_look.close.darker(120) : m_look.close;
         }
         return t.color(pressed ? TokenSet::captionClosePressed : TokenSet::captionClose);
+    }
+
+    QColor inked(qreal alpha) const
+    {
+        QColor ink = m_ink;
+        ink.setAlphaF(alpha);
+        return ink;
     }
 
     // white on the red of Close, dark on a light chosen colour
@@ -481,7 +495,8 @@ private:
     bool m_maximized = false;
     Look m_look;
     bool m_first = false;
-    bool m_onBlue = false;
+    // not valid: the signs have the colours of the text
+    QColor m_ink;
     QRect m_glassRow;
 };
 }
@@ -521,7 +536,10 @@ TitleBar::TitleBar(QWidget *parent)
     m_maximize->installEventFilter(this);
     connect(m_maximize, &QAbstractButton::pressed, m_snapTimer, &QTimer::stop);
 
-    connect(Tokens::instance(), &Tokens::changed, this, qOverload<>(&QWidget::update));
+    connect(Tokens::instance(), &Tokens::changed, this, [this] {
+        updateInk();
+        update();
+    });
     m_lookWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals));
     connect(m_lookWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         if (group.name() == QLatin1String("Appearance")) {
@@ -578,6 +596,7 @@ void TitleBar::readCaptions()
     look.sign = size("SignSize", 20);
     look.wideClose = frame.readEntry("WideClose", QString()) == QLatin1String("yes")
         || (look.style == RowButton::Glass && frame.readEntry("WideClose", QString()) != QLatin1String("no"));
+    look.closeFilled = m_flat.closeFilled;
     const QString color = frame.readEntry("CloseColor", QString());
     if (color.size() == 7 && color.startsWith(QLatin1Char('#'))) {
         look.close = QColor::fromString(color);
@@ -599,11 +618,13 @@ void TitleBar::readLook()
     const QString look = m_lookWatcher->config()->group(QStringLiteral("Appearance")).readEntry("Look", QString());
     const bool glass = isGlassLook(look);
     const bool retro = isRetroLook(look);
-    if (glass == m_glass && retro == m_retro) {
+    const CaptionFlat::Row flat = CaptionFlat::read(look);
+    if (glass == m_glass && retro == m_retro && flat == m_flat) {
         return;
     }
     m_glass = glass;
     m_retro = retro;
+    m_flat = flat;
     updateGeometry();
     readCaptions();
 }
@@ -775,16 +796,33 @@ int TitleBar::captionsMargin() const
     return static_cast<const RowButton *>(m_close)->loose() ? 6 : 0;
 }
 
-void TitleBar::relayout()
+QColor TitleBar::flatColor() const
 {
-    const bool blue = m_retro && m_own;
-    static_cast<RowButton *>(m_newTab)->setOnBlue(blue);
-    for (QAbstractButton *b : {m_minimize, m_maximize, m_close}) {
-        static_cast<RowButton *>(b)->setOnBlue(blue);
+    const TokenSet &t = Tokens::current();
+    return CaptionFlat::color(m_flat, t.night(), isActiveWindow(), t.color(TokenSet::accent));
+}
+
+void TitleBar::updateInk()
+{
+    QColor ink;
+    QColor row;
+    if (m_own && m_retro) {
+        ink = Qt::white;
+    } else if (m_own && m_flat.on) {
+        row = flatColor();
+        ink = CaptionFlat::ink(row);
+    }
+    for (QAbstractButton *b : {m_newTab, m_minimize, m_maximize, m_close}) {
+        static_cast<RowButton *>(b)->setOnColor(ink);
     }
     if (auto *raye = qobject_cast<TabBar *>(m_tabs)) {
-        raye->setOnBlue(blue);
+        raye->setOnColor(ink, row);
     }
+}
+
+void TitleBar::relayout()
+{
+    updateInk();
     const int captions = captionsWidth();
     if (m_own) {
         int x = m_captionsLeft ? captionsMargin() : width() - captions;
@@ -825,6 +863,7 @@ bool TitleBar::event(QEvent *event)
         watchWindow();
     } else if (event->type() == QEvent::WindowActivate || event->type() == QEvent::WindowDeactivate) {
         // ActivationChange goes to the window alone
+        updateInk();
         update();
     }
     return QWidget::event(event);
@@ -879,6 +918,8 @@ void TitleBar::paintEvent(QPaintEvent *event)
         paintGlassRow(&p, rect(), Tokens::current().night());
     } else if (m_retro && m_own) {
         CaptionRetro::paintRow(&p, rect(), Tokens::current().night(), isActiveWindow());
+    } else if (m_flat.on && m_own) {
+        p.fillRect(event->rect(), flatColor());
     } else {
         p.fillRect(event->rect(), Tokens::current().color(TokenSet::bgBase));
     }
@@ -886,7 +927,7 @@ void TitleBar::paintEvent(QPaintEvent *event)
         const int captions = captionsWidth();
         const int left = Metrics::leftMargin + 4 + (m_captionsLeft ? captions : 0);
         const QRect room(left, 0, width() - Metrics::leftMargin - 4 - captions, Metrics::rowHeight);
-        p.setPen(m_retro && m_own ? light(isActiveWindow() ? 1 : 0.85) : Tokens::current().color(isActiveWindow() ? TokenSet::textPrimary : TokenSet::textSecondary));
+        p.setPen(m_retro && m_own ? light(isActiveWindow() ? 1 : 0.85) : m_flat.on && m_own ? CaptionFlat::ink(flatColor()) : Tokens::current().color(isActiveWindow() ? TokenSet::textPrimary : TokenSet::textSecondary));
         p.drawText(room, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine, p.fontMetrics().elidedText(m_caption, Qt::ElideRight, room.width()));
     }
 }

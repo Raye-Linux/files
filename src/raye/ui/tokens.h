@@ -13,6 +13,7 @@
 
 #include <QColor>
 #include <QFont>
+#include <QJsonObject>
 #include <QObject>
 #include <QPalette>
 #include <QStringList>
@@ -216,6 +217,8 @@ public:
     static const TokenSet &current();
     // The accent of a palette, or the one of the look when the look brings its own.
     static QColor accentOver(const QColor &ofPalette);
+    // the file of a look, empty for the default one
+    static QJsonObject lookFile(const QString &look);
 
     bool night() const
     {
