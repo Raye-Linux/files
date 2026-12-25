@@ -186,6 +186,8 @@ private:
         QString sortRole;
         int sortOrder = 0;
     };
+    PlaceValues placeValues() const;
+    void setPlaceValues(const PlaceValues &values);
     void keepPlaceDefaultsOut();
     std::optional<PlaceValues> m_everyFolder;
     PlaceValues m_thisPlace;

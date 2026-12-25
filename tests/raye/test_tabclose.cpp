@@ -322,6 +322,33 @@ private Q_SLOTS:
         QCOMPARE(ViewProperties(documents).rayeViewMode(), int(Raye::ViewDefaults::Mode::List));
     }
 
+    // "Apply to all folders" in Pictures hands its icons on, although they look
+    // like the default of that place; and a saved object still says what the
+    // window shows, because the dialog reads it again at the next Apply.
+    void placeViewCanBeHandedOnPurpose()
+    {
+        const QUrl documents = QUrl::fromLocalFile(m_dir.path());
+        const QUrl pictures = QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
+        QVERIFY(QDir().mkpath(pictures.toLocalFile()));
+        ViewProperties(documents).setRayeViewMode(int(Raye::ViewDefaults::Mode::Details));
+        QCOMPARE(ViewProperties(documents).viewMode(), DolphinView::DetailsView);
+
+        ViewProperties shown(pictures);
+        shown.setAutoSaveEnabled(false);
+        shown.setHiddenFilesShown(!shown.hiddenFilesShown());
+        shown.save();
+        QCOMPARE(shown.viewMode(), DolphinView::IconsView);
+        QCOMPARE(ViewProperties(documents).viewMode(), DolphinView::DetailsView);
+
+        {
+            ViewProperties all(pictures);
+            all.setDirProperties(shown);
+            all.save();
+        }
+        QCOMPARE(ViewProperties(documents).viewMode(), DolphinView::IconsView);
+        ViewProperties(documents).setRayeViewMode(int(Raye::ViewDefaults::Mode::Details));
+    }
+
 private:
     DolphinTabWidget *open(DolphinMainWindow &window, int count)
     {
