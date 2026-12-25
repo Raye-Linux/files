@@ -199,6 +199,7 @@ public Q_SLOTS:
 
 private Q_SLOTS:
     void slotCutItemsChanged();
+    void slotIconsReplaced(); // Raye
     void slotRoleEditingCanceled(const QByteArray &role, const QVariant &value);
     void slotRoleEditingFinished(const QByteArray &role, const QVariant &value);
 

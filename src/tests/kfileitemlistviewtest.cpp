@@ -6,13 +6,19 @@
 
 #include "kitemviews/kfileitemlistview.h"
 #include "kitemviews/kfileitemmodel.h"
+#include "kitemviews/kitemlistcontainer.h"
+#include "kitemviews/kitemlistcontroller.h"
+#include "kitemviews/kitemlistselectionmanager.h"
 #include "testdir.h"
 
 #include <KDirLister>
+#include <KIconLoader>
 
 #include <QGraphicsView>
+#include <QIcon>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QTest>
 
 class KFileItemListViewTest : public QObject
@@ -24,6 +30,8 @@ private Q_SLOTS:
     void init();
     void cleanup();
     void testGroupedItemChanges();
+    void testIconsFollowTheIconTheme_data();
+    void testIconsFollowTheIconTheme();
 
 private:
     KFileItemListView *m_listView;
@@ -103,6 +111,101 @@ void KFileItemListViewTest::testGroupedItemChanges()
     m_model->m_dirLister->updateDirectory(m_testDir->url());
     QVERIFY(itemsRemovedSpy.wait());
     QCOMPARE(m_model->count(), 2);
+}
+
+void KFileItemListViewTest::testIconsFollowTheIconTheme_data()
+{
+    QTest::addColumn<KStandardItemListView::ItemLayout>("layout");
+    QTest::newRow("details") << KStandardItemListView::DetailsLayout;
+    QTest::newRow("icons") << KStandardItemListView::IconsLayout;
+    QTest::newRow("compact") << KStandardItemListView::CompactLayout;
+}
+
+/**
+ * Dark mode comes with other icons. The colors of the window may change
+ * first: the icons drawn in between must not stay.
+ */
+void KFileItemListViewTest::testIconsFollowTheIconTheme()
+{
+    QFETCH(KStandardItemListView::ItemLayout, layout);
+
+    // two themes where every icon is a plain square
+    QTemporaryDir themes;
+    const QList<std::pair<QString, QColor>> colors{{QStringLiteral("day"), Qt::red}, {QStringLiteral("night"), Qt::green}};
+    for (const auto &[theme, color] : colors) {
+        const QString folder = themes.filePath(theme);
+        QVERIFY(QDir().mkpath(folder + QStringLiteral("/all")));
+        QFile index(folder + QStringLiteral("/index.theme"));
+        QVERIFY(index.open(QIODevice::WriteOnly));
+        index.write("[Icon Theme]\nName=Test\nDirectories=all\n[all]\nSize=16\nType=Scalable\nMinSize=1\nMaxSize=512\n");
+        QImage square(16, 16, QImage::Format_ARGB32);
+        square.fill(color);
+        for (const char *name : {"folder", "inode-directory", "unknown", "text-plain", "application-octet-stream"}) {
+            QVERIFY(square.save(folder + QStringLiteral("/all/") + QLatin1String(name) + QStringLiteral(".png")));
+        }
+    }
+    const QStringList pathsBefore = QIcon::themeSearchPaths();
+    const QString themeBefore = QIcon::themeName();
+    QIcon::setThemeSearchPaths({themes.path()});
+    QIcon::setThemeName(QStringLiteral("day"));
+
+    auto model = new KFileItemModel();
+    auto view = new KFileItemListView();
+    view->setItemLayout(layout);
+    auto controller = new KItemListController(model, view);
+    KItemListContainer container(controller);
+    controller->setParent(&container);
+    model->setParent(&container);
+    container.resize(400, 200);
+    container.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&container));
+
+    for (int i = 0; i < 60; ++i) {
+        m_testDir->createDir(QStringLiteral("folder%1").arg(i));
+    }
+    QSignalSpy loaded(model, &KFileItemModel::directoryLoadingCompleted);
+    QSignalSpy inserted(model, &KFileItemModel::itemsInserted);
+    model->loadDirectory(m_testDir->url());
+    QVERIFY(loaded.wait());
+
+    const auto drawn = [&container](const QColor &color) {
+        const QImage image = container.grab().toImage();
+        int count = 0;
+        for (int y = 0; y < image.height(); ++y) {
+            for (int x = 0; x < image.width(); ++x) {
+                count += image.pixelColor(x, y) == color;
+            }
+        }
+        return count;
+    };
+    QTRY_VERIFY(drawn(Qt::red) > 100);
+    controller->selectionManager()->setSelected(3, 2);
+    view->setScrollOffset(40);
+    const int insertedBefore = inserted.count();
+
+    // to the night and back, several times
+    for (int i = 0; i < 3; ++i) {
+        for (const auto &[theme, color] : {colors.at(1), colors.at(0)}) {
+            const QColor old = color == QColor(Qt::red) ? QColor(Qt::green) : QColor(Qt::red);
+            // the colors change, everything is drawn once more with the old icons
+            QPalette palette = container.palette();
+            palette.setColor(QPalette::Window, i % 2 ? Qt::white : Qt::black);
+            container.setPalette(palette);
+            QCOMPARE_GT(drawn(old), 100);
+            QIcon::setThemeName(theme);
+            Q_EMIT KIconLoader::global()->iconLoaderSettingsChanged();
+            QTRY_COMPARE(drawn(old), 0);
+            QCOMPARE_GT(drawn(color), 100);
+        }
+    }
+
+    // the place and the choice of the person stay, the folder is not read again
+    QCOMPARE(controller->selectionManager()->selectedItems().count(), 2);
+    QCOMPARE(view->scrollOffset(), 40.0);
+    QCOMPARE(inserted.count(), insertedBefore);
+
+    QIcon::setThemeName(themeBefore);
+    QIcon::setThemeSearchPaths(pathsBefore);
 }
 
 QTEST_MAIN(KFileItemListViewTest)
