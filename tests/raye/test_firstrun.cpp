@@ -15,6 +15,7 @@
 #include <KConfigGroup>
 #include <KFilePlacesModel>
 #include <KSharedConfig>
+#include <KStandardAction>
 
 #include <QDir>
 #include <QFile>
@@ -363,8 +364,16 @@ void FirstRunTest::systemDolphinrcUsesRealKeys()
     // Read by code, not declared in a .kcfg.
     known.insert(QStringLiteral("Plugins"));
 
+    // KDE's own group: each key must name a standard action.
+    QSet<QString> restrictions;
+    for (const auto id : {KStandardAction::HelpContents, KStandardAction::WhatsThis, KStandardAction::ReportBug, KStandardAction::AboutApp, KStandardAction::AboutKDE}) {
+        restrictions.insert(QLatin1String("action/") + KStandardAction::name(id));
+    }
+    const QStringList restricted = rc.group(QStringLiteral("KDE Action Restrictions")).keyList();
+    QCOMPARE(QSet<QString>(restricted.cbegin(), restricted.cend()), restrictions);
+
     for (const QString &group : rc.groupList()) {
-        if (group == QLatin1String("Raye")) {
+        if (group == QLatin1String("Raye") || group == QLatin1String("KDE Action Restrictions")) {
             continue;
         }
         for (const QString &key : rc.group(group).keyList()) {
