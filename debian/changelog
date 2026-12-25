@@ -1,3 +1,11 @@
+raye-files (25.12.3+raye30~dev12) resolute; urgency=medium
+
+  * A visit to Pictures, Videos or Downloads no longer changes how every other
+    folder looks.
+  * The icons in the tabs follow a change between light and dark.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 23:29:58 +0000
+
 raye-files (25.12.3+raye30~dev11) resolute; urgency=medium
 
   * The buttons, the address bar, the search field and the title row follow
