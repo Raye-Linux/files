@@ -13,6 +13,8 @@
 #include "dolphintabwidget.h"
 #include "dolphinviewcontainer.h"
 #include "ui/motion.h"
+#include "viewdefaults/viewdefaults.h"
+#include "views/viewproperties.h"
 
 #include <KActionCollection>
 #include <KIconLoader>
@@ -191,6 +193,46 @@ private Q_SLOTS:
         paints.count = 0;
         Q_EMIT KIconLoader::global()->iconLoaderSettingsChanged();
         QTRY_VERIFY(paints.count > 0);
+    }
+
+    // All folders share one set of properties. Pictures shows icons and
+    // Downloads groups by date on top of it: a visit there, or a change made
+    // there, must not hand those to every other folder.
+    void placeDefaultsStayInTheirPlace()
+    {
+        const QUrl documents = QUrl::fromLocalFile(m_dir.path());
+        const QUrl pictures = QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
+        const QUrl downloads = QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+        QVERIFY(QDir().mkpath(pictures.toLocalFile()) && QDir().mkpath(downloads.toLocalFile()));
+        QVERIFY(ViewProperties(pictures).viewMode() == DolphinView::IconsView);
+        QVERIFY(ViewProperties(documents).viewMode() == DolphinView::DetailsView);
+        {
+            ViewProperties props(pictures);
+            props.setHiddenFilesShown(true);
+        }
+        QVERIFY(ViewProperties(documents).hiddenFilesShown());
+        QCOMPARE(ViewProperties(documents).viewMode(), DolphinView::DetailsView);
+        QCOMPARE(ViewProperties(pictures).viewMode(), DolphinView::IconsView);
+        {
+            ViewProperties props(downloads);
+            QVERIFY(props.groupedSorting());
+            props.setHiddenFilesShown(false);
+        }
+        QVERIFY(!ViewProperties(documents).hiddenFilesShown());
+        QVERIFY(!ViewProperties(documents).groupedSorting());
+        QCOMPARE(ViewProperties(documents).sortRole(), QByteArray("text"));
+        QCOMPARE(ViewProperties(documents).sortOrder(), Qt::AscendingOrder);
+        QVERIFY(ViewProperties(downloads).groupedSorting());
+        { // a view chosen by hand is still the view of all folders
+            ViewProperties props(documents);
+            props.setRayeViewMode(int(Raye::ViewDefaults::Mode::List));
+        }
+        QCOMPARE(ViewProperties(documents).rayeViewMode(), int(Raye::ViewDefaults::Mode::List));
+        {
+            ViewProperties props(downloads);
+            props.setHiddenFilesShown(true);
+        }
+        QCOMPARE(ViewProperties(documents).rayeViewMode(), int(Raye::ViewDefaults::Mode::List));
     }
 
 private:
