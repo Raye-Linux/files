@@ -37,15 +37,28 @@ class Chrome : public QWidget
 public:
     using QWidget::QWidget;
 
+    // the row of buttons, a bar of its own in some looks
+    void setButtonRow(QWidget *row)
+    {
+        m_row = row;
+    }
+
 protected:
     void paintEvent(QPaintEvent *event) override
     {
         const auto &t = Tokens::current();
         QPainter p(this);
         p.fillRect(event->rect(), t.color(TokenSet::bgLayerSolid));
+        if (const Ui::LookFace bar = Tokens::look().face("barFace"); bar.isValid() && m_row && m_row->isVisible()) {
+            Ui::paintBar(&p, QRectF(0, m_row->y(), width(), height() - m_row->y()), bar);
+            return;
+        }
         p.setPen(t.color(TokenSet::strokeDividerSolid));
         p.drawLine(0, height() - 1, width(), height() - 1);
     }
+
+private:
+    QWidget *m_row = nullptr;
 };
 
 KConfigGroup rayeGroup()
@@ -66,7 +79,8 @@ Shell::Shell(QWidget *parent)
     m_title = new Title::TitleBar(this);
     column->addWidget(m_title);
 
-    m_chrome = new Chrome(this);
+    auto *chrome = new Chrome(this);
+    m_chrome = chrome;
     auto *chromeColumn = new QVBoxLayout(m_chrome);
     chromeColumn->setContentsMargins(0, 0, 0, 1);
     chromeColumn->setSpacing(0);
@@ -76,6 +90,7 @@ Shell::Shell(QWidget *parent)
     chromeColumn->addWidget(m_address);
     m_commands = new Commands::CommandBar(m_chrome);
     chromeColumn->addWidget(m_commands);
+    chrome->setButtonRow(m_commands);
     column->addWidget(m_chrome);
 
     m_splitter = new QSplitter(Qt::Horizontal, this);

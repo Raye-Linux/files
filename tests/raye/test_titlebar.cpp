@@ -22,6 +22,8 @@
 
 #include <QAbstractButton>
 #include <QAction>
+#include <QDir>
+#include <QFile>
 #include <QApplication>
 #include <QMenu>
 #include <QPaintEvent>
@@ -739,6 +741,35 @@ void RayeTitleBarTest::glassInTheWindows7Look()
         QCOMPARE(at(retro, 597, 15), blue);
         const QColor close = at(retro, 576, Metrics::rowHeight / 2);
         QVERIFY(close.red() > close.blue());
+    }
+    // a look that is only a file, with a flat frame: one colour, Close on red
+    {
+        const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/looks/test-flat");
+        QVERIFY(QDir().mkpath(folder));
+        QFile file(folder + QStringLiteral("/look.json"));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(R"({"values": {"accent": "#0f7681", "frame": {"width": 7, "closeFilled": true, "restDay": "#d3d8da", "restNight": "#3b4144"}}})");
+        file.close();
+        setLook(QStringLiteral("test-flat"));
+        TitleBar row;
+        row.setOwnTitleBar(true);
+        row.resize(600, Metrics::rowHeight);
+        const QColor rest(night ? 0x3b4144 : 0xd3d8da);
+        QCOMPARE(at(row.grab().toImage(), 300, 15), rest);
+        QCOMPARE(at(row.grab().toImage(), 558, 4), rest);
+        row.show();
+        row.activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(&row));
+        const QColor used = at(row.grab().toImage(), 300, 15);
+        QCOMPARE(used, set.color(TokenSet::accent));
+        QTRY_VERIFY(at(row.grab().toImage(), 558, 4).red() > at(row.grab().toImage(), 558, 4).blue() + 80);
+        // without a row of its own (a usual title bar over it) nothing changes
+        row.setOwnTitleBar(false);
+        QCOMPARE(at(row.grab().toImage(), 300, 15), set.color(TokenSet::bgBase));
+        // the ink is readable on every accent a person can choose
+        QCOMPARE(CaptionFlat::ink(QColor(0x0f7681)), QColor(Qt::white));
+        QVERIFY(CaptionFlat::ink(QColor(0xffd400)).lightness() < 60);
+        QVERIFY(QFile::remove(file.fileName()));
     }
     setLook(QStringLiteral("windows7"));
 

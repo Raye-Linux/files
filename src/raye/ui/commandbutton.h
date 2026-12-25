@@ -103,6 +103,9 @@ public:
     }
     void setContentAlignment(Qt::Alignment alignment);
 
+    // A round key where the look has glossy ones (Back and Forward).
+    void setRoundKey(bool round);
+
     void setJoin(Join join);
     Join join() const
     {
@@ -138,6 +141,8 @@ protected:
 
 private:
     void init();
+    // The glossy key of this state, invalid where the look draws none.
+    LookFace keyFace(bool pressed) const;
     void syncFromAction();
     QString plainText() const;
 
@@ -146,6 +151,7 @@ private:
     Qt::Alignment m_alignment = Qt::AlignHCenter;
     bool m_iconOnly = false;
     bool m_compact = false;
+    bool m_roundKey = false;
     bool m_chevron = false;
     bool m_hovered = false;
     bool m_menuOpen = false;

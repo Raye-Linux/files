@@ -12,13 +12,9 @@
 
 #include <QCoreApplication>
 #include <QEvent>
-#include <QFile>
 #include <QGuiApplication>
 #include <QHash>
-#include <QJsonDocument>
-#include <QJsonObject>
 #include <QQmlEngine>
-#include <QStandardPaths>
 #include <QtMath>
 
 #include <cmath>
@@ -58,8 +54,11 @@ static_assert(s_tableSize + int(sizeof(s_extraNames) / sizeof(s_extraNames[0])) 
 // control is. Kept here so that Metrics reads them without a lookup.
 constexpr int maxCorners = 200;
 constexpr int densityStep = 4;
-int s_corners = 100;
+int s_corners = -1; // not chosen: the look's corners, else Raye's own
 int s_heightStep = 0;
+// the corners of the look in use, -1 without one
+int s_controlCorner = -1;
+int s_overlayCorner = -1;
 
 // The hand-tuned shades of the Raye violet (theme token table).
 const AccentShades s_nightViolet = {QColor(0x7b3cff), QColor(0x8950ff), QColor(0x6a2fe6), QColor(0xb48cff), QColor(0x3a2a5e), QColor(0xffffff)};
@@ -437,7 +436,18 @@ Metrics::Shape::operator int() const
     if (qApp) {
         Tokens::instance();
     }
-    return m_kind == Corner ? qRound(m_own * s_corners / 100.0) : m_own + s_heightStep;
+    if (m_kind != Corner) {
+        return m_own + s_heightStep;
+    }
+    if (s_corners >= 0) {
+        return qRound(m_own * s_corners / 100.0);
+    }
+    constexpr int control = 4;
+    constexpr int overlay = 8;
+    if (m_own >= overlay) {
+        return s_overlayCorner < 0 ? m_own : s_overlayCorner;
+    }
+    return s_controlCorner < 0 ? m_own : qRound(m_own * s_controlCorner / qreal(control));
 }
 
 bool Tokens::readShapes()
@@ -446,7 +456,7 @@ bool Tokens::readShapes()
     bool ok = false;
     int corners = shapes.readEntry("Corners", QString()).toInt(&ok);
     if (!ok || corners < 0 || corners > maxCorners) {
-        corners = 100;
+        corners = -1;
     }
     const QString density = shapes.readEntry("Density", QString());
     const int step = density == QLatin1String("compact") ? -densityStep : density == QLatin1String("roomy") ? densityStep : 0;
@@ -461,39 +471,50 @@ const TokenSet &Tokens::current()
     return instance()->set();
 }
 
-// The accent of the look, while the person has not chosen one: the same rule
-// as org.raye.ui Tokens.accent. The default look has no file.
-QColor Tokens::lookAccent(bool night) const
+// The lines and fills of the look, where it names them. The surfaces stay
+// the colour scheme's: the view beside them is painted with it.
+void TokenSet::setLook(const LookValues &look)
 {
-    const KConfigGroup appearance = m_shell->group(QStringLiteral("Appearance"));
-    const QString look = appearance.readEntry("Look", QString());
-    static const QStringList withFile{QStringLiteral("windows10"), QStringLiteral("windows7"), QStringLiteral("retro")};
-    if (!withFile.contains(look) || appearance.readEntry("AccentChosen", false)) {
-        return {};
+    if (look.isEmpty()) {
+        return;
     }
-    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(look)));
-    if (!file.open(QIODevice::ReadOnly)) {
-        return {};
+    for (const Role role : {strokeControl, strokeControlBottom, strokeDivider, fillSubtleHover, fillSubtlePressed, fillSubtleSelected}) {
+        if (const QColor own = look.color(roleName(role)); own.isValid()) {
+            m_colors[role] = own;
+        }
     }
-    const QJsonObject data = QJsonDocument::fromJson(file.readAll()).object();
-    const QString own = data.value(night ? QLatin1String("night") : QLatin1String("day")).toObject().value(QLatin1String("accent")).toString();
-    return QColor::fromString(own.isEmpty() ? data.value(QLatin1String("values")).toObject().value(QLatin1String("accent")).toString() : own);
+    if (look.color(roleName(strokeControl)).isValid() && !look.color(roleName(strokeControlBottom)).isValid()) {
+        m_colors[strokeControlBottom] = m_colors[strokeControl];
+    }
+}
+
+const LookValues &Tokens::look()
+{
+    return instance()->m_look;
 }
 
 void Tokens::refresh()
 {
     TokenSet set = TokenSet::fromPalette(QGuiApplication::palette());
+    const KConfigGroup appearance = m_shell->group(QStringLiteral("Appearance"));
+    const LookValues look = LookValues::of(appearance.readEntry("Look", QString()), set.night());
     m_ofLook = false;
-    if (sameRgb(set.color(TokenSet::accent), TokenSet::defaultAccent())) {
-        if (const QColor accent = lookAccent(set.night()); accent.isValid()) {
+    // the accent of the look, while the person has not chosen one: the same
+    // rule as org.raye.ui Tokens.accent
+    if (sameRgb(set.color(TokenSet::accent), TokenSet::defaultAccent()) && !appearance.readEntry("AccentChosen", false)) {
+        if (const QColor accent = look.color(QStringLiteral("accent")); accent.isValid()) {
             set.setAccent(accent);
             m_ofLook = true;
         }
     }
-    if (set == m_set && !m_map.isEmpty()) {
+    set.setLook(look);
+    if (set == m_set && look == m_look && !m_map.isEmpty()) {
         return;
     }
     m_set = set;
+    m_look = look;
+    s_controlCorner = look.number("radiusControl", -1);
+    s_overlayCorner = look.number("radiusOverlay", -1);
     m_map = m_set.toVariantMap();
     Q_EMIT changed();
 }

@@ -308,11 +308,41 @@ void paintChevron(QPainter *painter, const QRectF &box, const QColor &color)
     painter->restore();
 }
 
+void CommandButton::setRoundKey(bool round)
+{
+    m_roundKey = round;
+    update();
+}
+
+LookFace CommandButton::keyFace(bool pressed) const
+{
+    const LookValues &look = Tokens::look();
+    if (look.isEmpty()) {
+        return {};
+    }
+    const bool atRest = !pressed && !isChecked() && !m_hovered;
+    if (m_kind == Subtle && !m_roundKey && (!isEnabled() || atRest)) {
+        return {};
+    }
+    return look.face(!isEnabled()             ? "faceDisabled"
+                         : pressed || isChecked() ? "facePressed"
+                         : m_hovered              ? "faceHover"
+                         : m_kind == Accent       ? "faceDefault"
+                                                  : "faceRest");
+}
+
 void CommandButton::paintEvent(QPaintEvent *)
 {
     const TokenSet &tokens = Tokens::current();
     const bool pressed = isDown() || m_menuOpen;
-    const Look l = look(m_kind, isEnabled(), m_hovered && isEnabled(), pressed, isChecked(), tokens);
+    Look l = look(m_kind, isEnabled(), m_hovered && isEnabled(), pressed, isChecked(), tokens);
+    const LookFace face = keyFace(pressed);
+    if (face.isValid()) {
+        l.ink = face.text;
+    } else if (m_kind == Standard && isEnabled() && !isChecked()) {
+        const QColor own = Tokens::look().color(pressed ? QStringLiteral("fillButtonPressed") : m_hovered ? QStringLiteral("fillButtonHover") : QStringLiteral("fillButton"));
+        l.fill = own.isValid() ? own : l.fill;
+    }
     m_fill->setTarget(l.fill);
 
     QPainter painter(this);
@@ -330,9 +360,31 @@ void CommandButton::paintEvent(QPaintEvent *)
     shape.setFillRule(Qt::WindingFill);
     shape = shape.simplified();
 
-    painter.fillPath(shape, m_fill->value());
+    if (face.isValid() && m_roundKey) {
+        const qreal side = qMin(r.width(), r.height()) - 4;
+        const QRectF key(r.center().x() - side / 2, r.center().y() - side / 2, side, side);
+        paintFace(&painter, key, side / 2, face);
+    } else if (face.isValid()) {
+        painter.save();
+        if (m_join == JoinLeft) {
+            painter.setClipRect(r.adjusted(1, 0, 0, 0));
+        }
+        QPainterPath outline;
+        const QRectF inner = r.adjusted(0.5, 0.5, -0.5, -0.5);
+        outline.addRoundedRect(inner, qMax(0.0, radius - 0.5), qMax(0.0, radius - 0.5));
+        if (m_join != NoJoin) {
+            outline.addRect(QRectF(m_join == JoinRight ? inner.center().x() : inner.left(), inner.top(), inner.width() / 2, inner.height()));
+        }
+        outline.setFillRule(Qt::WindingFill);
+        paintFace(&painter, shape, outline.simplified(), face);
+        painter.restore();
+    } else {
+        painter.fillPath(shape, m_fill->value());
+    }
 
-    if (l.border.isValid()) {
+    if (face.isValid()) {
+        // the key has its own outline
+    } else if (l.border.isValid()) {
         painter.save();
         if (m_join == JoinLeft) {
             // The neighbour draws the shared edge.
@@ -400,7 +452,7 @@ void CommandButton::paintEvent(QPaintEvent *)
         QIcon::Mode mode = QIcon::Normal;
         if (!isEnabled()) {
             mode = QIcon::Disabled;
-        } else if (m_kind == Accent || (m_kind == Standard && isChecked())) {
+        } else if (!face.isValid() && (m_kind == Accent || (m_kind == Standard && isChecked()))) {
             mode = QIcon::Selected;
         }
         const QPixmap pixmap = icon().pixmap(iconSize(), devicePixelRatioF(), mode, isChecked() ? QIcon::On : QIcon::Off);

@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include "captionflat.h"
 #include "dolphin_export.h"
 
 #include <KConfigWatcher>
@@ -110,6 +111,10 @@ private:
     void watchWindow();
     void updateCaptionStates();
     void readLook();
+    // the colour of the row in a look with a flat frame
+    QColor flatColor() const;
+    // the ink of the buttons and of the tabs at rest on that colour
+    void updateInk();
     // which side the caption buttons are on, their order and their style
     // (Settings > Personalization > Title bars and borders), as the window
     // decoration of the other programs has them
@@ -131,6 +136,7 @@ private:
     bool m_maximizeAllowed = true;
     bool m_glass = false;
     bool m_retro = false;
+    CaptionFlat::Row m_flat;
     // the three caption buttons, left to right
     QList<QAbstractButton *> m_captions;
     bool m_captionsLeft = false;

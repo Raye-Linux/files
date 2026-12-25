@@ -97,6 +97,8 @@ AddressBar::AddressBar(QWidget *parent)
     };
     m_back = button("go-previous", i18nc("@action:button go to the previous location", "Back"), QKeySequence(Qt::ALT | Qt::Key_Left));
     m_forward = button("go-next", i18nc("@action:button go to the next location", "Forward"), QKeySequence(Qt::ALT | Qt::Key_Right));
+    m_back->setRoundKey(true);
+    m_forward->setRoundKey(true);
     m_up = button("go-up", i18nc("@action:button go to the folder that holds this one", "Up"), QKeySequence(Qt::ALT | Qt::Key_Up));
     m_refresh = button("view-refresh", i18nc("@action:button load the folder again", "Refresh"), QKeySequence(Qt::Key_F5));
 

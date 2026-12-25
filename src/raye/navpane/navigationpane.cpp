@@ -441,12 +441,21 @@ void NavigationPane::drawRow(QPainter *painter, const QStyleOptionViewItem &opti
         if (dropTarget) {
             color = Raye::Ui::withAlpha(t.color(Raye::Ui::TokenSet::accent), 0.3);
         }
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(color);
-        painter->drawRoundedRect(fill, Raye::Ui::Metrics::radiusControl, Raye::Ui::Metrics::radiusControl);
+        const Raye::Ui::LookFace face = dropTarget ? Raye::Ui::LookFace() : Raye::Ui::Tokens::look().face(selected ? "listFace" : "listHoverFace");
+        if (face.isValid()) {
+            Raye::Ui::paintFace(painter, fill, Raye::Ui::Metrics::radiusControl, face);
+        } else {
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(color);
+            painter->drawRoundedRect(fill, Raye::Ui::Metrics::radiusControl, Raye::Ui::Metrics::radiusControl);
+        }
     }
-    if (selected) {
-        const QRectF pill(fill.left(), fill.center().y() - pillHeight / 2.0, pillWidth, pillHeight);
+    // the mark of the chosen row, where the look has not another way to show it
+    const QString rowStyle = Raye::Ui::Tokens::look().word("navStyle");
+    if (selected && rowStyle != QLatin1String("plain")) {
+        const qreal markHeight = rowStyle == QLatin1String("bar") ? fill.height() : pillHeight;
+        painter->setPen(Qt::NoPen);
+        const QRectF pill(fill.left(), fill.center().y() - markHeight / 2.0, pillWidth, markHeight);
         painter->setBrush(t.color(Raye::Ui::TokenSet::accent));
         painter->drawRoundedRect(pill, pillWidth / 2.0, pillWidth / 2.0);
     }

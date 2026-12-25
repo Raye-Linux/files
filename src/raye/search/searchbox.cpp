@@ -713,7 +713,14 @@ void SearchBox::paintEvent(QPaintEvent *)
     p.save();
     p.setClipPath(clip);
     if (focused) {
-        p.fillRect(QRectF(box.left(), box.bottom() - focusStroke + 0.5, box.width(), focusStroke), t.color(TokenSet::accent));
+        if (Tokens::look().isEmpty()) {
+            p.fillRect(QRectF(box.left(), box.bottom() - focusStroke + 0.5, box.width(), focusStroke), t.color(TokenSet::accent));
+        } else {
+            // the field of a look is framed on every side
+            p.setPen(QPen(t.color(TokenSet::accent), 2 * Tokens::look().number("fieldFrame", 1)));
+            p.setBrush(Qt::NoBrush);
+            p.drawRoundedRect(box, radius, radius);
+        }
     } else {
         p.fillRect(QRectF(box.left(), box.bottom(), box.width(), 1), t.color(TokenSet::strokeControlBottom));
     }

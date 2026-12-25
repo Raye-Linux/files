@@ -45,9 +45,12 @@ foreach(test_source ${raye_cpp_tests})
     if(TARGET pofiles)
         add_dependencies(raye_${test_name} pofiles)
     endif()
+    # Tests run side by side and write settings: a home of its own for each.
+    set(test_home "${CMAKE_CURRENT_BINARY_DIR}/home/${test_name}")
+    file(MAKE_DIRECTORY "${test_home}")
     set_tests_properties(raye_${test_name} PROPERTIES
         LABELS raye
-        ENVIRONMENT "${RAYE_TEST_ENVIRONMENT}"
+        ENVIRONMENT "${RAYE_TEST_ENVIRONMENT};HOME=${test_home}"
     )
 endforeach()
 

@@ -139,14 +139,14 @@ public:
             return; // no base line, no tear: the row is one surface
         case PE_PanelButtonTool:
             if (isScrollButton(widget)) {
-                drawScrollPanel(option, painter);
+                drawScrollPanel(option, painter, barOf(widget->parentWidget()));
                 return;
             }
             break;
         case PE_IndicatorArrowLeft:
         case PE_IndicatorArrowRight:
             if (isScrollButton(widget)) {
-                drawChevron(element == PE_IndicatorArrowLeft, option, painter);
+                drawChevron(element == PE_IndicatorArrowLeft, option, painter, barOf(widget->parentWidget()));
                 return;
             }
             break;
@@ -160,9 +160,9 @@ public:
         // The scroll arrows, drawn whole: the base style would add its bevel.
         if (control == CC_ToolButton && isScrollButton(widget)) {
             if (const auto *button = qstyleoption_cast<const QStyleOptionToolButton *>(option)) {
-                drawScrollPanel(option, painter);
+                drawScrollPanel(option, painter, barOf(widget->parentWidget()));
                 if (button->arrowType == Qt::LeftArrow || button->arrowType == Qt::RightArrow) {
-                    drawChevron(button->arrowType == Qt::LeftArrow, option, painter);
+                    drawChevron(button->arrowType == Qt::LeftArrow, option, painter, barOf(widget->parentWidget()));
                 }
                 return;
             }
@@ -234,21 +234,22 @@ private:
         return widget && qobject_cast<const QToolButton *>(widget) && barOf(widget->parentWidget());
     }
 
-    static void drawScrollPanel(const QStyleOption *option, QPainter *p)
+    static void drawScrollPanel(const QStyleOption *option, QPainter *p, const TabBar *bar)
     {
         const TokenSet &t = Tokens::current();
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
-        p->fillRect(option->rect, t.color(TokenSet::bgBase)); // covers the tabs scrolled under it
+        const bool onRow = bar->rowColor().isValid();
+        p->fillRect(option->rect, onRow ? bar->rowColor() : t.color(TokenSet::bgBase)); // covers the tabs scrolled under it
         if (option->state & (State_MouseOver | State_Sunken)) {
             p->setPen(Qt::NoPen);
-            p->setBrush(t.color(option->state & State_Sunken ? TokenSet::fillSubtlePressed : TokenSet::fillSubtleHover));
+            p->setBrush(onRow ? bar->ink(option->state & State_Sunken ? 0.12 : 0.20) : t.color(option->state & State_Sunken ? TokenSet::fillSubtlePressed : TokenSet::fillSubtleHover));
             p->drawRoundedRect(QRectF(option->rect).adjusted(1, 4, -1, -4), Ui::Metrics::radiusControl, Ui::Metrics::radiusControl);
         }
         p->restore();
     }
 
-    static void drawChevron(bool left, const QStyleOption *option, QPainter *p)
+    static void drawChevron(bool left, const QStyleOption *option, QPainter *p, const TabBar *bar)
     {
         const TokenSet &t = Tokens::current();
         const QPointF c = QRectF(option->rect).center();
@@ -265,7 +266,8 @@ private:
         }
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
-        QPen pen(t.color(option->state & State_Enabled ? TokenSet::textPrimary : TokenSet::textDisabled), 1.2);
+        const bool enabled = option->state & State_Enabled;
+        QPen pen(bar->rowColor().isValid() ? bar->ink(enabled ? 1 : 0.45) : t.color(enabled ? TokenSet::textPrimary : TokenSet::textDisabled), 1.2);
         pen.setCapStyle(Qt::RoundCap);
         pen.setJoinStyle(Qt::RoundJoin);
         p->setPen(pen);
@@ -290,7 +292,7 @@ private:
             p->setBrush(t.color(TokenSet::bgLayerSolid));
             p->drawPath(selectedShape(tab->rect));
         } else if (hovered) {
-            p->setBrush(bar && bar->onBlue() ? QColor(255, 255, 255, 50) : t.color(TokenSet::fillSubtleHover));
+            p->setBrush(bar && bar->ink().isValid() ? bar->ink(50 / 255.0) : t.color(TokenSet::fillSubtleHover));
             p->drawRoundedRect(bodyOf(tab->rect).adjusted(0, 2, 0, -4), Ui::Metrics::radiusControl, Ui::Metrics::radiusControl);
         }
 
@@ -301,7 +303,7 @@ private:
             if (next != bar->currentIndex() && next != bar->hoveredIndex()) {
                 const qreal x = tab->rect.right() + 0.5;
                 const qreal y = tab->rect.top() + (tab->rect.height() - Metrics::dividerHeight - 4) / 2.0;
-                p->setPen(QPen(bar->onBlue() ? QColor(255, 255, 255, 90) : t.color(TokenSet::strokeDivider), 1));
+                p->setPen(QPen(bar->ink().isValid() ? bar->ink(90 / 255.0) : t.color(TokenSet::strokeDivider), 1));
                 p->drawLine(QPointF(x, y), QPointF(x, y + Metrics::dividerHeight));
             }
         }
@@ -316,7 +318,8 @@ private:
                 p->setBrush(t.color(TokenSet::glow));
                 p->drawRoundedRect(line.adjusted(-3, -3, 3, 3), 4, 4);
             }
-            p->setBrush(t.color(TokenSet::accent));
+            const bool resting = bar->rowColor().isValid() && index != bar->currentIndex();
+            p->setBrush(resting ? bar->ink() : t.color(TokenSet::accent));
             p->drawRoundedRect(line, 1, 1);
         }
         p->restore();
@@ -354,7 +357,7 @@ private:
             const QFont font = widget ? widget->font() : Ui::textFont(Ui::TextStyle::Body);
             p->setFont(font);
             const bool raised = selected || tab->position == QStyleOptionTab::Moving;
-            p->setPen(bar && bar->onBlue() && !raised ? QColor(Qt::white) : t.color(raised || hovered ? TokenSet::textPrimary : TokenSet::textSecondary));
+            p->setPen(bar && bar->ink().isValid() && !raised ? bar->ink() : t.color(raised || hovered ? TokenSet::textPrimary : TokenSet::textSecondary));
             const QFontMetricsF fm(font);
             const QString text = fm.elidedText(shownText(tab->text), Qt::ElideRight, textRight - textLeft);
             p->drawText(QRectF(textLeft, tab->rect.top(), textRight - textLeft, tab->rect.height() - 2), Qt::AlignVCenter | Qt::AlignLeft, text);
@@ -421,8 +424,8 @@ protected:
         const qreal g = Metrics::closeGlyph;
         const QRectF glyph(width() / 2.0 - g / 2, height() / 2.0 - g / 2, g, g);
         const auto *bar = qobject_cast<const TabBar *>(parentWidget());
-        const bool white = bar && bar->onBlue() && bar->tabAt(geometry().center()) != bar->currentIndex();
-        QPen pen(white ? QColor(Qt::white) : t.color(TokenSet::textPrimary), 1.2);
+        const bool onRow = bar && bar->ink().isValid() && bar->tabAt(geometry().center()) != bar->currentIndex();
+        QPen pen(onRow ? bar->ink() : t.color(TokenSet::textPrimary), 1.2);
         pen.setCapStyle(Qt::RoundCap);
         p.setPen(pen);
         p.drawLine(glyph.topLeft(), glyph.bottomRight());
