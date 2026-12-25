@@ -1,3 +1,13 @@
+raye-files (25.12.3+raye25) resolute; urgency=medium
+
+  * The small icons of an open window, in the list, the sidebar, the
+    address bar and the details pane, change at once between light and
+    dark.
+  * Files hides its KDE Help entries by itself, so other programs can get
+    theirs back.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 20:19:30 -0000
+
 raye-files (25.12.3+raye24) resolute; urgency=medium
 
   * Files goes to Home when its drive is ejected or unplugged.
