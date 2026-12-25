@@ -13,6 +13,8 @@
 
 #include <KIconLoader>
 
+#include <QPixmapCache>
+
 KStandardItemListView::KStandardItemListView(QGraphicsWidget *parent)
     : KItemListView(parent)
     , m_itemLayout(DetailsLayout)
@@ -22,6 +24,11 @@ KStandardItemListView::KStandardItemListView(QGraphicsWidget *parent)
     setVisibleRoles({"text"});
     // Raye: no stripes; Windows shows rows on one surface (explorer spec 1.5).
     setAlternateBackgrounds(false);
+    // Raye: dark mode brings other icons, often after the other colours. What
+    // was drawn in between is forgotten; the items then ask for theirs again.
+    connect(KIconLoader::global(), &KIconLoader::iconLoaderSettingsChanged, this, [] {
+        QPixmapCache::clear();
+    });
 }
 
 KStandardItemListView::~KStandardItemListView()

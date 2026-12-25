@@ -294,6 +294,8 @@ KStandardItemListWidget::KStandardItemListWidget(KItemListWidgetInformant *infor
     , m_roleEditor(nullptr)
     , m_oldRoleEditor(nullptr)
 {
+    // Raye: the icons were loaded again, as when dark mode begins
+    connect(KIconLoader::global(), &KIconLoader::iconLoaderSettingsChanged, this, &KStandardItemListWidget::slotIconsReplaced);
 }
 
 KStandardItemListWidget::~KStandardItemListWidget()
@@ -989,6 +991,13 @@ void KStandardItemListWidget::slotCutItemsChanged()
         m_dirtyContent = true;
         update();
     }
+}
+
+void KStandardItemListWidget::slotIconsReplaced()
+{
+    m_pixmap = QPixmap();
+    m_dirtyContent = true;
+    update();
 }
 
 void KStandardItemListWidget::slotRoleEditingCanceled(const QByteArray &role, const QVariant &value)
