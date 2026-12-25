@@ -1,3 +1,13 @@
+raye-files (25.12.3+raye30~dev9) resolute; urgency=medium
+
+  * After a change between light and dark, the small icons in the file list,
+    the address bar and the details pane follow at once. The details pane
+    could not be read until another file was chosen.
+  * Files keeps its own Help entries hidden, now that the other KDE programs
+    show theirs again.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 08:23:16 +0000
+
 raye-files (25.12.3+raye30~dev8) resolute; urgency=medium
 
   * In Glass and Retro, Gallery is not in the navigation pane. The page itself
