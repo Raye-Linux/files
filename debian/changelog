@@ -1,3 +1,9 @@
+raye-files (25.12.3+raye30~dev10) resolute; urgency=medium
+
+  * An empty Home shows one line, without the faded logo.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 12:38:33 +0000
+
 raye-files (25.12.3+raye30~dev9) resolute; urgency=medium
 
   * After a change between light and dark, the small icons in the file list,
