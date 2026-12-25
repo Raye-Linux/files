@@ -13,9 +13,11 @@
 #include "preview/previewloader.h"
 #include "preview/previewpane.h"
 #include "preview/rightpane.h"
+#include "ui/tokens.h"
 
 #include <KFileItem>
 #include <KConfigGroup>
+#include <KIconLoader>
 #include <KLocalizedString>
 #include <KParts/ReadWritePart>
 #include <KSharedConfig>
@@ -23,6 +25,7 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QImage>
+#include <QLabel>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -81,6 +84,67 @@ private Q_SLOTS:
         if (!font.isEmpty()) {
             QVERIFY(QFile::copy(font, m_dir.filePath(QStringLiteral("sample.ttf"))));
         }
+    }
+
+    // Light to dark and back while the pane is open: every text and the icon
+    // are the ones of the new colors.
+    void detailsFollowTheColors()
+    {
+        const QPalette before = qApp->palette();
+        const auto change = [](const QColor &window, const QColor &text) {
+            QPalette palette(window);
+            palette.setColor(QPalette::Text, text);
+            palette.setColor(QPalette::WindowText, text);
+            qApp->setPalette(palette);
+            Raye::Ui::Tokens::instance()->refresh();
+        };
+        const auto inks = [](const QWidget &pane) {
+            QHash<QString, QColor> all;
+            for (const QLabel *label : pane.findChildren<QLabel *>()) {
+                if (label->textFormat() == Qt::RichText) {
+                    all.insert(QStringLiteral("link"), QColor(label->text().section(QStringLiteral("color:"), 1).left(7)));
+                } else if (!label->text().isEmpty()) {
+                    all.insert(label->text(), label->palette().color(QPalette::WindowText));
+                }
+            }
+            return all;
+        };
+        const KFileItem file = itemFor(m_dir.filePath(QStringLiteral("notes.txt")));
+        change(Qt::white, Qt::black);
+        DetailsPane pane;
+        pane.showItems({file}, KFileItem());
+        const auto day = inks(pane);
+        QVERIFY(day.size() > 5);
+
+        change(QColor(20, 20, 24), Qt::white);
+        DetailsPane fresh;
+        fresh.showItems({file}, KFileItem());
+        const auto night = inks(fresh);
+        QVERIFY(night != day);
+        QCOMPARE(inks(pane), night);
+
+        change(Qt::white, Qt::black);
+        QCOMPARE(inks(pane), day);
+        qApp->setPalette(before);
+        Raye::Ui::Tokens::instance()->refresh();
+    }
+
+    void detailsIconFollowsTheIconSet()
+    {
+        DetailsPane pane;
+        pane.showItems({}, itemFor(m_dir.path()));
+        QLabel *icon = nullptr;
+        for (QLabel *label : pane.findChildren<QLabel *>()) {
+            if (label->minimumHeight() == 160) {
+                icon = label;
+            }
+        }
+        QVERIFY(icon);
+        QPixmap old(8, 8);
+        old.fill(Qt::red);
+        icon->setPixmap(old);
+        Q_EMIT KIconLoader::global()->iconLoaderSettingsChanged();
+        QVERIFY(icon->pixmap().size() != old.size());
     }
 
     void loaders_data()

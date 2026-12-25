@@ -52,9 +52,13 @@ QLabel *label(const QString &text, Raye::Ui::TextStyle style, Raye::Ui::TokenSet
 {
     auto *l = new QLabel(text, parent);
     l->setFont(Raye::Ui::textFont(style));
-    QPalette pal = l->palette();
-    pal.setColor(QPalette::WindowText, Raye::Ui::Tokens::current().color(colour));
-    l->setPalette(pal);
+    const auto ink = [l, colour] {
+        QPalette pal = l->palette();
+        pal.setColor(QPalette::WindowText, Raye::Ui::Tokens::current().color(colour));
+        l->setPalette(pal);
+    };
+    ink();
+    QObject::connect(Raye::Ui::Tokens::instance(), &Raye::Ui::Tokens::changed, l, ink);
     l->setWordWrap(true);
     return l;
 }
@@ -127,6 +131,14 @@ DetailsPane::DetailsPane(QWidget *parent)
     scroll->setWidget(content);
     setMinimumWidth(240);
     setMaximumWidth(480);
+
+    // Light and dark are two icon sets: draw the icon again after a change,
+    // but leave a preview of the file alone.
+    connect(KIconLoader::global(), &KIconLoader::iconLoaderSettingsChanged, this, [this] {
+        if (!m_iconName.isEmpty()) {
+            setIcon(m_iconName);
+        }
+    });
 }
 
 DetailsPane::~DetailsPane()
@@ -179,10 +191,14 @@ void DetailsPane::rebuildRows()
         QLabel *value = label(QString(), Raye::Ui::TextStyle::Body, Raye::Ui::TokenSet::textPrimary, box);
         if (row.link.isValid()) {
             // A link styled with the accent; the text is escaped, it may hold anything.
-            const QColor accent = Raye::Ui::Tokens::current().color(Raye::Ui::TokenSet::accentText);
+            const auto writeLink = [value, row] {
+                const QColor accent = Raye::Ui::Tokens::current().color(Raye::Ui::TokenSet::accentText);
+                value->setText(QStringLiteral("<a href=\"%1\" style=\"color:%2; text-decoration:none\">%3</a>")
+                                   .arg(QString::fromUtf8(row.link.toEncoded()).toHtmlEscaped(), accent.name(), row.value.toHtmlEscaped()));
+            };
             value->setTextFormat(Qt::RichText);
-            value->setText(QStringLiteral("<a href=\"%1\" style=\"color:%2; text-decoration:none\">%3</a>")
-                               .arg(QString::fromUtf8(row.link.toEncoded()).toHtmlEscaped(), accent.name(), row.value.toHtmlEscaped()));
+            writeLink();
+            connect(Raye::Ui::Tokens::instance(), &Raye::Ui::Tokens::changed, value, writeLink);
             value->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
             const QUrl link = row.link;
             connect(value, &QLabel::linkActivated, this, [this, link] {
@@ -200,7 +216,8 @@ void DetailsPane::rebuildRows()
 
 void DetailsPane::setIcon(const QString &iconName)
 {
-    const QIcon icon(new KIconEngine(iconName.isEmpty() ? QStringLiteral("unknown") : iconName, KIconLoader::global()));
+    m_iconName = iconName.isEmpty() ? QStringLiteral("unknown") : iconName;
+    const QIcon icon(new KIconEngine(m_iconName, KIconLoader::global()));
     m_thumbnail->setPixmap(icon.pixmap(QSize(128, 128), devicePixelRatioF()));
 }
 
@@ -212,6 +229,7 @@ void DetailsPane::startThumbnail(const KFileItem &item)
     m_previewJob->setScaleType(KIO::PreviewJob::Scaled);
     m_previewJob->setDevicePixelRatio(devicePixelRatioF());
     connect(m_previewJob.data(), &KIO::PreviewJob::gotPreview, this, [this](const KFileItem &, const QPixmap &pixmap) {
+        m_iconName.clear();
         m_thumbnail->setPixmap(rounded(pixmap, Raye::Ui::Metrics::radiusOverlay));
     });
 }

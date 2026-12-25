@@ -16,6 +16,7 @@
 #include "ui/commandbutton.h"
 #include "ui/motion.h"
 
+#include <KIconLoader>
 #include <KLineEdit>
 #include <KUrlNavigator>
 
@@ -54,6 +55,7 @@ class RayeAddressBarTest : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void iconFollowsTheIconSet();
     void initTestCase();
     void init();
     void cleanup();
@@ -404,6 +406,30 @@ void RayeAddressBarTest::ownNavigatorWhenNoneGiven()
     QVERIFY(bar.backButton()->isEnabled());
     bar.backButton()->click();
     QCOMPARE(bar.url(), local("/home/ann/Pictures"));
+}
+
+// The colors of the window change before the icon set does.
+void RayeAddressBarTest::iconFollowsTheIconSet()
+{
+    auto *box = m_bar->findChild<AddressBox *>();
+    QVERIFY(box);
+    QVERIFY(QTest::qWaitForWindowExposed(m_bar));
+    QSignalSpy asked(KIconLoader::global(), &KIconLoader::iconLoaderSettingsChanged);
+
+    struct Paints : QObject {
+        int count = 0;
+        bool eventFilter(QObject *, QEvent *event) override
+        {
+            count += event->type() == QEvent::Paint;
+            return false;
+        }
+    } paints;
+    box->installEventFilter(&paints);
+    QTest::qWait(50);
+    paints.count = 0;
+    Q_EMIT KIconLoader::global()->iconLoaderSettingsChanged();
+    QCOMPARE(asked.count(), 1);
+    QTRY_VERIFY(paints.count > 0);
 }
 
 QTEST_MAIN(RayeAddressBarTest)

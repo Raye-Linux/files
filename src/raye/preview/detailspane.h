@@ -60,6 +60,8 @@ private:
     QPointer<KIO::PreviewJob> m_previewJob;
     KFileItemList m_selection;
     Details m_details;
+    // the icon shown, empty while a preview is shown
+    QString m_iconName;
 };
 
 }

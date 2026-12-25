@@ -366,9 +366,13 @@ PreviewPane::PreviewPane(QWidget *parent)
     m_message->setAlignment(Qt::AlignCenter);
     m_message->setWordWrap(true);
     m_message->setFont(Raye::Ui::textFont(Raye::Ui::TextStyle::Body));
-    QPalette pal = m_message->palette();
-    pal.setColor(QPalette::WindowText, Raye::Ui::Tokens::current().color(Raye::Ui::TokenSet::textSecondary));
-    m_message->setPalette(pal);
+    const auto ink = [this] {
+        QPalette pal = m_message->palette();
+        pal.setColor(QPalette::WindowText, Raye::Ui::Tokens::current().color(Raye::Ui::TokenSet::textSecondary));
+        m_message->setPalette(pal);
+    };
+    ink();
+    connect(Raye::Ui::Tokens::instance(), &Raye::Ui::Tokens::changed, m_message, ink);
     m_stack->addWidget(m_message);
 
     m_image = new ImageView(this);
