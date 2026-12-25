@@ -15,6 +15,7 @@
 #include "ui/motion.h"
 
 #include <KActionCollection>
+#include <KIconLoader>
 
 #include <QAbstractButton>
 #include <QAction>
@@ -169,6 +170,27 @@ private Q_SLOTS:
         QApplication::sendEvent(bar, &event);
         QTRY_VERIFY(found);
         QTRY_COMPARE(tabs->count(), left);
+    }
+
+    // The colors of the window change before the icon set does.
+    void iconsFollowTheIconSet()
+    {
+        DolphinMainWindow window;
+        DolphinTabWidget *tabs = open(window, 1);
+        QVERIFY(tabs);
+        struct Paints : QObject {
+            int count = 0;
+            bool eventFilter(QObject *, QEvent *event) override
+            {
+                count += event->type() == QEvent::Paint;
+                return false;
+            }
+        } paints;
+        tabs->tabBar()->installEventFilter(&paints);
+        QTest::qWait(300);
+        paints.count = 0;
+        Q_EMIT KIconLoader::global()->iconLoaderSettingsChanged();
+        QTRY_VERIFY(paints.count > 0);
     }
 
 private:

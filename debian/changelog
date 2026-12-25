@@ -1,8 +1,8 @@
 raye-files (25.12.3+raye25) resolute; urgency=medium
 
-  * The small icons of an open window, in the list, the sidebar, the
-    address bar and the details pane, change at once between light and
-    dark.
+  * The small icons of an open window, in the tabs, the list, the
+    sidebar, the address bar and the details pane, change at once
+    between light and dark.
   * Files hides its KDE Help entries by itself, so other programs can get
     theirs back.
 
