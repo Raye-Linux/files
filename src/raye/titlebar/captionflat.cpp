@@ -27,7 +27,7 @@ qreal luminance(const QColor &color)
 
 Row read(const QString &look)
 {
-    const QJsonObject frame = Ui::Tokens::lookFile(look).value(QLatin1String("values")).toObject().value(QLatin1String("frame")).toObject();
+    const QJsonObject frame = Ui::lookFile(look).value(QLatin1String("values")).toObject().value(QLatin1String("frame")).toObject();
     if (frame.value(QLatin1String("width")).toInt() <= 0) {
         return {};
     }

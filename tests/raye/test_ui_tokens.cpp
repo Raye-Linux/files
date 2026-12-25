@@ -8,6 +8,7 @@
 // the fallback to a foreign palette, and (when org.raye.ui is installed)
 // that the table still says what the theme says.
 
+#include "ui/commandbutton.h"
 #include "ui/tokens.h"
 
 #include <KConfigGroup>
@@ -16,6 +17,7 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QEnterEvent>
 #include <QQmlComponent>
 #include <QQmlEngine>
 #include <QSignalSpy>
@@ -53,6 +55,7 @@ private Q_SLOTS:
     void qmlSeesTheSameTable();
     void followsTheShapes();
     void takesTheAccentOfTheLook();
+    void takesTheLinesAndKeysOfTheLook();
     void matchesTheTheme();
 };
 
@@ -340,6 +343,67 @@ void RayeUiTokensTest::takesTheAccentOfTheLook()
     QGuiApplication::setPalette(before);
     tokens->refresh();
     QVERIFY(look.remove());
+}
+
+void RayeUiTokensTest::takesTheLinesAndKeysOfTheLook()
+{
+    const QString looks = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye/looks/");
+    const auto write = [&looks](const QString &id, const QByteArray &text) {
+        QVERIFY(QDir().mkpath(looks + id));
+        QFile file(looks + id + QStringLiteral("/look.json"));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(text);
+    };
+    write(QStringLiteral("glossy"), R"({"values":{"radiusControl":3,"radiusOverlay":6,"navStyle":"plain"},"day":{"strokeControl":"#8c95a3","bgLayerSolid":"#00ff00",
+        "faceHover":{"stops":["#ffffff","#ddddff","#bbbbff","#ccccff"],"border":"#3f82b5","light":"#ffffff","text":"#112233"}},"night":{}})");
+    write(QStringLiteral("flat"), R"({"like":"windows10","values":{"navStyle":"bar"}})");
+    const QPalette before = QGuiApplication::palette();
+    QGuiApplication::setPalette(TokenSet::table(false).palette());
+    KConfigGroup appearance = KSharedConfig::openConfig(QStringLiteral("rayeshellrc"), KConfig::NoGlobals)->group(QStringLiteral("Appearance"));
+    const auto choose = [&appearance](const QString &id) {
+        appearance.writeEntry("Look", id);
+        appearance.sync();
+        Tokens::instance()->refresh();
+    };
+    const auto hoveredKey = [] {
+        Raye::Ui::CommandButton button(QIcon(), QStringLiteral("New"));
+        button.setKind(Raye::Ui::CommandButton::Standard);
+        button.resize(80, 32);
+        QEnterEvent enter(QPointF(1, 1), QPointF(1, 1), QPointF(1, 1));
+        QApplication::sendEvent(&button, &enter);
+        return button.grab().toImage().pixelColor(6, 17);
+    };
+
+    choose(QStringLiteral("windows11"));
+    const TokenSet plain = Tokens::current();
+    QVERIFY(Tokens::look().isEmpty());
+    QCOMPARE(int(Metrics::radiusControl), 4);
+    QVERIFY(plain == TokenSet::table(false));
+
+    choose(QStringLiteral("glossy"));
+    QCOMPARE(Tokens::current().color(TokenSet::strokeControl), QColor(0x8c95a3));
+    // the surfaces are the colour scheme's: the file list is painted with it
+    QCOMPARE(Tokens::current().color(TokenSet::bgLayerSolid), plain.color(TokenSet::bgLayerSolid));
+    QCOMPARE(int(Metrics::radiusControl), 3);
+    QCOMPARE(int(Metrics::radiusOverlay), 6);
+    QCOMPARE(Tokens::look().word("navStyle"), QStringLiteral("plain"));
+    QCOMPARE(Tokens::look().face("faceHover").text, QColor(0x112233));
+    QVERIFY(!Tokens::look().face("barFace").isValid());
+    const QColor key = hoveredKey();
+    QVERIFY2(key.blue() > key.red() + 40, qPrintable(key.name()));
+
+    // square like the look it is like, whose file is not even here
+    choose(QStringLiteral("flat"));
+    QCOMPARE(int(Metrics::radiusControl), 0);
+    QCOMPARE(int(Metrics::radiusItem), 0);
+    QCOMPARE(int(Metrics::radiusOverlay), 0);
+
+    choose(QStringLiteral("windows11"));
+    QVERIFY(Tokens::current() == plain);
+    QCOMPARE(int(Metrics::radiusControl), 4);
+    QGuiApplication::setPalette(before);
+    Tokens::instance()->refresh();
+    QVERIFY(QDir(looks).removeRecursively());
 }
 
 void RayeUiTokensTest::followsTheShapes()

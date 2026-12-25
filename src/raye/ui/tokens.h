@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include "lookvalues.h"
 #include "uiexport.h"
 
 #include <KConfigWatcher>
@@ -174,6 +175,7 @@ public:
 private:
     friend class Tokens;
     void setAccent(const QColor &accentColor);
+    void setLook(const LookValues &look);
 
     bool m_night = true;
     bool m_raye = true;
@@ -217,8 +219,8 @@ public:
     static const TokenSet &current();
     // The accent of a palette, or the one of the look when the look brings its own.
     static QColor accentOver(const QColor &ofPalette);
-    // the file of a look, empty for the default one
-    static QJsonObject lookFile(const QString &look);
+    // what the look in use brings; empty for the default one
+    static const LookValues &look();
 
     bool night() const
     {
@@ -296,7 +298,7 @@ private:
 
     bool readShapes();
     bool m_ofLook = false;
-    QColor lookAccent(bool night) const;
+    LookValues m_look;
 
     TokenSet m_set;
     QVariantMap m_map;
