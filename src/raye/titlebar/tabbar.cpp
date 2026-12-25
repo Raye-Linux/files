@@ -11,6 +11,7 @@
 #include "ui/motion.h"
 #include "ui/tokens.h"
 
+#include <KIconLoader>
 #include <KLocalizedString>
 
 #include <QAbstractButton>
@@ -477,6 +478,8 @@ TabBar::TabBar(QWidget *parent)
     connect(this, &QTabBar::currentChanged, this, &TabBar::updateCloseButtons);
     connect(this, &QTabBar::tabMoved, this, &TabBar::tabsMoved);
     connect(Tokens::instance(), &Tokens::changed, this, qOverload<>(&QWidget::update));
+    // The colors change before the icon set does.
+    connect(KIconLoader::global(), &KIconLoader::iconLoaderSettingsChanged, this, qOverload<>(&QWidget::update));
 }
 
 TabBar::~TabBar()

@@ -17,6 +17,7 @@
 #include "views/dolphinview.h"
 
 #include <KActionCollection>
+#include <KIconLoader>
 #include <KUrlNavigator>
 
 #include <QAbstractButton>
@@ -256,6 +257,27 @@ private Q_SLOTS:
         container->setUrl(QUrl::fromLocalFile(QDir::homePath()));
         QVERIFY(!container->isShowingPage());
         QTRY_VERIFY(container->view()->itemsCount() > 0);
+    }
+
+    // The colors of the window change before the icon set does.
+    void iconsFollowTheIconSet()
+    {
+        DolphinMainWindow window;
+        DolphinTabWidget *tabs = open(window, 1);
+        QVERIFY(tabs);
+        struct Paints : QObject {
+            int count = 0;
+            bool eventFilter(QObject *, QEvent *event) override
+            {
+                count += event->type() == QEvent::Paint;
+                return false;
+            }
+        } paints;
+        tabs->tabBar()->installEventFilter(&paints);
+        QTest::qWait(300);
+        paints.count = 0;
+        Q_EMIT KIconLoader::global()->iconLoaderSettingsChanged();
+        QTRY_VERIFY(paints.count > 0);
     }
 
 private:
