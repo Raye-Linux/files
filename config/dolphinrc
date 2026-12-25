@@ -72,3 +72,12 @@ AutoPlayEnabled=true
 AutoPlayRemovable=ask
 AutoPlayMemoryCard=ask
 AutoPlayPhone=ask
+
+# Files has its own About page and no KDE handbook. kdeglobals no longer
+# hides these for every program, because some crash without them.
+[KDE Action Restrictions]
+action/help_about_app=false
+action/help_about_kde=false
+action/help_contents=false
+action/help_report_bug=false
+action/help_whats_this=false
