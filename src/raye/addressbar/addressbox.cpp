@@ -16,6 +16,7 @@
 #include "ui/wheelstep.h"
 
 #include <KCompletionBox>
+#include <KIconLoader>
 #include <KLineEdit>
 #include <KLocalizedString>
 #include <KUrlCompletion>
@@ -320,6 +321,8 @@ AddressBox::AddressBox(QWidget *parent)
         relayout();
         update();
     });
+    // The colors change before the icon set does.
+    connect(KIconLoader::global(), &KIconLoader::iconLoaderSettingsChanged, this, qOverload<>(&QWidget::update));
 }
 
 AddressBox::~AddressBox() = default;

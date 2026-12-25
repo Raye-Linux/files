@@ -405,6 +405,8 @@ void NavigationPane::paintEvent(QPaintEvent *event)
         if (!loaded || loaded->internalName() != set) {
             KIconTheme::reconfigure();
             KIconLoader::global()->reconfigure(QString());
+            // reconfigure() says nothing by itself: some may have drawn with the old set
+            Q_EMIT KIconLoader::global()->iconLoaderSettingsChanged();
         }
     }
     QTreeView::paintEvent(event);
