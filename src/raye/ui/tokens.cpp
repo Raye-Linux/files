@@ -18,6 +18,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QQmlEngine>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QtMath>
 
@@ -467,8 +468,9 @@ QColor Tokens::lookAccent(bool night) const
 {
     const KConfigGroup appearance = m_shell->group(QStringLiteral("Appearance"));
     const QString look = appearance.readEntry("Look", QString());
-    static const QStringList withFile{QStringLiteral("windows10"), QStringLiteral("windows7"), QStringLiteral("retro")};
-    if (!withFile.contains(look) || appearance.readEntry("AccentChosen", false)) {
+    // a word, never a path; the default look has no file
+    static const QRegularExpression word(QStringLiteral("\\A[a-z][a-z0-9-]{1,31}\\z"));
+    if (!word.match(look).hasMatch() || appearance.readEntry("AccentChosen", false)) {
         return {};
     }
     QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye/looks/%1/look.json").arg(look)));
