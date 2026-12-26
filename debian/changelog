@@ -1,3 +1,10 @@
+raye-files (25.12.3+raye27) resolute; urgency=medium
+
+  * Applying the view of Pictures to all folders works again, and the
+    open window keeps its own view.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 26 Dec 2026 01:14:47 -0000
+
 raye-files (25.12.3+raye26) resolute; urgency=medium
 
   * After a visit to Pictures, other folders no longer show icons in
