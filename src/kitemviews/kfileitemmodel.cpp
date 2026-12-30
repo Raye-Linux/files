@@ -33,6 +33,7 @@
 #include <klazylocalizedstring.h>
 
 // Raye: Windows type names, hidden extensions and date groups (explorer spec 3.6).
+#include "locations/driveerrors.h"
 #include "typenames/filenames.h"
 #include "typenames/typenames.h"
 #include "viewdefaults/viewdefaults.h"
@@ -2790,7 +2791,7 @@ void KFileItemModel::slotListerError(KIO::Job *job)
             Q_EMIT urlIsFileError(listJob->url());
         }
     } else {
-        const QString errorString = job->errorString();
+        const QString errorString = Raye::Locations::jobErrorOnce(jobError, job->errorText(), job->errorString());
         Q_EMIT errorMessage(!errorString.isEmpty() ? errorString : i18nc("@info:status", "Unknown error."), jobError);
     }
 }

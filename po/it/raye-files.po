@@ -1382,6 +1382,16 @@ msgctxt "@info"
 msgid "This drive could not be opened."
 msgstr "Impossibile aprire questa unità."
 
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
+msgid "Windows was not fully shut down, so this drive stays closed to protect your files. Start Windows once and choose Restart, then come back."
+msgstr "Windows non è stato spento completamente, quindi questa unità resta chiusa per proteggere i tuoi file. Avvia Windows una volta, scegli Riavvia, poi torna qui."
+
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
+msgid "This drive could not be read safely, so it was not opened."
+msgstr "Non è stato possibile leggere questa unità in modo sicuro, quindi non è stata aperta."
+
 msgctxt "@title:window"
 msgid "Confirm Save As"
 msgstr "Conferma Salva con nome"
