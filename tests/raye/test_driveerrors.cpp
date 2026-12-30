@@ -10,6 +10,7 @@
 
 #include "locations/driveerrors.h"
 
+#include <KIO/Global>
 #include <KIO/Job>
 
 #include <QFile>
