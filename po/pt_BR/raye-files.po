@@ -1384,6 +1384,11 @@ msgstr "Não foi possível abrir esta unidade."
 
 #: src/raye/locations/driveerrors.cpp
 msgctxt "@info"
+msgid "This drive was not closed properly, so it stays closed to protect your files. Start Windows once so that it can check the drive, choose Restart, then come back."
+msgstr "Esta unidade não foi fechada corretamente, por isso continua fechada para proteger seus arquivos. Inicie o Windows uma vez para que ele verifique a unidade, escolha Reiniciar e depois volte."
+
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
 msgid "Windows was not fully shut down, so this drive stays closed to protect your files. Start Windows once and choose Restart, then come back."
 msgstr "O Windows não foi totalmente desligado, por isso esta unidade continua fechada para proteger seus arquivos. Inicie o Windows uma vez, escolha Reiniciar e depois volte."
 

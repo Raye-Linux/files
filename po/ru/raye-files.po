@@ -1409,6 +1409,11 @@ msgstr "Не удалось открыть этот диск."
 
 #: src/raye/locations/driveerrors.cpp
 msgctxt "@info"
+msgid "This drive was not closed properly, so it stays closed to protect your files. Start Windows once so that it can check the drive, choose Restart, then come back."
+msgstr "Этот диск не был закрыт правильно, поэтому он остаётся закрытым, чтобы защитить ваши файлы. Запустите Windows один раз, чтобы она проверила диск, выберите «Перезагрузка», затем вернитесь."
+
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
 msgid "Windows was not fully shut down, so this drive stays closed to protect your files. Start Windows once and choose Restart, then come back."
 msgstr "Windows не была полностью выключена, поэтому этот диск остаётся закрытым, чтобы защитить ваши файлы. Запустите Windows один раз, выберите «Перезагрузка», затем вернитесь."
 

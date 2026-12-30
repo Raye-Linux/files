@@ -31,7 +31,7 @@ private Q_SLOTS:
         const QString closed = QStringLiteral("Start Windows once and choose Restart");
         QTest::newRow("hibernated") << QByteArray("hibernated\n") << closed;
         QTest::newRow("journal open") << QByteArray("unclean\n") << closed;
-        QTest::newRow("dirty mark") << QByteArray("dirty\n") << closed;
+        QTest::newRow("dirty mark") << QByteArray("dirty\n") << QStringLiteral("not closed properly");
         QTest::newRow("no clear answer") << QByteArray("unreadable\n") << QStringLiteral("could not be read safely");
         QTest::newRow("unknown word") << QByteArray("tomorrow\n") << QStringLiteral("bad superblock");
         QTest::newRow("no reason") << QByteArray() << QStringLiteral("bad superblock");

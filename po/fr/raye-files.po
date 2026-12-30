@@ -2160,6 +2160,11 @@ msgstr "Impossible d'ouvrir ce lecteur."
 
 #: src/raye/locations/driveerrors.cpp
 msgctxt "@info"
+msgid "This drive was not closed properly, so it stays closed to protect your files. Start Windows once so that it can check the drive, choose Restart, then come back."
+msgstr "Ce lecteur n'a pas été fermé correctement : il reste fermé pour protéger vos fichiers. Démarrez Windows une fois pour qu'il vérifie le lecteur, choisissez Redémarrer, puis revenez."
+
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
 msgid "Windows was not fully shut down, so this drive stays closed to protect your files. Start Windows once and choose Restart, then come back."
 msgstr "Windows n'a pas été complètement arrêté : ce lecteur reste fermé pour protéger vos fichiers. Démarrez Windows une fois et choisissez Redémarrer, puis revenez."
 
