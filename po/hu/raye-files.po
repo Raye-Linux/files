@@ -1715,6 +1715,11 @@ msgstr "A meghajtó nem nyitható meg."
 
 #: src/raye/locations/driveerrors.cpp
 msgctxt "@info"
+msgid "This drive was not closed properly, so it stays closed to protect your files. Start Windows once so that it can check the drive, choose Restart, then come back."
+msgstr "Ez a meghajtó nem lett megfelelően lezárva, ezért a fájlok védelmében zárva marad. Indítsa el egyszer a Windowst, hogy ellenőrizze a meghajtót, válassza az Újraindítás lehetőséget, majd térjen vissza."
+
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
 msgid "Windows was not fully shut down, so this drive stays closed to protect your files. Start Windows once and choose Restart, then come back."
 msgstr "A Windows nem állt le teljesen, ezért ez a meghajtó a fájlok védelmében zárva marad. Indítsa el egyszer a Windowst, válassza az Újraindítás lehetőséget, majd térjen vissza."
 

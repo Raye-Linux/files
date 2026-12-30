@@ -16,12 +16,17 @@ namespace Raye::Locations
 {
 QString driveError(const QString &device, const QString &detail, const QString &reasons)
 {
-    static const QList<QByteArray> notClosed{QByteArrayLiteral("hibernated"), QByteArrayLiteral("unclean"), QByteArrayLiteral("dirty")};
+    static const QList<QByteArray> notClosed{QByteArrayLiteral("hibernated"), QByteArrayLiteral("unclean")};
     const QString name = QFileInfo(device).fileName();
     QFile reason(reasons + QLatin1Char('/') + name);
     const QByteArray word = !name.isEmpty() && reason.open(QIODevice::ReadOnly) ? reason.read(32).trimmed() : QByteArray();
     if (word == "unreadable") {
         return i18nc("@info", "This drive could not be read safely, so it was not opened.");
+    }
+    // a check is due: Windows says so, or the PC lost power with the drive open
+    if (word == "dirty") {
+        return i18nc("@info",
+                     "This drive was not closed properly, so it stays closed to protect your files. Start Windows once so that it can check the drive, choose Restart, then come back.");
     }
     if (notClosed.contains(word)) {
         return i18nc("@info",
