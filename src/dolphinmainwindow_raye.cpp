@@ -25,6 +25,7 @@
 #include "raye/addressbar/addressbar.h"
 #include "raye/commandbar/commandbar.h"
 #include "raye/commandbar/commandids.h"
+#include "raye/locations/driveerrors.h"
 #include "raye/navpane/navigationpane.h"
 #include "raye/options/folderoptionsdialog.h"
 #include "raye/pages/host.h"
@@ -53,6 +54,7 @@
 #include <KSharedConfig>
 #include <KToggleAction>
 #include <KToolBar>
+#include <Solid/Block>
 #include <Solid/Device>
 #include <Solid/StorageAccess>
 
@@ -447,8 +449,9 @@ void DolphinMainWindow::rayeSetupWindow()
                         return;
                     }
                     if (error != Solid::NoError) {
-                        const QString detail = errorData.toString();
-                        KMessageBox::error(self, detail.isEmpty() ? i18nc("@info", "This drive could not be opened.") : detail);
+                        Solid::Device failed(udi);
+                        const auto *block = failed.as<Solid::Block>();
+                        KMessageBox::error(self, Raye::Locations::driveError(block ? block->device() : QString(), errorData.toString()));
                         return;
                     }
                     Solid::Device mounted(udi);

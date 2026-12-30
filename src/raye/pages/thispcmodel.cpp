@@ -6,6 +6,7 @@
 
 #include "thispcmodel.h"
 
+#include "locations/driveerrors.h"
 #include "locations/safespace.h"
 
 #include "menu/menuplan.h"
@@ -27,6 +28,7 @@
 #include <KFilePlacesModel>
 #include <KFormat>
 #include <KLocalizedString>
+#include <Solid/Block>
 #include <Solid/Device>
 #include <Solid/DeviceNotifier>
 #include <Solid/PortableMediaPlayer>
@@ -430,8 +432,9 @@ void ThisPcModel::open(const QUrl &url)
                     return;
                 }
                 if (error != Solid::NoError) {
-                    const QString detail = errorData.toString();
-                    Q_EMIT self->errorOccurred(detail.isEmpty() ? i18nc("@info", "This drive could not be opened.") : detail);
+                    Solid::Device failed(udi);
+                    const auto *block = failed.as<Solid::Block>();
+                    Q_EMIT self->errorOccurred(Locations::driveError(block ? block->device() : QString(), errorData.toString()));
                     return;
                 }
                 Solid::Device mounted(udi);

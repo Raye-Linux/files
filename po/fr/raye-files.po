@@ -2158,6 +2158,16 @@ msgctxt "@info"
 msgid "This drive could not be opened."
 msgstr "Impossible d'ouvrir ce lecteur."
 
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
+msgid "Windows was not fully shut down, so this drive stays closed to protect your files. Start Windows once and choose Restart, then come back."
+msgstr "Windows n'a pas été complètement arrêté : ce lecteur reste fermé pour protéger vos fichiers. Démarrez Windows une fois et choisissez Redémarrer, puis revenez."
+
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
+msgid "This drive could not be read safely, so it was not opened."
+msgstr "Ce lecteur n'a pas pu être lu sans risque, il n'a donc pas été ouvert."
+
 #: src/raye/portal/filedialog.cpp:79
 #, kde-format
 msgctxt "@title:window"

@@ -1713,6 +1713,16 @@ msgctxt "@info"
 msgid "This drive could not be opened."
 msgstr "A meghajtó nem nyitható meg."
 
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
+msgid "Windows was not fully shut down, so this drive stays closed to protect your files. Start Windows once and choose Restart, then come back."
+msgstr "A Windows nem állt le teljesen, ezért ez a meghajtó a fájlok védelmében zárva marad. Indítsa el egyszer a Windowst, válassza az Újraindítás lehetőséget, majd térjen vissza."
+
+#: src/raye/locations/driveerrors.cpp
+msgctxt "@info"
+msgid "This drive could not be read safely, so it was not opened."
+msgstr "A meghajtót nem lehetett biztonságosan olvasni, ezért nem lett megnyitva."
+
 # Machine translation (2026-12), please review.
 msgctxt "@title:window"
 msgid "Confirm Save As"
