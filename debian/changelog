@@ -1,3 +1,11 @@
+raye-files (25.12.3+raye30.1) resolute; urgency=medium
+
+  * A Windows drive that Windows did not close says so in one clear sentence,
+    with what to do, instead of "Unknown error when mounting".
+  * An error is no longer said twice in the same message.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 30 Dec 2026 13:10:24 +0000
+
 raye-files (25.12.3+raye30) resolute; urgency=medium
 
   * Raye 4.0. The same as 25.12.3+raye30~dev12, with its final number.
