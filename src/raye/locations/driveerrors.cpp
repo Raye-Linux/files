@@ -6,7 +6,7 @@
 
 #include "driveerrors.h"
 
-#include <KIO/Global>
+#include <KIO/Job>
 #include <KLocalizedString>
 
 #include <QFile>
